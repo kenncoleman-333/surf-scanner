@@ -35,7 +35,7 @@ WIND_MODELS = {
     "gfs_seamless": {"label": "American"},
     "icon_seamless": {"label": "German"},
 }
-WIND_VARS = "wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m"
+WIND_VARS = "wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,weather_code"
 
 
 class FetchError(Exception):
@@ -134,7 +134,7 @@ def _wind_at(h, i):
     def g(name):
         series = h.get(name)
         return series[i] if series else None
-    out = (g("wind_speed_10m"), g("wind_direction_10m"), g("wind_gusts_10m"), g("temperature_2m"))
+    out = (g("wind_speed_10m"), g("wind_direction_10m"), g("wind_gusts_10m"), g("temperature_2m"), g("weather_code"))
     return None if None in out[:2] else out
 
 

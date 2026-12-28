@@ -62,3 +62,15 @@ def test_height_changes_the_words_not_the_score(tab):
     assert short != big and "on you" in short + big or "over your head" in short
     strip = lambda s: [line for line in s.splitlines() if "waves" not in line]
     assert strip(short) == strip(big) == strip(before)
+
+
+def test_all_beaches_weather_and_wind_show_without_a_tap(tab):
+    tab.reload()
+    tab.wait_for_timeout(300)
+    assert len(tab.query_selector_all("#grid td button")) == 84
+    head = tab.inner_text("#grid thead")
+    assert head.count("°") == 14 and len(tab.query_selector_all("#grid thead svg")) == 14
+    lanes = tab.inner_text("#lanes")
+    assert lanes.count("Wind ") == 6 and "Best time" in lanes
+    assert "°C" in tab.inner_text("#plan") and "°C" in tab.inner_text("#read")
+    assert [h.inner_text() for h in tab.query_selector_all("h2")][:3] == ["Every beach for the next 14 days", "Wave size at Fairhaven", "What if?"]

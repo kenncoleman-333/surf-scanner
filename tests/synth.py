@@ -46,7 +46,7 @@ def raw(now, wave, wind, days=17, null=(), errors=(), zero=()):
             blank = [None] * len(t)
             ok = m not in null
             rows.append({"hourly": {"time": t, "wind_speed_10m": [x[0] for x in v] if ok else blank, "wind_direction_10m": [x[1] for x in v] if ok else blank,
-                                    "wind_gusts_10m": [x[0] * 1.3 for x in v] if ok else blank, "temperature_2m": [20.0] * len(t) if ok else blank}})
+                                    "wind_gusts_10m": [x[0] * 1.3 for x in v] if ok else blank, "temperature_2m": [20.0] * len(t) if ok else blank, "weather_code": [1] * len(t) if ok else blank}})
         out["wind"][m] = rows
     return out
 
