@@ -48,7 +48,7 @@ header :focus-visible{outline-color:var(--ink)}
 #tip{position:absolute;pointer-events:none;background:#052d37;color:#fff;border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;z-index:3}
 section{padding-block:clamp(28px,4.5vw,56px)}
 section+section{border-top:1px solid var(--line)}
-#play{padding-top:22px}
+
 #play form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:16px}
 label.s{display:block}label.s span{display:flex;justify-content:space-between;align-items:end;gap:10px;font-weight:600;line-height:1.3}
 label.s output{color:var(--yel);white-space:nowrap;flex:none}
@@ -95,6 +95,17 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 <div class="scroll" id="sc"><div id="sea"><svg id="seasvg" aria-hidden="true"></svg><div id="days" role="group" aria-label="Pick a day"></div><svg id="flag" aria-hidden="true"></svg><div id="tip"></div></div></div>
 </header>
 <main class="deep">
+<section id="play"><div class="in">
+<h2>What if? Change something and watch the stars move</h2>
+<form>
+<label class="s" for="r-scale"><span>What if the waves turn out bigger or smaller?<output id="o-scale"></output></span><input type="range" id="r-scale" min="-40" max="40" step="5"></label>
+<label class="s" for="r-max"><span>Biggest wave we'd surf<output id="o-max"></output></span><input type="range" id="r-max" min="1.4" max="2.6" step="0.1"></label>
+<label class="s" for="r-floor"><span>Earliest alarm we'd set<output id="o-floor"></output></span><input type="range" id="r-floor" min="3.5" max="9" step="0.25"></label>
+</form>
+<div class="row" id="opts"><div role="group" aria-label="Pick the best day from"><span>Pick the best day from</span><button class="chip" data-off="1">Weekends and holidays</button><button class="chip" data-off="0">Any day</button></div>
+<button class="chip" id="reset">Put it all back</button></div>
+<p id="count"></p>
+</div></section>
 <section><div class="in">
 <h2 id="dayh"></h2>
 <div class="row opt" role="group" aria-label="Leaving from"><span>Leaving from</span><button class="chip" data-start="home">Home</button><button class="chip" data-start="fairhaven">Fairhaven</button></div>
@@ -106,17 +117,6 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 <div class="lane" id="hourrow"><span></span><div class="hb"><div class="axis"><span>6 am</span><span>9 am</span><span>12 pm</span><span>3 pm</span><span>6 pm</span></div><label for="r-hour" class="n">Drag to pick a time of day</label><input type="range" id="r-hour" min="6" max="20" step="1"></div><span></span></div>
 <p id="read" aria-live="polite"></p>
 <p class="n">Taller bars mean better surf at that hour. Yellow is the best time to be in the water. Faded bars are too early to get there, or too close to dark.</p>
-</div></section>
-<section id="play"><div class="in">
-<h2>What if? Change something and watch the stars move</h2>
-<form>
-<label class="s" for="r-scale"><span>What if the waves turn out bigger or smaller?<output id="o-scale"></output></span><input type="range" id="r-scale" min="-40" max="40" step="5"></label>
-<label class="s" for="r-max"><span>Biggest wave we'd surf<output id="o-max"></output></span><input type="range" id="r-max" min="1.4" max="2.6" step="0.1"></label>
-<label class="s" for="r-floor"><span>Earliest alarm we'd set<output id="o-floor"></output></span><input type="range" id="r-floor" min="3.5" max="9" step="0.25"></label>
-</form>
-<div class="row" id="opts"><div role="group" aria-label="Pick the best day from"><span>Pick the best day from</span><button class="chip" data-off="1">Weekends and holidays</button><button class="chip" data-off="0">Any day</button></div>
-<button class="chip" id="reset">Put it all back</button></div>
-<p id="count"></p>
 </div></section>
 <section><div class="in">
 <details id="more"><summary>For the curious: how the forecasts compare</summary>
