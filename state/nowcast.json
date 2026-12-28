@@ -1,0 +1,1262 @@
+{
+ "2026-12-28T06|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.63,
+  "go": true,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T06|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.23,
+  "go": false,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T06|Fairhaven": {
+  "clean": true,
+  "face_m": 0.83,
+  "go": true,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T06|Lorne Main": {
+  "clean": true,
+  "face_m": 0.29,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T06|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T06|Wye River": {
+  "clean": true,
+  "face_m": 0.49,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T07|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.63,
+  "go": true,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T07|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.23,
+  "go": false,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T07|Fairhaven": {
+  "clean": true,
+  "face_m": 0.82,
+  "go": true,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T07|Lorne Main": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T07|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 3,
+  "wind": "glassy"
+ },
+ "2026-12-28T07|Wye River": {
+  "clean": true,
+  "face_m": 0.49,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T08|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.61,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T08|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.23,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T08|Fairhaven": {
+  "clean": true,
+  "face_m": 0.8,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T08|Lorne Main": {
+  "clean": true,
+  "face_m": 0.29,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T08|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T08|Wye River": {
+  "clean": true,
+  "face_m": 0.48,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T09|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.6,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T09|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.23,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T09|Fairhaven": {
+  "clean": true,
+  "face_m": 0.8,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T09|Lorne Main": {
+  "clean": true,
+  "face_m": 0.27,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T09|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.27,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T09|Wye River": {
+  "clean": true,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T10|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T10|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.23,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T10|Fairhaven": {
+  "clean": true,
+  "face_m": 0.81,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T10|Lorne Main": {
+  "clean": true,
+  "face_m": 0.27,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T10|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.27,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T10|Wye River": {
+  "clean": true,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T11|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T11|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.22,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T11|Fairhaven": {
+  "clean": true,
+  "face_m": 0.8,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T11|Lorne Main": {
+  "clean": true,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T11|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.27,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T11|Wye River": {
+  "clean": true,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T12|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T12|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.22,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T12|Fairhaven": {
+  "clean": true,
+  "face_m": 0.79,
+  "go": true,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T12|Lorne Main": {
+  "clean": true,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T12|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T12|Wye River": {
+  "clean": true,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T13|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross"
+ },
+ "2026-12-28T13|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.22,
+  "go": false,
+  "kmh": 10,
+  "wind": "onshore"
+ },
+ "2026-12-28T13|Fairhaven": {
+  "clean": true,
+  "face_m": 0.79,
+  "go": true,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T13|Lorne Main": {
+  "clean": true,
+  "face_m": 0.29,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T13|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-on"
+ },
+ "2026-12-28T13|Wye River": {
+  "clean": true,
+  "face_m": 0.56,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T14|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.62,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross-on"
+ },
+ "2026-12-28T14|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.22,
+  "go": false,
+  "kmh": 11,
+  "wind": "onshore"
+ },
+ "2026-12-28T14|Fairhaven": {
+  "clean": true,
+  "face_m": 0.77,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T14|Lorne Main": {
+  "clean": true,
+  "face_m": 0.32,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T14|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 11,
+  "wind": "onshore"
+ },
+ "2026-12-28T14|Wye River": {
+  "clean": true,
+  "face_m": 0.53,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T15|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.61,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross-on"
+ },
+ "2026-12-28T15|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.22,
+  "go": false,
+  "kmh": 13,
+  "wind": "onshore"
+ },
+ "2026-12-28T15|Fairhaven": {
+  "clean": true,
+  "face_m": 0.76,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T15|Lorne Main": {
+  "clean": false,
+  "face_m": 0.31,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2026-12-28T15|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 11,
+  "wind": "onshore"
+ },
+ "2026-12-28T15|Wye River": {
+  "clean": true,
+  "face_m": 0.51,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T16|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.61,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-on"
+ },
+ "2026-12-28T16|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.21,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2026-12-28T16|Fairhaven": {
+  "clean": true,
+  "face_m": 0.75,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T16|Lorne Main": {
+  "clean": false,
+  "face_m": 0.29,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-on"
+ },
+ "2026-12-28T16|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.26,
+  "go": false,
+  "kmh": 10,
+  "wind": "onshore"
+ },
+ "2026-12-28T16|Wye River": {
+  "clean": false,
+  "face_m": 0.48,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-on"
+ },
+ "2026-12-28T17|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.65,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-on"
+ },
+ "2026-12-28T17|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.25,
+  "go": false,
+  "kmh": 13,
+  "wind": "onshore"
+ },
+ "2026-12-28T17|Fairhaven": {
+  "clean": true,
+  "face_m": 0.8,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T17|Lorne Main": {
+  "clean": true,
+  "face_m": 0.33,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T17|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.31,
+  "go": false,
+  "kmh": 10,
+  "wind": "onshore"
+ },
+ "2026-12-28T17|Wye River": {
+  "clean": false,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-on"
+ },
+ "2026-12-28T18|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.66,
+  "go": true,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T18|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.25,
+  "go": false,
+  "kmh": 9,
+  "wind": "cross-on"
+ },
+ "2026-12-28T18|Fairhaven": {
+  "clean": true,
+  "face_m": 0.81,
+  "go": true,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T18|Lorne Main": {
+  "clean": true,
+  "face_m": 0.34,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T18|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.33,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2026-12-28T18|Wye River": {
+  "clean": true,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-28T19|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.6,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T19|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.32,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross"
+ },
+ "2026-12-28T19|Fairhaven": {
+  "clean": true,
+  "face_m": 0.75,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T19|Lorne Main": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T19|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.4,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T19|Wye River": {
+  "clean": true,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T20|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T20|Cosy Corner": {
+  "clean": true,
+  "face_m": 0.32,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2026-12-28T20|Fairhaven": {
+  "clean": true,
+  "face_m": 0.72,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T20|Lorne Main": {
+  "clean": true,
+  "face_m": 0.43,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-28T20|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2026-12-28T20|Wye River": {
+  "clean": true,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2026-12-29T06|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.65,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-29T06|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 9,
+  "wind": "cross"
+ },
+ "2026-12-29T06|Fairhaven": {
+  "clean": true,
+  "face_m": 0.61,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-29T06|Lorne Main": {
+  "clean": false,
+  "face_m": 0.56,
+  "go": false,
+  "kmh": 15,
+  "wind": "cross-off"
+ },
+ "2026-12-29T06|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.52,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2026-12-29T06|Wye River": {
+  "clean": false,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 16,
+  "wind": "cross-off"
+ },
+ "2026-12-29T07|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.7,
+  "go": true,
+  "kmh": 11,
+  "wind": "offshore"
+ },
+ "2026-12-29T07|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.61,
+  "go": false,
+  "kmh": 16,
+  "wind": "cross"
+ },
+ "2026-12-29T07|Fairhaven": {
+  "clean": true,
+  "face_m": 0.8,
+  "go": true,
+  "kmh": 11,
+  "wind": "offshore"
+ },
+ "2026-12-29T07|Lorne Main": {
+  "clean": false,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross-off"
+ },
+ "2026-12-29T07|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross"
+ },
+ "2026-12-29T07|Wye River": {
+  "clean": false,
+  "face_m": 0.55,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-off"
+ },
+ "2026-12-29T08|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.81,
+  "go": true,
+  "kmh": 14,
+  "wind": "cross-off"
+ },
+ "2026-12-29T08|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.75,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross"
+ },
+ "2026-12-29T08|Fairhaven": {
+  "clean": true,
+  "face_m": 0.84,
+  "go": true,
+  "kmh": 14,
+  "wind": "offshore"
+ },
+ "2026-12-29T08|Lorne Main": {
+  "clean": false,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-off"
+ },
+ "2026-12-29T08|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.76,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross"
+ },
+ "2026-12-29T08|Wye River": {
+  "clean": false,
+  "face_m": 0.53,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-off"
+ },
+ "2026-12-29T09|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.6,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-off"
+ },
+ "2026-12-29T09|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.78,
+  "go": false,
+  "kmh": 24,
+  "wind": "cross"
+ },
+ "2026-12-29T09|Fairhaven": {
+  "clean": false,
+  "face_m": 0.78,
+  "go": false,
+  "kmh": 18,
+  "wind": "offshore"
+ },
+ "2026-12-29T09|Lorne Main": {
+  "clean": false,
+  "face_m": 0.8,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross-off"
+ },
+ "2026-12-29T09|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.79,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross"
+ },
+ "2026-12-29T09|Wye River": {
+  "clean": false,
+  "face_m": 0.56,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross-off"
+ },
+ "2026-12-29T10|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.68,
+  "go": false,
+  "kmh": 21,
+  "wind": "cross-off"
+ },
+ "2026-12-29T10|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.76,
+  "go": false,
+  "kmh": 25,
+  "wind": "cross"
+ },
+ "2026-12-29T10|Fairhaven": {
+  "clean": false,
+  "face_m": 1.04,
+  "go": true,
+  "kmh": 21,
+  "wind": "offshore"
+ },
+ "2026-12-29T10|Lorne Main": {
+  "clean": false,
+  "face_m": 0.86,
+  "go": false,
+  "kmh": 21,
+  "wind": "cross-off"
+ },
+ "2026-12-29T10|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.75,
+  "go": false,
+  "kmh": 21,
+  "wind": "cross"
+ },
+ "2026-12-29T10|Wye River": {
+  "clean": false,
+  "face_m": 0.74,
+  "go": false,
+  "kmh": 21,
+  "wind": "cross-off"
+ },
+ "2026-12-29T11|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.7,
+  "go": false,
+  "kmh": 22,
+  "wind": "offshore"
+ },
+ "2026-12-29T11|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.69,
+  "go": false,
+  "kmh": 26,
+  "wind": "cross"
+ },
+ "2026-12-29T11|Fairhaven": {
+  "clean": false,
+  "face_m": 1.0,
+  "go": true,
+  "kmh": 22,
+  "wind": "offshore"
+ },
+ "2026-12-29T11|Lorne Main": {
+  "clean": false,
+  "face_m": 0.68,
+  "go": false,
+  "kmh": 24,
+  "wind": "cross-off"
+ },
+ "2026-12-29T11|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 22,
+  "wind": "cross"
+ },
+ "2026-12-29T11|Wye River": {
+  "clean": false,
+  "face_m": 0.76,
+  "go": false,
+  "kmh": 23,
+  "wind": "cross-off"
+ },
+ "2026-12-29T12|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.72,
+  "go": false,
+  "kmh": 27,
+  "wind": "offshore"
+ },
+ "2026-12-29T12|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.74,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross"
+ },
+ "2026-12-29T12|Fairhaven": {
+  "clean": false,
+  "face_m": 0.76,
+  "go": false,
+  "kmh": 27,
+  "wind": "offshore"
+ },
+ "2026-12-29T12|Lorne Main": {
+  "clean": false,
+  "face_m": 0.72,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T12|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.53,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T12|Wye River": {
+  "clean": false,
+  "face_m": 0.61,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T13|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.73,
+  "go": false,
+  "kmh": 28,
+  "wind": "offshore"
+ },
+ "2026-12-29T13|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.78,
+  "go": false,
+  "kmh": 29,
+  "wind": "cross"
+ },
+ "2026-12-29T13|Fairhaven": {
+  "clean": false,
+  "face_m": 0.73,
+  "go": false,
+  "kmh": 28,
+  "wind": "offshore"
+ },
+ "2026-12-29T13|Lorne Main": {
+  "clean": false,
+  "face_m": 0.67,
+  "go": false,
+  "kmh": 29,
+  "wind": "cross-off"
+ },
+ "2026-12-29T13|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.48,
+  "go": false,
+  "kmh": 28,
+  "wind": "cross-off"
+ },
+ "2026-12-29T13|Wye River": {
+  "clean": false,
+  "face_m": 0.63,
+  "go": false,
+  "kmh": 29,
+  "wind": "cross-off"
+ },
+ "2026-12-29T14|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.71,
+  "go": false,
+  "kmh": 28,
+  "wind": "offshore"
+ },
+ "2026-12-29T14|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.46,
+  "go": false,
+  "kmh": 31,
+  "wind": "cross"
+ },
+ "2026-12-29T14|Fairhaven": {
+  "clean": false,
+  "face_m": 0.69,
+  "go": false,
+  "kmh": 27,
+  "wind": "offshore"
+ },
+ "2026-12-29T14|Lorne Main": {
+  "clean": false,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T14|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.48,
+  "go": false,
+  "kmh": 28,
+  "wind": "cross-off"
+ },
+ "2026-12-29T14|Wye River": {
+  "clean": false,
+  "face_m": 0.63,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T15|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 32,
+  "wind": "offshore"
+ },
+ "2026-12-29T15|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.38,
+  "go": false,
+  "kmh": 32,
+  "wind": "cross"
+ },
+ "2026-12-29T15|Fairhaven": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 24,
+  "wind": "offshore"
+ },
+ "2026-12-29T15|Lorne Main": {
+  "clean": false,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 23,
+  "wind": "cross-off"
+ },
+ "2026-12-29T15|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.49,
+  "go": false,
+  "kmh": 32,
+  "wind": "cross-off"
+ },
+ "2026-12-29T15|Wye River": {
+  "clean": false,
+  "face_m": 0.83,
+  "go": false,
+  "kmh": 23,
+  "wind": "offshore"
+ },
+ "2026-12-29T16|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.46,
+  "go": false,
+  "kmh": 33,
+  "wind": "offshore"
+ },
+ "2026-12-29T16|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.38,
+  "go": false,
+  "kmh": 33,
+  "wind": "cross"
+ },
+ "2026-12-29T16|Fairhaven": {
+  "clean": false,
+  "face_m": 0.56,
+  "go": false,
+  "kmh": 27,
+  "wind": "offshore"
+ },
+ "2026-12-29T16|Lorne Main": {
+  "clean": false,
+  "face_m": 0.46,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T16|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.48,
+  "go": false,
+  "kmh": 33,
+  "wind": "cross-off"
+ },
+ "2026-12-29T16|Wye River": {
+  "clean": false,
+  "face_m": 0.83,
+  "go": false,
+  "kmh": 27,
+  "wind": "cross-off"
+ },
+ "2026-12-29T17|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.46,
+  "go": false,
+  "kmh": 32,
+  "wind": "offshore"
+ },
+ "2026-12-29T17|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.37,
+  "go": false,
+  "kmh": 32,
+  "wind": "cross-off"
+ },
+ "2026-12-29T17|Fairhaven": {
+  "clean": false,
+  "face_m": 0.71,
+  "go": false,
+  "kmh": 36,
+  "wind": "offshore"
+ },
+ "2026-12-29T17|Lorne Main": {
+  "clean": false,
+  "face_m": 0.44,
+  "go": false,
+  "kmh": 35,
+  "wind": "cross-off"
+ },
+ "2026-12-29T17|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.45,
+  "go": false,
+  "kmh": 32,
+  "wind": "cross-off"
+ },
+ "2026-12-29T17|Wye River": {
+  "clean": false,
+  "face_m": 0.69,
+  "go": false,
+  "kmh": 34,
+  "wind": "cross-off"
+ },
+ "2026-12-29T18|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.47,
+  "go": false,
+  "kmh": 28,
+  "wind": "cross"
+ },
+ "2026-12-29T18|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 30,
+  "wind": "offshore"
+ },
+ "2026-12-29T18|Fairhaven": {
+  "clean": false,
+  "face_m": 0.68,
+  "go": false,
+  "kmh": 28,
+  "wind": "cross"
+ },
+ "2026-12-29T18|Lorne Main": {
+  "clean": false,
+  "face_m": 0.45,
+  "go": false,
+  "kmh": 32,
+  "wind": "offshore"
+ },
+ "2026-12-29T18|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.45,
+  "go": false,
+  "kmh": 28,
+  "wind": "offshore"
+ },
+ "2026-12-29T18|Wye River": {
+  "clean": false,
+  "face_m": 0.67,
+  "go": false,
+  "kmh": 36,
+  "wind": "cross-off"
+ },
+ "2026-12-29T19|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.53,
+  "go": false,
+  "kmh": 31,
+  "wind": "cross"
+ },
+ "2026-12-29T19|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 31,
+  "wind": "offshore"
+ },
+ "2026-12-29T19|Fairhaven": {
+  "clean": false,
+  "face_m": 0.7,
+  "go": false,
+  "kmh": 35,
+  "wind": "cross"
+ },
+ "2026-12-29T19|Lorne Main": {
+  "clean": false,
+  "face_m": 0.48,
+  "go": false,
+  "kmh": 35,
+  "wind": "offshore"
+ },
+ "2026-12-29T19|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.45,
+  "go": false,
+  "kmh": 31,
+  "wind": "offshore"
+ },
+ "2026-12-29T19|Wye River": {
+  "clean": false,
+  "face_m": 0.73,
+  "go": false,
+  "kmh": 36,
+  "wind": "cross-off"
+ },
+ "2026-12-29T20|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.6,
+  "go": false,
+  "kmh": 28,
+  "wind": "cross"
+ },
+ "2026-12-29T20|Cosy Corner": {
+  "clean": false,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 34,
+  "wind": "offshore"
+ },
+ "2026-12-29T20|Fairhaven": {
+  "clean": false,
+  "face_m": 0.91,
+  "go": false,
+  "kmh": 28,
+  "wind": "cross"
+ },
+ "2026-12-29T20|Lorne Main": {
+  "clean": false,
+  "face_m": 0.53,
+  "go": false,
+  "kmh": 32,
+  "wind": "offshore"
+ },
+ "2026-12-29T20|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.45,
+  "go": false,
+  "kmh": 28,
+  "wind": "offshore"
+ },
+ "2026-12-29T20|Wye River": {
+  "clean": false,
+  "face_m": 0.83,
+  "go": false,
+  "kmh": 34,
+  "wind": "cross-off"
+ }
+}
