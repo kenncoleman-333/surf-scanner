@@ -74,3 +74,17 @@ def test_all_beaches_weather_and_wind_show_without_a_tap(tab):
     assert lanes.count("Wind ") == 6 and " am" in lanes
     assert "°C" in tab.inner_text("#plan") and "°C" in tab.inner_text("#read")
     assert [h.inner_text() for h in tab.query_selector_all("h2")]== ["Every beach for the next 14 days", "Wave size at Fairhaven", "The plan for Sunday 3 January", "Each beach, hour by hour"]
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_wave_chart_stands_out_from_its_background(tab, scheme):
+    tab.emulate_media(color_scheme=scheme)
+    tab.wait_for_timeout(100)
+    ratio = tab.evaluate("""() => { const lum = c => { const v = c.match(/[\\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4 }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2] };
+      const probe = document.createElement('i'); document.body.append(probe);
+      const col = v => { probe.style.color = `var(${v})`; return lum(getComputedStyle(probe).color) };
+      const a = col('--ink'), b = col('--sky'), w = col('--wave'); probe.remove();
+      return [(Math.max(a, b) + .05) / (Math.min(a, b) + .05), (Math.max(w, b) + .05) / (Math.min(w, b) + .05), document.querySelectorAll('#seasvg path').length] }""")
+    assert ratio[0] >= 4.5 and ratio[2] >= 3      # the crest line is always clear against the sky
+    assert scheme == "light" or ratio[1] >= 2.5   # and in the dark the wave itself is lighter than the sky
+    tab.emulate_media(color_scheme="light")
