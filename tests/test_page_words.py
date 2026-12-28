@@ -71,6 +71,6 @@ def test_all_beaches_weather_and_wind_show_without_a_tap(tab):
     head = tab.inner_text("#grid thead")
     assert head.count("°") == 14 and len(tab.query_selector_all("#grid thead svg")) == 14
     lanes = tab.inner_text("#lanes")
-    assert lanes.count("Wind ") == 6 and "Best time" in lanes
+    assert lanes.count("Wind ") == 6 and " am" in lanes
     assert "°C" in tab.inner_text("#plan") and "°C" in tab.inner_text("#read")
-    assert [h.inner_text() for h in tab.query_selector_all("h2")][:3] == ["Every beach for the next 14 days", "Wave size at Fairhaven", "What if?"]
+    assert [h.inner_text() for h in tab.query_selector_all("h2")]== ["Every beach for the next 14 days", "Wave size at Fairhaven", "The plan for Sunday 3 January", "Each beach, hour by hour"]

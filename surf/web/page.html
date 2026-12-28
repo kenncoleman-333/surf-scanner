@@ -52,7 +52,7 @@ header :focus-visible{outline-color:var(--ink)}
 #beaches small{font-weight:400;font-size:13px;margin-left:5px}
 #cap{margin:16px 0 6px;color:var(--soft);font-size:16px;max-width:70ch}
 .scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-#sea{position:relative;height:clamp(330px,46vh,430px);min-width:820px}
+#sea{position:relative;height:clamp(210px,28vh,260px);min-width:820px}
 #sea svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #sea #flag{pointer-events:none;z-index:2}
 #days{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}
@@ -63,6 +63,12 @@ header :focus-visible{outline-color:var(--ink)}
 #days i{display:block;width:34px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p),light-dark(#052d3733,#ffffff38) var(--p));margin-top:3px}
 #tip{position:absolute;pointer-events:none;background:#052d37;color:#fff;border-radius:6px;padding:6px 10px;font-size:14px;line-height:1.3;white-space:nowrap;opacity:0;z-index:3}
 section{padding-block:clamp(28px,4.5vw,56px)}
+section.fold{padding-block:6px}
+summary{font-size:clamp(20px,2.6vw,24px);font-weight:750;padding:14px 0}
+#what form{margin:6px 0 4px}#what #reset{margin-bottom:18px}
+#sub{font-weight:600}
+#plan{margin-bottom:34px}
+
 section+section{border-top:1px solid var(--line)}
 
 #play form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;margin-top:16px}
@@ -72,7 +78,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--yel);backgr
 #opts{margin-top:14px;gap:10px 26px;align-items:center}
 #opts>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #count{margin-top:16px;color:var(--mist);max-width:66ch}#count b{color:#fff}
-#plan{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px 24px;margin:18px 0 26px}
+#plan{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 24px;margin:18px 0 26px}
 #plan div{font-size:15px;color:var(--mist)}#plan b{display:block;font-size:clamp(24px,3.4vw,38px);line-height:1.1;font-weight:800;color:#fff}
 #plan div:first-child b{color:var(--yel)}
 .lane{display:grid;grid-template-columns:170px minmax(0,1fr) 270px;gap:0 18px;align-items:center;padding:8px 0}
@@ -104,57 +110,45 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 <header><div class="in">
 <h1 id="best">Surf scanner</h1>
 <p id="sub"></p>
-<p id="key"><b>★ Stars</b> show how good the surf looks, out of 5. The <b>%</b> is the chance it turns out good.</p>
 <h2>Every beach for the next 14 days</h2>
-<p class="cap2">Stars out of 5, and the chance it turns out good. The top row is the weather and the warmest it gets. Tap a square to see its plan.</p></div>
+<p class="cap2">Stars out of 5. The % is the chance it turns out good. Tap a square for its plan.</p></div>
 <div class="scroll"><table id="grid"></table></div>
-<div class="in">
-<h2 id="seah"></h2>
-<p class="lab">Pick a beach</p>
-<div class="row" id="beaches" role="group" aria-label="Beach shown in the chart"></div>
-<p id="cap"></p></div>
-<div class="scroll" id="sc"><div id="sea"><svg id="seasvg" aria-hidden="true"></svg><div id="days" role="group" aria-label="Pick a day"></div><svg id="flag" aria-hidden="true"></svg><div id="tip"></div></div></div>
+<div class="in"><h2 id="seah"></h2></div>
+<div class="scroll" id="sc"><div id="sea"><svg id="seasvg" aria-hidden="true"></svg><div id="days" role="group" aria-label="Pick a day"></div><div id="tip"></div></div></div>
 </header>
 <main class="deep">
-<section id="play"><div class="in">
-<h2>What if?</h2>
-<p class="n">Change something and watch the stars move.</p>
+<section class="fold"><div class="in">
+<details id="what"><summary>What if? Change the settings</summary>
 <form>
-<label class="s" for="r-scale"><span>What if the waves turn out bigger or smaller?<output id="o-scale"></output></span><input type="range" id="r-scale" min="-40" max="40" step="5"></label>
+<label class="s" for="r-tall"><span>How tall are you?<output id="o-tall"></output></span><input type="range" id="r-tall" min="110" max="200" step="5"></label>
+<label class="s" for="r-scale"><span>Waves bigger or smaller than forecast<output id="o-scale"></output></span><input type="range" id="r-scale" min="-40" max="40" step="5"></label>
 <label class="s" for="r-max"><span>Biggest wave we'd surf<output id="o-max"></output></span><input type="range" id="r-max" min="1.4" max="2.6" step="0.1"></label>
 <label class="s" for="r-floor"><span>Earliest alarm we'd set<output id="o-floor"></output></span><input type="range" id="r-floor" min="3.5" max="9" step="0.25"></label>
 </form>
-<div class="row" id="opts"><div role="group" aria-label="Pick the best day from"><span>Pick the best day from</span><button class="chip" data-off="1">Weekends and holidays</button><button class="chip" data-off="0">Any day</button></div>
-<button class="chip" id="reset">Put it all back</button></div>
-<p id="count"></p>
+<button class="chip" id="reset">Put it all back</button>
+</details>
 </div></section>
 <section><div class="in">
 <h2 id="dayh"></h2>
 <p id="verd"></p>
 <div class="row opt" role="group" aria-label="Leaving from"><span>Leaving from</span><button class="chip" data-start="home">Home</button><button class="chip" data-start="fairhaven">Fairhaven</button></div>
 <div id="plan"></div>
-<label class="s" id="tall" for="r-tall"><span>How tall are you?<output id="o-tall"></output></span><input type="range" id="r-tall" min="110" max="200" step="5"></label>
-<h2 id="laneh"></h2>
-<p class="n" id="windnote"></p>
-<p class="n skey"><span>5★ great</span> <span>4★ good</span> <span>3★ okay</span> <span>under 3★ skip it</span></p>
+<h2 id="laneh">Each beach, hour by hour</h2>
+<p class="n">Yellow is the best time to be in the water. Drag the slider to check another hour.</p>
 <div id="lanes"></div>
-<div class="lane" id="hourrow"><span></span><div class="hb"><div class="axis"><span>6 am</span><span>9 am</span><span>12 pm</span><span>3 pm</span><span>6 pm</span></div><label for="r-hour" class="n">Drag to pick a time of day</label><input type="range" id="r-hour" min="6" max="20" step="1"></div><span></span></div>
+<div class="lane" id="hourrow"><span></span><div class="hb"><div class="axis"><span>6 am</span><span>9 am</span><span>12 pm</span><span>3 pm</span><span>6 pm</span></div><label for="r-hour" style="position:absolute;clip-path:inset(50%)">Time of day</label><input type="range" id="r-hour" min="6" max="20" step="1"></div><span></span></div>
 <p id="read" aria-live="polite"></p>
-<p class="n">Taller bars mean better surf at that hour. Yellow is the best time to be in the water. Faded bars are too early to get there, or too close to dark.</p>
 </div></section>
-<section><div class="in">
-<h2>More detail</h2>
-<details id="more"><summary>For the curious: how the forecasts compare</summary>
+<section class="fold"><div class="in">
+<details id="more"><summary>How the forecasts compare</summary>
 <p class="n">Four weather computers each guess the waves, and three guess the wind. When they agree, we can be more sure. Tap one to leave it out.</p>
 <div id="duo"><div><h3>Wave height in metres</h3><div class="row" id="wm"></div><svg id="wave" role="img" aria-label="Wave height from each forecast across the day"></svg></div><div id="wind"></div></div>
 </details>
-<details><summary>All 14 days as a table</summary><div class="scroll"><table><thead><tr><th>Day</th><th>Best beach</th><th>Stars</th><th>Chance</th><th>In the water</th></tr></thead><tbody id="tb"></tbody></table></div></details>
 </div></section>
 <footer class="in" style="border-top:1px solid var(--line);padding-top:26px">
-<h2>Good to know</h2>
-<p><b style="color:#fff">Still learning.</b> The wave sizes are first guesses, so check a surf camera too. This page can't see rips, heat or fire danger. Always look at the water before you paddle out.</p>
+<p>The wave sizes are first guesses, and this page can't see rips, heat or fire danger. Always look at the water before you paddle out.</p>
 <p id="call"></p>
-<p><span id="stamp"></span> The forecasts are ECMWF (European), GFS (American), MeteoFrance (French) and DWD (German). Data from <a href="https://open-meteo.com/">Open-Meteo</a>. <span id="miss"></span></p>
+<p><span id="stamp"></span> Data from <a href="https://open-meteo.com/">Open-Meteo</a>. <span id="miss"></span></p>
 </footer></main>
 <script>
 {
@@ -199,18 +193,18 @@ const flag=(x,y)=>`<g transform="translate(${x},${y}) scale(1.35)"><path d="M0 0
 const stick=()=>document.querySelectorAll('#seasvg text').forEach(t=>t.setAttribute('x',$('sc').scrollLeft+12));
 function sea(){const el=$('seasvg'),W=el.clientWidth,H=el.clientHeight,cw=W/14,k=1+S.scale/100,b=S.beach,pt=[];
  for(let d=0;d<14;d++)for(let j=0;j<8;j++){const a=D.sea[d][b].map((m,i)=>S.wm[i]?m[j]/100*k:0).filter(Boolean);if(a.length)pt.push({t:d+j/8,m:med(a),lo:Math.min(...a),hi:Math.max(...a)})}
- const top=122,ym=Math.max(2.2,S.max+.3,...pt.map(p=>p.hi)),Y=m=>H-m/ym*(H-top),X=t=>t*cw;
+ const top=64,ym=Math.max(2.2,S.max+.3,...pt.map(p=>p.hi)),Y=m=>H-m/ym*(H-top),X=t=>t*cw;
  const curve=(q,g)=>{const y=q.map(p=>Y(p[g])),x=q.map(p=>X(p.t)),sl=y.slice(1).map((v,i)=>(v-y[i])/(x[i+1]-x[i])),t=y.map((_,i)=>{const u=sl[i-1]??sl[i]??0,v=sl[i]??u;return u*v<=0?0:2*u*v/(u+v)});return y.map((v,i)=>{if(!i)return x[0]+' '+v;const h=(x[i]-x[i-1])/3;return`C${x[i-1]+h} ${y[i-1]+t[i-1]*h} ${x[i]-h} ${v-t[i]*h} ${x[i]} ${v}`}).join('')};
  const rev=[...pt].reverse(),z=pt[pt.length-1]||{t:0},ext=`L${W} ${Y(z.m||0)}V${H}H0Z`;
  sea.pt=pt;sea.X=X;sea.Y=Y;
- el.innerHTML=pt.length?`<path d="M${curve(pt,'hi')}L${curve(rev,'lo')}Z" fill="var(--haze)"/><path d="M${curve(pt,'m')}${ext}" fill="var(--sea)"/>
+ el.innerHTML=pt.length?`<path d="M${curve(pt,'m')}${ext}" fill="var(--sea)"/>
  <rect x="0" width="${W}" y="${Y(U.high)}" height="${Math.max(2,Y(U.low)-Y(U.high))}" fill="#fff" opacity=".3"/>
  <path d="M0 ${Y(S.max)}H${W}" stroke="var(--lim)" stroke-width="2" stroke-dasharray="7 5"/>
  <text x="10" y="${Y(S.max)-7}" fill="var(--lim)" font-size="15" font-weight="700">Too big above ${m1(S.max)}</text>
  <text x="10" y="${H-10}" fill="#fff" font-size="15">Best size is the pale band, ${U.low} to ${m1(U.high)}</text>
  `:'';
  stick();
- $('flag').innerHTML=pt.length&&B0&&B0.b==b&&B0.win?flag(X(B0.d+(B0.win[0]+B0.win[1])/48),Y((pt.find(p=>p.t>=B0.d+B0.win[0]/24)||z).m)):''}
+}
 function wave(){const el=$('wave');if(!el.clientWidth)return;const W=el.clientWidth,H=el.clientHeight,k=1+S.scale/100,L=34,ds=D.w[S.day][S.beach],hi=Math.max(S.max+.2,...ds.flatMap(x=>x?x[0].map(v=>v/1000*k):[0])),X=h=>L+(h-6)/14*(W-L-10),Y=m=>H-26-m/hi*(H-40);
  let o=`<rect x="${L}" width="${W-L}" y="${Y(U.high)}" height="${Math.max(2,Y(U.low)-Y(U.high))}" fill="#fff" opacity=".17"/><path d="M${L} ${Y(S.max)}H${W}" stroke="#ff9d96" stroke-width="1.5" stroke-dasharray="7 5"/><text x="${W-6}" y="${Y(S.max)-6}" text-anchor="end" fill="#ffb9b4" font-size="14">Too big</text><text x="${W-6}" y="${Y(U.low)-6}" text-anchor="end" fill="#fff" font-size="14">Best size</text>`;
  for(let m=0;m<=hi;m+=.5)o+=`<path d="M${L} ${Y(m)}H${W}" stroke="#fff" opacity=".16"/><text x="0" y="${Y(m)+4}" fill="#bfe0e0" font-size="14">${m.toFixed(1)}</text>`;
@@ -222,24 +216,22 @@ function render(){use();
  R=D.days.map((_,d)=>D.beaches.map((_,b)=>score(d,b)));
  const pool=R.flatMap((x,d)=>!S.off||D.days[d].off?x:[]).sort(rank);B0=pool[0];
  $('best').textContent=B0.s?`Best bet: ${long(B0.d)} at ${D.beaches[B0.b].n}`:'No good surf days with these settings';
- $('sub').textContent=B0.win?`${star(B0.s)}, ${B0.p}% chance. Be in the water ${span(B0.win)}. Waves about ${m1(sizeAt(B0.d,B0.b,B0.win))}, ${onYou(sizeAt(B0.d,B0.b,B0.win))}. Leaving from ${S.start=='home'?'home':'Fairhaven'}, set the alarm for ${clk(B0.win[0]-lead(B0.b))}.`:'Try a bigger wave limit, a different start or an earlier alarm.';
+ $('sub').textContent=B0.win?`${B0.s}★, ${B0.p}% chance. In the water ${span(B0.win)}. Alarm ${clk(B0.win[0]-lead(B0.b))} from ${S.start=='home'?'home':'Fairhaven'}.`:'Try a bigger wave limit, a different start or an earlier alarm.';
  const bn=D.beaches[S.beach].n;
  $('seah').textContent=`Wave size at ${bn}`;
  $('grid').innerHTML=`<thead><tr><th></th>${D.days.map((x,d)=>{const w=dayWx(d,S.beach);return`<th class="${x.off?'off':''}">${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'short'})}${w?icon(w.k)+w.t+'°':''}</th>`}).join('')}</tr></thead><tbody>${D.beaches.map((x,b)=>`<tr><th>${x.n}</th>${R.map((q,d)=>{const y=q[b];return`<td><button data-g="${d},${b}" class="${y.s>=3?'hi':''}" style="--s:${y.s>=4?95:y.s>=3?70:y.s*8}" aria-pressed="${d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':'–'}</b><span>${y.s?y.p+'%':''}</span></button></td>`}).join('')}</tr>`).join('')}</tbody>`;
- $('beaches').innerHTML=D.beaches.map((x,b)=>`<button class="chip" data-b="${b}" aria-pressed="${b==S.beach}">${x.n}</button>`).join('');
- $('cap').textContent=`Tap a day to see the plan. Swipe sideways for more days. The dark shape is the wave size at ${bn}. Its fuzzy edge is where the forecasts don't agree.${B0&&B0.b==S.beach&&B0.win?' The flag marks the best bet.':''}`;
- $('days').innerHTML=R.map((r,d)=>{const x=r[S.beach];return`<button data-d="${d}" class="${D.days[d].off?'off':''}" aria-pressed="${d==S.day}" aria-label="${long(d)}, ${bn}: ${star(x.s)}, ${x.p}% chance"><span>${fmt(d,{weekday:'short'})}</span><span>${fmt(d,{day:'numeric',month:'short'})}</span><b>${x.s}★</b><span>${x.p}%</span><i style="--p:${x.p}%"></i></button>`}).join('');
+ $('days').innerHTML=R.map((r,d)=>{const x=r[S.beach];return`<button data-d="${d}" class="${D.days[d].off?'off':''}" aria-pressed="${d==S.day}" aria-label="${long(d)}, ${bn}: ${star(x.s)}, ${x.p}% chance"><span>${fmt(d,{weekday:'short'})}</span><span>${fmt(d,{day:'numeric',month:'short'})}</span></button>`}).join('');
  $('o-scale').textContent=S.scale?(S.scale>0?S.scale+'% bigger':-S.scale+'% smaller'):'As forecast';$('o-max').textContent=m1(S.max);$('o-tall').textContent=S.tall+' cm';$('r-tall').value=S.tall;$('o-floor').textContent=clk(floor());
  $('r-scale').value=S.scale;$('r-max').value=S.max;$('r-floor').value=floor();$('r-hour').value=S.hour;
  document.querySelectorAll('[data-start]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.start==S.start));document.querySelectorAll('[data-off]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.off==S.off));
  const g=R.filter(r=>r.some(x=>x.s>=3)).length;
- $('count').innerHTML=`<b>${g} of 14 days</b> have a beach with 3 stars or more. A trip is worth booking when one day gets 4 stars and another gets 3.`;
  const L=[...R[S.day]].sort(rank),t=L[0];
  $('dayh').textContent=`The plan for ${long(S.day)}`;{const v=verdict(t);$('verd').textContent=v[0].toUpperCase()+v.slice(1)+'.'}
- $('laneh').textContent=`Each beach on ${long(S.day)}, hour by hour`;$('windnote').textContent=`Wind is shown for ${clk(S.hour)}. Drag the time slider below the beaches to change it.`;
+ 
  const tz=t.win?sizeAt(S.day,t.b,t.win):0;
- $('plan').innerHTML=t.win?`<div><b>${D.beaches[t.b].n}</b>best beach: ${star(t.s)}, ${t.p}% chance</div><div><b>${span(t.win)}</b>in the water</div><div><b>${m1(tz)}</b>waves, ${onYou(tz)}</div>${(w=>w?`<div><b>${w.t}°C</b>${w.k} at ${clk(t.win[0])}</div>`:'')(hourWx(S.day,t.b,t.win[0]))}<div><b>${clk(t.win[0]-lead(t.b))}</b>alarm</div><div><b>${clk(t.win[0]-lead(t.b)+1)}</b>leave ${S.start=='home'?'home':'Fairhaven'}</div>`:'<div><b>No good time</b>no beach works on this day</div>';
- $('lanes').innerHTML=L.map(r=>`<div class="lane ${r.b==S.beach?'on':''}"><button data-b="${r.b}">${D.beaches[r.b].n}</button><div class="bars" data-lane="${r.b}">${r.hs.map((v,i)=>`<i class="${r.win&&i+U.F>=r.win[0]&&i+U.F<r.win[1]?'win':''} ${i+U.F<r.a||i+U.F>r.last?'no':''}" style="height:${v*100}%"></i>`).join('')}<u style="left:${(S.hour-6+.5)/15*100}%"></u></div><p><span><b>${r.s?r.s+'★':'No go'}</b> ${r.s?r.p+'% chance':WHY[r.why]||r.why}</span>${r.s?`<span>Best time ${span(r.win)}</span>`:''}${(w=>w?`<span>${arrow(w.dir)}Wind ${Math.round(w.sp)} km/h from the ${w.from}</span>`:'')(windAt(S.day,r.b,S.hour))}</p></div>`).join('');
+ const pw=t.win?hourWx(S.day,t.b,t.win[0]):null;
+ $('plan').innerHTML=t.win?`<div><b>${D.beaches[t.b].n}</b>${t.s}★, ${t.p}% chance</div><div><b>${span(t.win)}</b>in the water${pw?', '+pw.t+'°C, '+pw.k:''}</div><div><b>${m1(tz)}</b>waves, ${onYou(tz)}</div><div><b>${clk(t.win[0]-lead(t.b))}</b>alarm, leave by ${clk(t.win[0]-lead(t.b)+1)}</div>`:'<div><b>No good time</b>no beach works on this day</div>';
+ $('lanes').innerHTML=L.map(r=>`<div class="lane ${r.b==S.beach?'on':''}"><button data-b="${r.b}">${D.beaches[r.b].n}</button><div class="bars" data-lane="${r.b}">${r.hs.map((v,i)=>`<i class="${r.win&&i+U.F>=r.win[0]&&i+U.F<r.win[1]?'win':''} ${i+U.F<r.a||i+U.F>r.last?'no':''}" style="height:${v*100}%"></i>`).join('')}<u style="left:${(S.hour-6+.5)/15*100}%"></u></div><p><span><b>${r.s?r.s+'★':'No go'}</b> ${r.s?span(r.win):WHY[r.why]||r.why}</span>${(w=>w?`<span>${arrow(w.dir)}Wind ${Math.round(w.sp)} km/h from the ${w.from}</span>`:'')(windAt(S.day,r.b,S.hour))}</p></div>`).join('');
  const x=R[S.day][S.beach],i=S.hour-6,k=1+S.scale/100,fs=wv(S.day,S.beach).map(w=>w[0][i]/1000*k),vs=vd(S.day,S.beach).map(v=>[v[0][i]/10,U.cls(S.beach,v[0][i]/10,v[1][i])]);
  const rng=(a,f)=>{const p=f(Math.min(...a)),q=f(Math.max(...a));return p==q?p:p+' to '+q};
  const wc=vs.length?mode(vs.map(v=>v[1])):'',wr=vs.length?rng(vs.map(v=>v[0]),v=>String(Math.round(v))):'',lo=fs.length?Math.min(...fs):0,hi=fs.length?Math.max(...fs):0;
@@ -247,7 +239,6 @@ function render(){use();
  const have=D.w[S.day][S.beach];
  $('wm').innerHTML=WN.map((n,j)=>`<button class="chip ${have[j]?'':'gone'}" data-w="${j}" aria-pressed="${!!S.wm[j]}"><svg viewBox="0 0 30 8" aria-hidden="true"><path d="M2 4H28" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="${DASH[j]}"/></svg>${n}${have[j]?'':' (no forecast yet)'}</button>`).join('');
  $('wind').innerHTML='<h3>Wind, km/h</h3>'+VN.map((n,j)=>{const v=D.v[S.day][S.beach][j];return`<button class="chip ${v?'':'gone'}" data-v="${j}" aria-pressed="${!!S.vm[j]}">${n}${v?'':' (no forecast yet)'}</button><div class="wr ${S.vm[j]?'':'gone'}">${v?[6,8,10,12,14,16,18,20].map(h=>{const s=v[0][h-6]/10,d=v[1][h-6];return`<div class="${U.clean(U.cls(S.beach,s,d),s)?'ok':''}" ><svg viewBox="-10 -10 20 20" style="transform:rotate(${d+180}deg)" aria-hidden="true"><path d="M0 8V-7M-5-2L0-8L5-2" fill="none" stroke="currentColor" stroke-width="2"/></svg>${Math.round(s)}<br>${clk(h).replace(' ','')}</div>`}).join(''):''}</div>`}).join('')+'<p class="n">Arrows show which way the wind is blowing, with north at the top. Highlighted hours have smooth water.</p>';
- $('tb').innerHTML=R.map((r,d)=>{const y=[...r].sort(rank)[0];return`<tr><td>${short(d)}</td><td>${y.s?D.beaches[y.b].n:'None'}</td><td>${y.s}</td><td>${y.p}%</td><td>${y.win?span(y.win):'None'}</td></tr>`}).join('');
  sea();wave()}
 const set=o=>{const f=document.activeElement,key=f&&Object.entries(f.dataset||{})[0],box=f?.closest?.('[id]')?.id;Object.assign(S,o);render();if(key&&!document.contains(f)&&box)$(box)?.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({preventScroll:true});window.claude?.hot?.snapshot?.(()=>S)};
 document.addEventListener('click',e=>{const t=e.target.closest('button,[data-lane]');if(!t)return;const q=t.dataset;
@@ -260,7 +251,7 @@ $('r-scale').addEventListener('input',e=>set({scale:+e.target.value}));$('r-max'
 $('r-tall').addEventListener('input',e=>{set({tall:+e.target.value});try{localStorage.setItem('surf-tall',S.tall)}catch(x){}});
 $('more').addEventListener('toggle',()=>wave());
 $('wave').addEventListener('pointermove',e=>{const r=$('wave').getBoundingClientRect(),h=Math.max(6,Math.min(20,Math.round(6+(e.clientX-r.left-34)/(r.width-44)*14)));if(h!=S.hour)set({hour:h})});
-$('sea').addEventListener('pointermove',e=>{const r=$('sea').getBoundingClientRect(),x=e.clientX-r.left,p=(sea.pt||[]).reduce((a,q)=>!a||Math.abs(sea.X(q.t)-x)<Math.abs(sea.X(a.t)-x)?q:a,null);if(!p)return;const T=$('tip'),d=Math.floor(p.t+1e-9);T.textContent=`${short(d)}, ${clk(Math.round((p.t-d)*24)||0).replace('12 am','midnight')}: ${m1(p.m)}, ${onYou(p.m)}`;T.style.opacity=1;T.style.top=Math.max(118,sea.Y(p.m)-46)+'px';T.style.left=Math.max(4,Math.min(r.width-T.offsetWidth-4,sea.X(p.t)-T.offsetWidth/2))+'px'});
+$('sea').addEventListener('pointermove',e=>{const r=$('sea').getBoundingClientRect(),x=e.clientX-r.left,p=(sea.pt||[]).reduce((a,q)=>!a||Math.abs(sea.X(q.t)-x)<Math.abs(sea.X(a.t)-x)?q:a,null);if(!p)return;const T=$('tip'),d=Math.floor(p.t+1e-9);T.textContent=`${short(d)}, ${clk(Math.round((p.t-d)*24)||0).replace('12 am','midnight')}: ${m1(p.m)}, ${onYou(p.m)}`;T.style.opacity=1;T.style.top=Math.max(56,sea.Y(p.m)-46)+'px';T.style.left=Math.max(4,Math.min(r.width-T.offsetWidth-4,sea.X(p.t)-T.offsetWidth/2))+'px'});
 $('sea').addEventListener('pointerleave',()=>$('tip').style.opacity=0);
 $('sc').addEventListener('scroll',stick,{passive:true});
 $('call').textContent=D.call;$('stamp').textContent=D.stamp;$('miss').textContent=D.problems.length?'Missing today: '+D.problems.join('; ')+'.':'';
