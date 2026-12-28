@@ -35,7 +35,7 @@
     "weight": [[0, 0.95], [1, 0.95], [2, 0.90], [3, 0.86], [4, 0.82], [5, 0.78], [6, 0.70], [7, 0.62], [8, 0.50], [10, 0.40], [12, 0.30], [14, 0.25]]
   },
   "alerts": {
-    "note": "Stars and likelihood limits. Six-month look-back, 28 Jun to 26 Dec 2026: one day at 4 plus another at 3 fires on 10 of 25 weekends. The brief's first rule fired on 22.",
+    "note": "Stars and likelihood limits. Six-month look-back, 28 Jun to 26 Dec 2026: one day at 4 plus another at 3 fires on 10 of 25 full weekends. One day at 3.5 stars, the brief's rule, fired on 21.",
     "watch": {"from": 8, "to": 14, "best_day": 4.0, "second_day": 3.0, "likely": 40},
     "book": {"from": 3, "to": 7, "best_day": 4.0, "second_day": 3.0, "likely": 60},
     "go": {"stars": 4.0, "stars_if_booked": 3.0, "likely": 65},
