@@ -68,7 +68,7 @@ def cmd_run(args):
             body = "**SAMPLE DATA. Not a live forecast.**\n\n" + body
         (out / "report.md").write_text(body)
         sent = [json.loads(x) for x in (state_dir / "sent.jsonl").read_text().splitlines()] if (state_dir / "sent.jsonl").exists() else []
-        call = (f"Latest call, {day(sent[-1]['at'][:10])}: " + sent[-1]["text"]) if sent else "No call yet."
+        call = (f"Latest alert, {day(sent[-1]['at'][:10])}: " + sent[-1]["text"]) if sent else "No alert sent yet."
         (out / "index.html").write_text(output.page(fc, now, ("SAMPLE DATA. " if args.fixtures else "") + call, home))
     print(text or "Nothing new to say.")
     for p in fc.problems:
