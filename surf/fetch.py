@@ -69,7 +69,7 @@ def points(kind, model):
 def fetch_raw(start=None, end=None, only=None):
     """Raw replies, one entry per model. With start and end, reads the archive."""
     raw = {"fetched_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "wave": {}, "wind": {}, "tide": None, "errors": {}}
-    span = {"start_date": start, "end_date": end} if start else {"forecast_days": 16}
+    span = {"start_date": start, "end_date": end} if start else {"forecast_days": 16, "past_days": 1}
     jobs = [("wave", m, MARINE, c["vars"]) for m, c in WAVE_MODELS.items()]
     jobs += [("wind", m, PAST_WEATHER if start else WEATHER, WIND_VARS) for m in WIND_MODELS]
     if not start:
