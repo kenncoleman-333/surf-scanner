@@ -1,0 +1,46 @@
+{
+  "timezone": "Australia/Melbourne",
+  "size": {
+    "note": "Wave face height in metres. Set with the family, 28 Dec 2026. Head height on a 6-foot adult is the hard top. stars is the most a day of that size can earn. small_stars applies below sweet_low and only when clean. Tightened after the six-month look-back.",
+    "flat": 0.4, "sweet_low": 0.9, "sweet_high": 1.4, "max": 1.8,
+    "stars": [[0.9, 4.0], [1.05, 5.0], [1.4, 5.0], [1.8, 2.5]],
+    "small_stars": [[0.4, 2.0], [0.6, 3.0], [0.8, 3.5]]
+  },
+  "wind": {
+    "note": "km/h. stars is the most a day with that wind can earn. Hard limits come from the brief. The slopes were tightened after the look-back: the first version gave 4 stars to a 25 km/h side wind.",
+    "glassy_below": 9, "clean_max": 15, "onshore_nogo": 20, "any_nogo": 40,
+    "angles": {"offshore": 30, "cross-off": 67.5, "cross": 112.5, "cross-on": 150},
+    "stars": {
+      "glassy": [[0, 5.0]],
+      "offshore": [[9, 5.0], [15, 4.5], [22, 3.5], [30, 2.5], [40, 1.0]],
+      "cross-off": [[9, 4.5], [15, 4.0], [20, 3.0], [30, 1.5], [40, 0.5]],
+      "cross": [[9, 3.5], [12, 3.0], [15, 2.5], [20, 1.5], [40, 0.5]],
+      "cross-on": [[9, 3.0], [12, 2.5], [20, 1.0], [40, 0.5]],
+      "onshore": [[9, 2.5], [15, 1.5], [20, 0.5]]
+    }
+  },
+  "evenness": {
+    "note": "Judgement. Full marks for 8 to 14 seconds with little chop and no strong second swell. The result counts to the power of 0.2, so it trims a score and never sinks it.",
+    "power": 0.2,
+    "period": [[5, 0.4], [8, 1.0], [14, 1.0], [15, 0.7], [18, 0.5]],
+    "chop": [[0.3, 1.0], [1.0, 0.6]],
+    "second": [[0.4, 1.0], [1.0, 0.7]]
+  },
+  "swell_share": {"note": "Below this share of total height, the total is used instead of the swell field. GFS can file a whole swell under wind waves.", "value": 0.6},
+  "window": {"lengths": [2, 3], "sunset_margin_h": 1, "first_hour": 6, "last_hour": 20},
+  "travel": {"get_ready_min": 60, "suit_up_min": 15, "floor_home": 4.5, "floor_base": 5.0, "base_name": "Fairhaven"},
+  "likelihood": {
+    "note": "Estimate until 60 days are scored. Weights loosely follow a NOAA study of wave forecast error, not this coast.",
+    "base": 0.2, "cap": 0.9, "good_stars": 3,
+    "weight": [[0, 0.95], [1, 0.95], [2, 0.90], [3, 0.86], [4, 0.82], [5, 0.78], [6, 0.70], [7, 0.62], [8, 0.50], [10, 0.40], [12, 0.30], [14, 0.25]]
+  },
+  "alerts": {
+    "note": "Stars and likelihood limits. Six-month look-back, 28 Jun to 26 Dec 2026: one day at 4 plus another at 3 fires on 10 of 25 weekends. The brief's first rule fired on 22.",
+    "watch": {"from": 8, "to": 14, "best_day": 4.0, "second_day": 3.0, "likely": 40},
+    "book": {"from": 3, "to": 7, "best_day": 4.0, "second_day": 3.0, "likely": 60},
+    "go": {"stars": 4.0, "stars_if_booked": 3.0, "likely": 65},
+    "withdraw": {"stars": 2.5, "likely": 45},
+    "min_models": 2, "max_age_h": 12, "summary_weekday": 3, "alert_school_holidays": false, "max_chars": 140
+  },
+  "training": {"days": 28, "min_readings": 40, "min_go_days": 8, "size_within_m": 0.3, "size_share": 0.8, "go_share": 0.8, "go_precision": 0.8, "balanced": 0.7, "max_gap_h": 3}
+}
