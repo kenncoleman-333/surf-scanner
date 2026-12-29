@@ -195,16 +195,30 @@ def summary(state, today, table):
     ahead = [g for g in groups(today) if g[0] > today]
     if not ahead:
         return event("summary", "Weekly surf check: no days off in the next fortnight.", [])
-    g = ahead[0]
-    rows = [table[(d - today).days][0] for d in g if (d - today).days <= 14]
-    good = [r for r in rows if r.get("window") and r["stars"] >= A["book"]["second_day"]]
-    booked = any(x["stage"] == "book" and k == g[0].isoformat() for k, x in state["groups"].items())
+    g = [d for d in ahead[0] if (d - today).days <= 14]
+    call = state["groups"].get(ahead[0][0].isoformat(), {})
+    booked = call.get("stage") == "book"
+    if booked:                                        # only the days still standing, not one already dropped
+        g = [d for d in g if d.isoformat() in call["days"]] or g
+    rows = [table[(d - today).days][0] for d in g]
+    sure = [r for r in rows if enough(r)]
+    unsure = [r["date"] for r in rows if not enough(r)]
+    if not sure:
+        text = fit(f"Weekly surf check: not enough forecasts to judge {days(g)}." + (" The last call stands." if booked else ""))
+        return event("summary", text, g)
+    judged = days([r["date"] for r in sure])
+    good = [r for r in sure if r.get("window") and r["stars"] >= A["book"]["second_day"]]
     if not good:
-        text = fit(f"Weekly surf check: {days(g)} not worth the drive{why_off(rows)}.")
+        text = f"Weekly surf check: {judged} not worth the drive"
+        full, short = text + why_off(sure) + ".", text + "."
     else:
         best = max(good, key=lambda r: r["stars"] * r["likely"])
         lead = "Still on" if booked else "Weekly surf check"
-        text = fit(f"{lead}: {days(g)}. Best is {day(best['date'], False)}, {brief(best)}.")
+        full = short = f"{lead}: {judged}. Best is {day(best['date'], False)}, {brief(best)}."
+    if unsure:
+        text = fit(f"{full} Not enough forecasts to judge {days(unsure)}.", f"{full} Too few forecasts for the rest.", f"{short} Too few forecasts for the rest.")
+    else:
+        text = fit(full, short)
     return event("summary", text, g)
 
 

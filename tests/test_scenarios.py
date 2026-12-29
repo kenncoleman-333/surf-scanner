@@ -270,6 +270,53 @@ def test_morning_with_one_wind_source_says_look_not_called_off():
     assert evening(fc(sat, GOOD, GLASS, errors=TWO_WINDS_OUT), sat, st, "morning")[0] == []
 
 
+def booked_for_thursday(days=("2027-02-06", "2027-02-07")):
+    return {**alerts.new_state(), "groups": {"2027-02-06": {"stage": "book", "days": list(days), "last": "2027-02-07", "again": False, "final": True}}}
+
+
+def weekly(f, now, state=None):
+    ev, _ = evening(f, now, state)
+    found = [e for e in ev if e["kind"] == "summary"]
+    assert len(found) == 1 and len(found[0]["text"]) <= 140
+    return found[0]["text"]
+
+
+@pytest.mark.parametrize("wind", [GLASS, ONSHORE])
+def test_thursday_summary_never_judges_on_one_wind_source(wind):
+    thu = now_local("2027-02-04T19:00")
+    thin = fc(thu, GOOD, wind, errors=TWO_WINDS_OUT)
+    text = weekly(thin, thu, booked_for_thursday())
+    assert "not enough forecasts to judge Sat 6 and Sun 7 Feb" in text and text.endswith("The last call stands.")
+    text = weekly(thin, thu)
+    assert "not enough forecasts to judge" in text and "last call" not in text
+    assert "drive" not in text and "Best is" not in text
+
+
+def test_thursday_summary_still_speaks_plainly_with_two_wind_sources():
+    thu = now_local("2027-02-04T19:00")
+    assert "not worth the drive" in weekly(fc(thu, GOOD, ONSHORE, errors=TWO_WINDS_OUT[:1]), thu)
+    assert weekly(fc(thu, GOOD, GLASS, errors=TWO_WINDS_OUT[:1]), thu, booked_for_thursday()).startswith("Still on: Sat 6 and Sun 7 Feb.")
+
+
+def test_thursday_summary_leaves_out_a_day_already_dropped():
+    thu = now_local("2027-02-04T19:00")
+    f = fc(thu, lambda b, t: FLAT(b, t) if t.date() == SUN else GOOD(b, t), GLASS)
+    for state in (booked_for_thursday(["2027-02-06"]), booked_for_thursday()):      # dropped earlier, and dropped tonight
+        text = weekly(f, thu, state)
+        assert text.startswith("Still on: Sat 6 Feb.") and "Sun 7" not in text
+
+
+def test_thursday_summary_separates_days_it_can_and_cannot_judge():
+    thu = now_local("2027-02-04T19:00")
+    f = fc(thu, GOOD, ONSHORE)
+    for m in TWO_WINDS_OUT:
+        for series in f.wind[m].values():
+            for k in [k for k in series if k.startswith("2027-02-07")]:
+                del series[k]
+    text = weekly(f, thu)
+    assert "Sat 6 Feb not worth the drive" in text and "Not enough forecasts to judge Sun 7 Feb" in text
+
+
 def test_morning_only_talks_about_today():
     sat = now_local("2027-02-06T04:11")
     ev, st = evening(fc(sat, GOOD, GLASS), sat, mode="morning")

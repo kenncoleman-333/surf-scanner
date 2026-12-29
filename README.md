@@ -12,7 +12,7 @@ It reads open forecasts from [Open-Meteo](https://open-meteo.com/), scores each 
 | Worth booking | 3 to 7 days out | One day at 4 stars and another at 3, both 60% likely |
 | Go | The night before, or that morning | 4 stars and 65%. 3 stars is enough if the trip was already called |
 | Change, Called off | Any time after | Once, when a day drops below 2.5 stars or 45%, with at least two wave and two wind forecasts in |
-| Weekly check | Thursday evening | Always, good or bad |
+| Weekly check | Thursday evening | Always, good or bad. Says so when there are too few forecasts to judge |
 
 Good means clean, even waves of 0.4 to 1.8 m on the face, best from 0.9 to 1.4 m. Small days only count when they are glassy or have a light offshore. Over 1.8 m is always a no.
 
