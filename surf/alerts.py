@@ -41,9 +41,14 @@ def trip(rows, rule, guard):
     return ok if len(ok) >= 2 and max(r["stars"] for r in ok) >= rule["best_day"] else []
 
 
-def holds(row):
+def fades(row):
     w = A["withdraw"]
-    return row["missing"] or (row["stars"] >= w["stars"] and row["likely"] >= w["likely"])
+    return not row["missing"] and (row["stars"] < w["stars"] or row["likely"] < w["likely"])
+
+
+def holds(row):
+    """A call stands until enough forecasts say otherwise. One wind forecast on its own can't drop a day."""
+    return not enough(row) or not fades(row)
 
 
 def fit(text, *shorter):
@@ -101,9 +106,10 @@ def decide(state, now, mode, from_home, from_base, age_h):
             return events, state
         if told.get("stage") == "go":
             r = top(from_base if told["start"] == "base" else from_home, today)
-            if r["missing"] or not fresh:
+            poor = fades(r) or not r["window"]
+            if r["missing"] or not fresh or (poor and not enough(r)):
                 events.append(event("problem", fit(f"Couldn't check the surf this morning. Last night's call for {day(today)} was Go. Look at a camera before you leave."), [today]))
-            elif not holds(r) or not r["window"]:
+            elif poor:
                 state["days"][today.isoformat()] = {"stage": "off", "start": told["start"]}
                 events.append(event("off", fit(f"Called off: {day(today)}. It has changed overnight{why_off([r])}. Go back to sleep."), [today]))
         elif told.get("stage") != "off":
@@ -141,12 +147,14 @@ def decide(state, now, mode, from_home, from_base, age_h):
                 events.append(event("off", fit(f"Called off: {days(old['days'])}. It no longer looks good{why_off(lost)}. Worth cancelling if you booked."), old["days"]))
                 state["groups"][gid] = {**old, "stage": "off"}
             elif lost:
-                best = max(kept, key=lambda r: r["stars"])
-                events.append(event("change", fit(f"Change: {days([r['date'] for r in lost])} has dropped off{why_off(lost)}. {day(best['date'])} still {stars(best['stars'])}, {best['likely']}%, {best['beach']}."), [r["date"] for r in lost]))
+                sure = [r for r in kept if enough(r)]
+                best = max(sure, key=lambda r: r["stars"], default=None)
+                rest = f"{day(best['date'])} still {stars(best['stars'])}, {best['likely']}%, {best['beach']}." if best else "Too few forecasts to judge the rest."
+                events.append(event("change", fit(f"Change: {days([r['date'] for r in lost])} has dropped off{why_off(lost)}. {rest}"), [r["date"] for r in lost]))
                 state["groups"][gid] = {**old, "days": [r["date"] for r in kept]}
             elif lead <= 2 and not old.get("final"):
-                best = max(kept, key=lambda r: r["stars"] * r["likely"])
-                if not best["missing"] and best["window"]:
+                best = max((r for r in kept if enough(r)), key=lambda r: r["stars"] * r["likely"], default=None)
+                if best and best["window"]:
                     events.append(event("still", fit(f"Still on: {days(old['days'])}. Best is {day(best['date'], False)}, {brief(best)}."), old["days"]))
                     state["groups"][gid] = {**old, "final": True}
             continue

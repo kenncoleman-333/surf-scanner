@@ -227,6 +227,49 @@ def test_too_few_models_means_no_book_and_no_go():
     assert "go" not in kinds(evening(fc(fri, GOOD, GLASS, errors=lone), fri)[0])
 
 
+TWO_WINDS_OUT = ["ecmwf_ifs025", "icon_seamless"]
+
+
+def test_one_wind_source_never_drops_a_day_or_calls_a_trip_off():
+    _, st = evening(fc(MON, GOOD, GLASS), MON)
+    tue, wed = MON + dt.timedelta(days=1), MON + dt.timedelta(days=2)
+    lost_sunday = lambda b, t: FLAT(b, t) if t.date() == SUN else GOOD(b, t)
+    for wave, wind, kind in ((lost_sunday, GLASS, "change"), (GOOD, ONSHORE, "off")):
+        ev, held = evening(fc(tue, wave, wind, errors=TWO_WINDS_OUT), tue, st)
+        assert ev == [] and held["groups"] == st["groups"]
+        assert kinds(evening(fc(wed, wave, wind), wed, held)[0]) == [kind]      # said as soon as the winds are back
+        assert kinds(evening(fc(tue, wave, wind, errors=TWO_WINDS_OUT[:1]), tue, st)[0]) == [kind]      # two winds are enough
+
+
+def test_one_wind_source_never_says_still_on():
+    _, st = evening(fc(MON, GOOD, GLASS), MON)
+    fri = now_local("2027-02-05T19:00")
+    for wind in (GLASS, ONSHORE):
+        ev, after = evening(fc(fri, GOOD, wind, errors=TWO_WINDS_OUT), fri, st)
+        assert ev == [] and not after["groups"]["2027-02-06"].get("final")
+    assert "still" in kinds(evening(fc(fri, GOOD, GLASS), fri, st)[0])
+
+
+def test_change_only_vouches_for_days_it_can_judge():
+    _, st = evening(fc(MON, GOOD, GLASS), MON)
+    tue = MON + dt.timedelta(days=1)
+    f = fc(tue, lambda b, t: FLAT(b, t) if t.date() == SAT else GOOD(b, t), GLASS)
+    for m in TWO_WINDS_OUT:
+        for series in f.wind[m].values():
+            for k in [k for k in series if k.startswith("2027-02-07")]:
+                del series[k]
+    ev, _ = evening(f, tue, st)
+    assert kinds(ev) == ["change"] and "Sat 6" in ev[0]["text"] and "still" not in ev[0]["text"] and len(ev[0]["text"]) <= 140
+
+
+def test_morning_with_one_wind_source_says_look_not_called_off():
+    sat = now_local("2027-02-06T04:11")
+    _, st = evening(fc(sat, GOOD, GLASS), sat, mode="morning")
+    ev, after = evening(fc(sat, GOOD, ONSHORE, errors=TWO_WINDS_OUT), sat, st, "morning")
+    assert kinds(ev) == ["problem"] and "Look at a camera" in ev[0]["text"] and after["days"] == st["days"]
+    assert evening(fc(sat, GOOD, GLASS, errors=TWO_WINDS_OUT), sat, st, "morning")[0] == []
+
+
 def test_morning_only_talks_about_today():
     sat = now_local("2027-02-06T04:11")
     ev, st = evening(fc(sat, GOOD, GLASS), sat, mode="morning")
