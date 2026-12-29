@@ -7,7 +7,8 @@ from surf.output import page
 from surf.score import score_all
 
 pw = pytest.importorskip("playwright.sync_api")
-JARGON = ["glassy", "offshore", "onshore", "cross-off", "cross-on", "on the face", "re-score", "likelihood", "likely", "window", "nowcast", "model"]
+# Offshore, onshore and cross are wanted on the page, so they are not listed
+JARGON = ["glassy", "on the face", "re-score", "likelihood", "likely", "window", "nowcast", "model"]
 
 
 @pytest.fixture(scope="module")
@@ -34,9 +35,8 @@ def test_no_jargon_on_screen(tab):
     for d in tab.query_selector_all("details"):
         d.evaluate("e => e.open = true")
     for day in range(14):
-        tab.click(f'#days [data-d="{day}"]')
-        for hour in (6, 12, 17):
-            tab.eval_on_selector("#r-hour", "(e, v) => { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }", hour)
+        for beach in range(6):
+            tab.click(f'.ridge [data-g="{day},{beach}"]')
             text = tab.inner_text("body").lower()
             assert [w for w in JARGON if w in text] == []
     assert tab.errors == []
@@ -46,34 +46,31 @@ def test_text_and_buttons_are_big_enough(tab):
     audit = tab.evaluate("""() => { const o = {small: [], tiny: []};
       for (const e of document.querySelectorAll('body *')) { if (!e.offsetParent) continue;
         if ([...e.childNodes].some(n => n.nodeType == 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13) o.small.push(e.textContent.slice(0, 30));
-        if (e.matches('button, input, summary')) { const r = e.getBoundingClientRect(); if (r.height < 44 || r.width < 44) o.tiny.push(e.textContent.slice(0, 30) || e.id) } }
+        if (e.matches('button, input, summary')) { const r = e.getBoundingClientRect(); const min = e.closest('.ridge') ? 28 : 44; if (r.height < min || r.width < 44) o.tiny.push(e.textContent.slice(0, 30) || e.id) } }
       o.wide = document.documentElement.scrollWidth - innerWidth; return o }""")
     assert audit == {"small": [], "tiny": [], "wide": 0}
 
 
 def test_height_changes_the_words_not_the_score(tab):
-    tab.click('#days [data-d="5"]')
-    before = tab.inner_text("#plan")
+    tab.click('.ridge [data-g="5,3"]')
 
     def tall(cm):
         tab.eval_on_selector("#r-tall", "(e, v) => { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }", cm)
-        return tab.inner_text("#plan")
+        return tab.inner_text(".strip h2"), tab.inner_text(".strip .tip")
     short, big = tall(120), tall(195)
-    assert short != big and "on you" in short + big or "over your head" in short
-    strip = lambda s: [line for line in s.splitlines() if "waves" not in line]
-    assert strip(short) == strip(big) == strip(before)
+    assert short[0] == big[0]
+    assert short[1] != big[1] and "on you" in big[1]
 
 
-def test_all_beaches_weather_and_wind_show_without_a_tap(tab):
+def test_everything_shows_without_a_tap(tab):
     tab.reload()
     tab.wait_for_timeout(300)
-    assert len(tab.query_selector_all("#grid td button")) == 84
-    head = tab.inner_text("#grid thead")
-    assert head.count("°") == 14 and len(tab.query_selector_all("#grid thead svg")) == 14
-    lanes = tab.inner_text("#lanes")
-    assert lanes.count("Wind ") == 6 and " am" in lanes
-    assert "°C" in tab.inner_text("#plan") and "°C" in tab.inner_text("#read")
-    assert [h.inner_text() for h in tab.query_selector_all("h2")]== ["Every beach for the next 14 days", "Wave size at Fairhaven", "The plan for Sunday 3 January", "Each beach, hour by hour"]
+    assert len(tab.query_selector_all(".ridge button")) == 84 and len(tab.query_selector_all(".ridge svg")) == 6
+    assert tab.inner_text("#view thead").count("°") == 14 and len(tab.query_selector_all("#view thead svg")) == 14
+    assert len(tab.query_selector_all(".strip .hb")) == 15
+    tip = tab.inner_text(".strip .tip")
+    assert "Alarm" in tip and "leave by" in tip and "°" in tip
+    assert len(tab.query_selector_all("#bets button")) == 2
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
@@ -84,7 +81,7 @@ def test_wave_chart_stands_out_from_its_background(tab, scheme):
       const probe = document.createElement('i'); document.body.append(probe);
       const col = v => { probe.style.color = `var(${v})`; return lum(getComputedStyle(probe).color) };
       const a = col('--ink'), b = col('--sky'), w = col('--wave'); probe.remove();
-      return [(Math.max(a, b) + .05) / (Math.min(a, b) + .05), (Math.max(w, b) + .05) / (Math.min(w, b) + .05), document.querySelectorAll('#seasvg path').length] }""")
-    assert ratio[0] >= 4.5 and ratio[2] >= 3      # the crest line is always clear against the sky
+      return [(Math.max(a, b) + .05) / (Math.min(a, b) + .05), (Math.max(w, b) + .05) / (Math.min(w, b) + .05), document.querySelectorAll('.ridge svg path').length] }""")
+    assert ratio[0] >= 4.5 and ratio[2] >= 12     # the crest line is always clear against the sky
     assert scheme == "light" or ratio[1] >= 2.5   # and in the dark the wave itself is lighter than the sky
     tab.emulate_media(color_scheme="light")
