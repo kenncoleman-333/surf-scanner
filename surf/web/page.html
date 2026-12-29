@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8">
-<title>Surf fortnight explorer</title>
-<meta name="claude:search" content="An explorable surf forecast chart for six Surf Coast beaches over 14 days. The viewer taps days and beaches, drags sliders for wave size, biggest wave and earliest alarm, and switches forecast models on and off; stars, likelihood and alarm times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
+<title>Surf Scanner</title>
+<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches over 14 days. The viewer taps days and beaches, drags sliders for wave size, biggest wave and earliest alarm, and switches forecast models on and off; stars, likelihood and alarm times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
-:root{--g:max(16px,4vw,calc((100vw - 1240px)/2 + 4vw));color-scheme:light dark;--sky:light-dark(#aee4e0,#12333b);--ink:light-dark(#052d37,#eaf7f6);--soft:light-dark(#1d4f59,#b4d6d6);--sea:light-dark(#0a4a57,#062f39);--wave:light-dark(#0a4a57,#4fa3ae);--haze:light-dark(#0a4a5759,#5fb4bd4d);--col:light-dark(#ffffff5c,#ffffff14);--pick:light-dark(#ffffffb8,#ffffff33);--foam:#fff;--mist:#bfe0e0;--card:light-dark(#d9f3f0,#1b434c);--yel:#ffd400;--red:#d8232a;--lim:light-dark(#b5121b,#ff8d86);--line:#ffffff33}
+:root{--g:max(16px,4vw,calc((100vw - 1240px)/2 + 4vw));color-scheme:light dark;--sky:light-dark(#aee4e0,#12333b);--ink:light-dark(#052d37,#eaf7f6);--soft:light-dark(#1d4f59,#b4d6d6);--sea:light-dark(#0a4a57,#062f39);--wave:light-dark(#0a4a57,#4fa3ae);--haze:light-dark(#0a4a5759,#5fb4bd4d);--col:light-dark(#ffffff5c,#ffffff14);--pick:light-dark(#ffffffb8,#ffffff33);--foam:#fff;--mist:#bfe0e0;--yel:#ffd400;--red:#d8232a;--lim:light-dark(#b5121b,#ff8d86);--line:#ffffff33}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sea);color:var(--foam);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -13,21 +13,21 @@ h1,h2,p{margin:0}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 h2{font-size:clamp(23px,3vw,30px);line-height:1.12;font-weight:750;font-stretch:106%}
 .in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
-header{background:var(--sky);color:var(--ink);padding-top:clamp(16px,3vw,32px)}
+header{background:var(--sky);color:var(--ink);padding-top:clamp(8px,2vw,24px)}
 .opt{align-items:center;margin-top:14px}
 .scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
-#view{color:var(--ink);margin-top:14px;padding-bottom:16px}
-#view table{border-collapse:separate;border-spacing:3px;table-layout:fixed;width:calc(100% - var(--g) + 3px);min-width:900px}
-#view th,#view td{padding:0;font-weight:400;text-align:center}
-#view thead th{font-size:14px;line-height:1.2;padding:5px 0 3px;border-radius:8px}
-#view thead svg{width:17px;height:17px;vertical-align:-4px;margin-right:2px}
-#view thead .wx{display:block;font-size:13px;margin-top:2px}
+#dates{padding:5px 0 1px}
+#view{color:var(--ink);margin-top:6px;padding-bottom:16px}
+:is(#view,#dates) table{border-collapse:separate;border-spacing:3px;table-layout:fixed;width:calc(100% - var(--g) + 3px);min-width:900px}
+:is(#view,#dates) th,#view td{padding:0;font-weight:400;text-align:center}
+:is(#view,#dates) thead th{font-size:14px;line-height:1.2;padding:5px 0 3px;border-radius:8px}
+:is(#view,#dates) thead svg{width:17px;height:17px;vertical-align:-4px;margin-right:2px}
+:is(#view,#dates) thead .wx{display:block;font-size:13px;margin-top:2px}
 #view tbody td,#view tbody .nm{padding-bottom:14px}
-#view .off{background:var(--col)}#view .sel{background:var(--pick);box-shadow:inset 0 4px 0 var(--red)}
-#view .nm{width:calc(var(--g) + 92px);position:sticky;left:0;z-index:2;background:var(--sky);box-shadow:0 0 0 3px var(--sky);border-radius:0;text-align:left;font-weight:700;font-size:14px;line-height:1.15;padding:0 6px 0 var(--g)}
-.strip{background:var(--card);border-radius:12px;padding:7px 12px 9px;color:var(--ink)}
-.strip h2{margin:0 0 4px;font-size:14px;line-height:1.3;font-weight:750}.strip h2 span{font-weight:400;color:var(--soft)}
-.tip{font-size:14px;line-height:1.3;color:var(--soft);margin:0 0 2px}
+:is(#view,#dates) .off{background:var(--col)}:is(#view,#dates) .sel{background:var(--pick);box-shadow:inset 0 4px 0 var(--red)}
+:is(#view,#dates) .nm{width:calc(var(--g) + 92px);position:sticky;left:0;z-index:2;background:var(--sky);box-shadow:0 0 0 3px var(--sky);border-radius:0;text-align:left;font-weight:700;font-size:14px;line-height:1.15;padding:0 6px 0 var(--g)}
+.strip h2{font-size:clamp(20px,2.2vw,26px);line-height:1.15;font-weight:800;font-stretch:108%;letter-spacing:-.015em}
+.tip{font-size:14px;line-height:1.35;margin:1px 0 0}.tip span{display:block}
 .h{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;font-size:clamp(13px,3.1cqw,14px);line-height:1.3;text-align:center}
 .hb{height:60px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1.5px solid var(--ink)}
 .hb b{font-weight:700}.hb i{display:block;border-radius:4px 4px 0 0;background:var(--wave);height:calc(var(--m)*41px)}
@@ -38,7 +38,18 @@ header{background:var(--sky);color:var(--ink);padding-top:clamp(16px,3vw,32px)}
 .ridge button{min-height:0;padding:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1px;line-height:1.05}
 .ridge button b{font-size:15px}.ridge button span{font-size:13px}.ridge .lo b{font-weight:500}
 .ridge [aria-pressed=true]{outline:3px solid var(--red);outline-offset:-2px}
-.under{margin:6px var(--g) 0;container-type:inline-size}
+/* Top section: the summary, the chosen day beside it, and the dates. All of it stays put while the beaches scroll */
+#top{background:var(--sky);padding-top:8px;position:relative;z-index:4;box-shadow:0 7px 8px -7px #0007}
+#dots::after{content:"";position:absolute;inset:auto var(--g) 0;visibility:visible;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+@media(min-height:560px){#top{position:sticky;top:0}}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slide{flex:0 0 100%;padding:0 var(--g) 10px;scroll-snap-align:start;container-type:inline-size}
+#top:not(.open) #track{overflow:hidden}
+#dots{position:relative;visibility:hidden;display:flex;justify-content:center;gap:6px;padding-bottom:7px}.open #dots{visibility:visible}
+@media(min-width:900px){.strip{display:grid;grid-template-columns:350px minmax(0,1fr);gap:0 30px;align-items:start}#track{min-height:128px}}
+#dots i{width:6px;height:6px;border-radius:3px;background:var(--ink);opacity:.3}#dots.b i:last-child,#dots:not(.b) i:first-child{opacity:1}
+.strip{animation:in .26s ease-out}@keyframes in{from{transform:translateX(calc(var(--from,1)*36px));opacity:0}}
+@media(prefers-reduced-motion:reduce){.strip{animation:none}}
 
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
@@ -58,20 +69,19 @@ section+section{border-top:1px solid var(--line)}
 label.s{display:block}label.s span{display:flex;justify-content:space-between;align-items:end;gap:10px;font-weight:600;line-height:1.3}
 label.s output{color:var(--yel);white-space:nowrap;flex:none}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--yel);background:none;display:block}
-#bets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px;align-items:start}
-#bets button{display:block;text-align:left;padding:0;line-height:1.4;font-size:17px}
+#bets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 44px;align-items:start}
+#bets button{display:block;text-align:left;padding:0;line-height:1.35;font-size:15px}
 #bets button span{display:block}
 #bets button .k{font-weight:700;color:var(--soft)}
-#bets button b{display:block;font-size:clamp(27px,3.6vw,42px);line-height:1.08;font-weight:800;font-stretch:108%;letter-spacing:-.015em;text-wrap:balance;margin:3px 0 7px}
+#bets button b{display:block;font-size:clamp(20px,2.2vw,26px);line-height:1.15;font-weight:800;font-stretch:108%;letter-spacing:-.015em;text-wrap:balance;margin:1px 0 2px}
 details summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--mist)}footer a{color:#fff}
 @media(max-width:760px){#bets{grid-template-columns:minmax(0,1fr)}
 }
 </style></head><body>
-<header><div class="in">
+<header>
 <h1 class="sr">Surf scanner</h1>
-<div id="bets"></div>
-</div>
+<div id="top"><div id="track"><div class="slide"><div id="bets"></div></div><div class="slide" id="card" aria-live="polite"></div></div><div id="dots" aria-hidden="true"><i></i><i></i></div><div class="scroll" id="dates" aria-hidden="true"></div></div>
 <div id="view"></div>
 </header>
 <main class="deep">
@@ -96,7 +106,7 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 /*SCORE*/
 const D=/*DATA*/;
 const $=i=>document.getElementById(i);
-const DEF={start:'home',scale:0,max:2,floor:6,beach:D.open.beach,day:D.open.day,off:1,tall:180};
+const DEF={start:'home',scale:0,max:2,floor:6,beach:D.open.beach,day:D.open.day,off:1,tall:180,open:0};
 let S=structuredClone(DEF),R=[],B0=null;
 let U=null;
 try{const t=+localStorage.getItem('surf-tall');if(t>=110&&t<=200)S.tall=t}catch(e){}
@@ -146,19 +156,26 @@ const hours=(d,b)=>{const r=R[d][b],w=wins(r);return r.hs.map((_,i)=>{const h=i+
 const SD={offshore:'off','cross-off':'x-off',cross:'cross','cross-on':'x-on',onshore:'on'},FULL={offshore:'offshore','cross-off':'cross-offshore',cross:'cross-shore','cross-on':'cross-onshore',onshore:'onshore'};
 const TOP=2.2;
 const tight=q=>span(q).replace(' to ','–').replace(/ (am|pm)/g,'$1');
-const head=r=>{const w=wins(r);return`${D.beaches[r.b].n}, ${short(r.d)} <span>${r.s?`${r.s}★ ${r.p}%, ${(w.length?w:[r.win]).map(tight).join(', ')}`:'No go, '+(WHY[r.why]||r.why)}</span>`};
-// What the day asks of you: size on your body, when to get up, the weather
-const tip=r=>{if(!r.win)return'';const w=hourWx(r.d,r.b,r.win[0]),z=onYou(sizeAt(r.d,r.b,r.win)),a=r.win[0]-lead(r.b);return`<p class="tip">${z[0].toUpperCase()+z.slice(1)}. Alarm ${clk(a)}, leave by ${clk(a+1)}.${w?` ${w.t}°, ${w.k}.`:''}</p>`};
+// What the day asks of you: how good, the weather, size on your body, when to get up
+const tip=r=>{if(!r.win)return`<p class="tip"><span>No go, ${WHY[r.why]||r.why}.</span></p>`;const w=hourWx(r.d,r.b,r.win[0]),z=onYou(sizeAt(r.d,r.b,r.win)),a=r.win[0]-lead(r.b),g=wins(r);
+ return`<p class="tip"><span>${r.s}★ ${r.p}%, ${(g.length?g:[r.win]).map(tight).join(', ')}.${w?` ${w.t}°, ${w.k}.`:''}</span><span>${z[0].toUpperCase()+z.slice(1)}. Alarm ${clk(a)}, leave by ${clk(a+1)}.</span></p>`};
 function strip(d,b){const H=hours(d,b),run=[];for(const x of H){const l=run[run.length-1];l&&l.sd==x.sd?l.n++:run.push({sd:x.sd,n:1})}
  const big=run.reduce((a,q)=>q.n>a.n?q:a);
- return`<div class="strip"><h2>${head(R[d][b])}</h2>${tip(R[d][b])}<div class="h">${H.map(x=>`<div class="hb ${x.win?'win':x.no?'no':''}"><b>${x.m.toFixed(1)}</b><i style="--m:${Math.min(1,x.m/TOP)}"></i></div>`).join('')}${[6,9,12,15,18].map(h=>`<span class="t">${clk(h)}</span>`).join('')}</div>
- <div class="h">${H.map(x=>`<span>${x.sp??'–'}</span>`).join('')}${run.map(q=>`<span class="sd" style="grid-column:span ${q.n}" title="${FULL[q.sd]||''}">${q==big&&q.n>=6?FULL[q.sd]+', km/h':q.n>=5?FULL[q.sd]:q.n>2?q.sd=='offshore'?'off':q.sd=='onshore'?'on':q.sd:q.n>1||SD[q.sd]?.length<4?SD[q.sd]:'·'}</span>`).join('')}</div></div>`}
+ return`<div class="strip"><div><h2>${D.beaches[b].n}, ${short(d)}</h2>${tip(R[d][b])}</div><div><div class="h">${H.map(x=>`<div class="hb ${x.win?'win':x.no?'no':''}"><b>${x.m.toFixed(1)}</b><i style="--m:${Math.min(1,x.m/TOP)}"></i></div>`).join('')}${[6,9,12,15,18].map(h=>`<span class="t">${clk(h)}</span>`).join('')}</div>
+ <div class="h">${H.map(x=>`<span>${x.sp??'–'}</span>`).join('')}${run.map(q=>`<span class="sd" style="grid-column:span ${q.n}" title="${FULL[q.sd]||''}">${q==big&&q.n>=6?FULL[q.sd]+', km/h':q.n>=5?FULL[q.sd]:q.n>2?q.sd=='offshore'?'off':q.sd=='onshore'?'on':q.sd:q.n>1||SD[q.sd]?.length<4?SD[q.sd]:'·'}</span>`).join('')}</div></div></div>`}
 const ridgeMax=b=>Math.max(...D.sea.flatMap(d=>[...Array(8).keys()].map(j=>med(d[b].map(m=>m[j]/100).filter(Boolean))*size())));
 // Fortnight curve for one beach, one unit wide per day
 function curve(b,o={}){const pt=[];for(let d=0;d<14;d++)for(let j=0;j<8;j++){const a=D.sea[d][b].map(m=>m[j]/100*size()).filter(Boolean);if(a.length)pt.push([d+j/8,med(a)])}
  const mx=o.fit?ridgeMax(b):2.4,Y=m=>100-Math.min(m,mx)/mx*(o.fit?97:88),p=pt.map(q=>q[0]+' '+Y(q[1]).toFixed(1)).join('L'),e=`L14 ${Y(pt[pt.length-1][1])}`,area=`M${p}${e}V100H0Z`,id='k'+b;
  return`<svg viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true"><clipPath id="${id}"><path d="${area}"/></clipPath><rect width="14" y="${Y(U.high)}" height="${Y(U.low)-Y(U.high)}" fill="var(--col)"/>${o.sel!=null?`<rect x="${o.sel}" width="1" height="100" fill="var(--pick)"/>`:''}<path d="${area}" fill="var(--wave)" opacity="${o.op||1}"/>${o.win?`<g clip-path="url(#${id})">${R.map((r,d)=>wins(r[b]).map(w=>`<rect x="${d+w[0]/24}" width="${(w[1]-w[0])/24}" height="100" fill="var(--yel)"/>`).join('')).join('')}</g>`:''}<path d="M${p}${e}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
-const view=()=>`<div class="scroll" id="sc"><table aria-label="Every beach, next 14 days"><thead><tr><th class="nm"></th>${D.days.map((q,d)=>{const w=dayWx(d,S.beach);return`<th class="${q.off?'off':''}${d==S.day?' sel':''}">${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'short'})}${w?`<span class="wx">${icon(w.k)}${w.t}°</span>`:''}</th>`}).join('')}</tr></thead><tbody>${D.beaches.map((x,b)=>`<tr><th class="nm">${x.n}</th><td colspan="14"><div class="ridge" style="--c:${Math.round(20*ridgeMax(b))}px;height:${Math.max(28,Math.round(20*ridgeMax(b))+(R.some(q=>q[b].s>=3)?31:R.some(q=>q[b].s)?17:0))}px">${curve(b,{win:1,op:.55,fit:1})}<div>${R.map((_,d)=>{const y=R[d][b];return`<button data-g="${d},${b}" class="${y.s<3?'lo':''}" aria-pressed="${d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':''}</b><span>${y.s>=3?y.p+'%':''}</span></button>`}).join('')}</div></div></td></tr>`).join('')}</tbody></table></div><div class="under" aria-live="polite">${strip(S.day,S.beach)}</div>`;
+// Rows run down the coast from Ocean Grove. The order in config/beaches.json only settles ties
+const COAST=D.beaches.map((x,b)=>[x,b]).sort((p,q)=>(q[0].x||0)-(p[0].x||0));
+const dates=()=>`<table><thead><tr><th class="nm"></th>${D.days.map((q,d)=>{const w=dayWx(d,S.beach);return`<th class="${q.off?'off':''}${S.open&&d==S.day?' sel':''}">${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'short'})}${w?`<span class="wx">${icon(w.k)}${w.t}°</span>`:''}</th>`}).join('')}</tr></thead></table>`;
+const view=()=>`<div class="scroll" id="sc"><table aria-label="Every beach, next 14 days"><tbody>${COAST.map(([x,b])=>`<tr><th class="nm">${x.n}</th><td colspan="14"><div class="ridge" style="--c:${Math.round(20*ridgeMax(b))}px;height:${Math.max(28,Math.round(20*ridgeMax(b))+(R.some(q=>q[b].s>=3)?31:R.some(q=>q[b].s)?17:0))}px">${curve(b,{win:1,op:.55,fit:1})}<div>${R.map((_,d)=>{const y=R[d][b];return`<button data-g="${d},${b}" class="${y.s<3?'lo':''}" aria-pressed="${!!S.open&&d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':''}</b><span>${y.s>=3?y.p+'%':''}</span></button>`}).join('')}</div></div></td></tr>`).join('')}</tbody></table></div>`;
+// Slides the chosen day in beside the summary, and away again
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let shut=0;
+const slide=to=>{const t=$('track');clearTimeout(shut);if(to)$('top').classList.add('open');else shut=setTimeout(()=>{$('card').innerHTML='';$('top').classList.remove('open')},calm.matches?0:320);
+ t.scrollTo({left:to?t.clientWidth:0,behavior:calm.matches?'auto':'smooth'})};
 function render(){use();
  R=D.days.map((_,d)=>D.beaches.map((_,b)=>score(d,b)));
  // First day on offer: today, or tomorrow once the evening check has moved the forecast on
@@ -169,20 +186,29 @@ function render(){use();
  const nk=past>13?'Last day of an old forecast':t0==TD?'Best bet today':TD<0&&t0==0?'Next up':'',nv=verdict(near);
  $('bets').innerHTML=bet(`${nk}, ${long(near.d)}`,near,near.win?`${D.beaches[near.b].n}, ${span(near.win)}`:near.why=='too late'?'Too late to get there':'No good surf',near.win?[`${near.s}★, ${near.p}% chance. ${nv[0].toUpperCase()+nv.slice(1)}.`,cond(near),`Leave by ${clk(near.win[0]-lead(near.b)+1)}`]:[near.why=='too late'?'The best of it has been and gone.':'No beach works.'])
  +(B0?bet('Best in the weeks ahead',B0,B0.win?`${D.beaches[B0.b].n}, ${short(B0.d)}`:'No good surf yet',B0.win?[`${B0.s}★, ${B0.p}% chance. ${span(B0.win)}.`,cond(B0),`Alarm ${clk(B0.win[0]-lead(B0.b))}, leave by ${clk(B0.win[0]-lead(B0.b)+1)}`]:['Try a bigger wave limit or an earlier alarm.']):'');
- const x0=$('sc')?.scrollLeft||0;$('view').innerHTML=view();$('sc').scrollLeft=x0;
+ const x0=$('sc')?.scrollLeft||0;$('dates').innerHTML=dates();$('view').innerHTML=view();
+ // The dates sit in the frozen section, so the two sideways scrolls are kept together
+ const pair=[$('sc'),$('dates')];$('sc').scrollLeft=$('dates').scrollLeft=x0;
+ $('sc').onscroll=$('dates').onscroll=e=>{const o=pair[+(e.target==pair[0])];if(Math.abs(o.scrollLeft-e.target.scrollLeft)>.5)o.scrollLeft=e.target.scrollLeft};
+ if(S.open)$('card').innerHTML=strip(S.day,S.beach);
  $('o-scale').textContent=S.scale?(S.scale>0?S.scale+'% bigger':-S.scale+'% smaller'):'As forecast';$('o-max').textContent=m1(S.max);$('o-tall').textContent=S.tall+' cm';$('r-tall').value=S.tall;$('o-floor').textContent=clk(floor());
  $('r-scale').value=S.scale;$('r-max').value=S.max;$('r-floor').value=floor();
  document.querySelectorAll('[data-start]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.start==S.start));document.querySelectorAll('[data-off]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.off==S.off));
 }
 const set=o=>{const f=document.activeElement,key=f&&Object.entries(f.dataset||{})[0],box=f?.closest?.('[id]')?.id;Object.assign(S,o);render();if(key&&!document.contains(f)&&box)$(box)?.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({preventScroll:true});window.claude?.hot?.snapshot?.(()=>S)};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const q=t.dataset;
- if(q.g){const[d,b]=q.g.split(',').map(Number);set({day:d,beach:b})}else if(q.start)set({start:q.start});else if(q.off!=null)set({off:+q.off});
- else if(t.id=='reset')set({...structuredClone(DEF),day:S.day,beach:S.beach,tall:S.tall})});
+ if(q.g){const[d,b]=q.g.split(',').map(Number);const same=S.open&&d==S.day&&b==S.beach,row=t.closest('.ridge');if(same&&!row)return slide(1);
+  const y=t.getBoundingClientRect().top;$('card').style.setProperty('--from',S.open&&d<S.day?-1:1);set({day:d,beach:b,open:same?0:1});slide(S.open);
+  // Keep the tapped square under the finger if the top section changed height
+  const n=row&&document.querySelector(`.ridge [data-g="${q.g}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}else if(q.start)set({start:q.start});else if(q.off!=null)set({off:+q.off});
+ else if(t.id=='reset')set({...structuredClone(DEF),day:S.day,beach:S.beach,tall:S.tall,open:S.open})});
 document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
 $('r-scale').addEventListener('input',e=>set({scale:+e.target.value}));$('r-max').addEventListener('input',e=>set({max:+e.target.value}));$('r-floor').addEventListener('input',e=>set({floor:+e.target.value}));
 $('r-tall').addEventListener('input',e=>{set({tall:+e.target.value});try{localStorage.setItem('surf-tall',S.tall)}catch(x){}});
 $('stamp').textContent=D.stamp;$('miss').textContent=D.problems.length?'Missing today: '+D.problems.join('; ')+'.':'';
-const boot=s=>{if(s&&s.tall)S={...S,...s};render();const c=$('sc'),n=c.querySelector('.nm').offsetWidth,t=c.querySelector('.sel');c.scrollLeft=t.offsetLeft+t.offsetWidth/2-n-(c.clientWidth-n)/2};
+const boot=s=>{if(s&&s.tall)S={...S,...s};render();if(S.open)slide(1);const c=$('sc'),n=c.querySelector('.nm').offsetWidth,t=$('dates').querySelectorAll('th')[S.day+1];c.scrollLeft=t.offsetLeft+t.offsetWidth/2-n-(c.clientWidth-n)/2};
+$('track').addEventListener('scroll',e=>$('dots').classList.toggle('b',e.target.scrollLeft>e.target.clientWidth/2),{passive:true});
+new ResizeObserver(()=>{const t=$('track');if(S.open&&$('dots').classList.contains('b'))t.scrollLeft=t.clientWidth}).observe($('track'));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script></body></html>

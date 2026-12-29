@@ -1,9 +1,28 @@
 """Builds replies shaped like Open-Meteo's, from plain functions of beach and local time."""
 import datetime as dt
+import tempfile
+from pathlib import Path
 
-from surf.config import BEACHES, NAMES, TZ
-from surf.fetch import WAVE_MODELS, WIND_MODELS, Forecast
+from surf.config import BEACHES, NAMES, ROOT, TZ
+from surf.fetch import WAVE_MODELS, WIND_MODELS, Forecast, load_raw, save_raw
 
+# The saved forecast was recorded at these six places, in this order. Each beach borrows its nearest one,
+# so beaches can be added without recording again. Good for testing the code, not for judging a beach.
+RECORDED = [(-38.343, 144.325), (-38.428, 144.187), (-38.413, 144.190), (-38.470, 144.100), (-38.541, 143.978), (-38.636, 143.892)]
+
+
+def _live():
+    saved = load_raw(ROOT / "tests/fixtures/live-2026-12-28.json.gz")
+    near = [min(range(6), key=lambda i: (b["lat"] - RECORDED[i][0]) ** 2 + (b["lon"] - RECORDED[i][1]) ** 2) for b in BEACHES]
+    for kind in ("wave", "wind"):
+        saved[kind] = {m: [rows[i] for i in near] for m, rows in saved[kind].items()}
+    saved["tide"] = [saved["tide"][i] for i in near]
+    path = Path(tempfile.mkdtemp()) / "live.json.gz"
+    save_raw(saved, path)
+    return str(path)
+
+
+LIVE = _live()
 FACES = {b["name"]: b["faces"] for b in BEACHES}
 
 

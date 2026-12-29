@@ -12,7 +12,7 @@ BASE = SET["travel"]["base_name"]
 
 def page_data(fc, now, call):
     d = {"cfg": {k: SET[k] for k in ("size", "wind", "evenness", "window", "travel", "likelihood", "alerts")},
-         "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"]} for b in BEACHES],
+         "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"], "x": b["lon"]} for b in BEACHES],
          "days": [], "w": [], "v": [], "sea": [], "wx": [], "call": call or "", "problems": fc.problems, "open": {"day": 0, "beach": NAMES.index(BASE)}}
     for k in range(1, 15):
         date = now.date() + dt.timedelta(days=k)

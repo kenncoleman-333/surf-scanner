@@ -9,12 +9,13 @@ from surf.config import NAMES, ROOT, now_local
 from surf.fetch import Forecast, load_raw
 from surf.output import page_data
 from surf.score import score_day
+from synth import LIVE
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
 def test_page_and_python_agree(tmp_path):
     now = now_local("2026-12-28T19:00")
-    f = Forecast(load_raw(ROOT / "tests/fixtures/live-2026-12-28.json.gz"))
+    f = Forecast(load_raw(LIVE))
     d = page_data(f, now, "")
     (tmp_path / "d.json").write_text(json.dumps(d))
     js = """const {rules}=require(process.argv[1]),D=JSON.parse(require('fs').readFileSync(process.argv[2]));
@@ -30,4 +31,4 @@ def test_page_and_python_agree(tmp_path):
                 s, p, win = out[start][k - 1][b]
                 assert (s, p, tuple(win) if win else None) == (r["stars"], r["likely"], r["window"]), (start, k, n)
                 checked += 1
-    assert checked == 168
+    assert checked == 28 * len(NAMES)

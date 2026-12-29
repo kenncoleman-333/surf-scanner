@@ -1,6 +1,6 @@
 # Surf scanner
 
-A small tool that answers two questions for six Surf Coast beaches: is a coming weekend worth booking, and is tomorrow worth the drive?
+A small tool that answers two questions for thirteen Surf Coast and Bellarine beaches: is a coming weekend worth booking, and is tomorrow worth the drive?
 
 It reads open forecasts from [Open-Meteo](https://open-meteo.com/), scores each day in **stars** (how good) and **likelihood** (how sure), and speaks only when its call changes.
 

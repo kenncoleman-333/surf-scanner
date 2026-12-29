@@ -9,7 +9,7 @@ from surf.__main__ import main
 from surf.config import BEACHES, HOURS, NAMES, SET, TZ, now_local
 from surf.fetch import Forecast, load_raw
 from surf.score import face, first_reachable, gentler, hour_score, lead_hours, rank, score_all, score_day, sun, wind_class
-from synth import FACES, FLAT, GLASS, GOOD, ONSHORE, fc, offshore, raw
+from synth import FACES, FLAT, GLASS, GOOD, LIVE, ONSHORE, fc, offshore, raw
 
 MON = now_local("2027-02-01T19:00")   # Monday evening. Sat 6 and Sun 7 Feb are 5 and 6 days out
 SAT, SUN = dt.date(2027, 2, 6), dt.date(2027, 2, 7)
@@ -176,7 +176,7 @@ def test_live_swell_filed_as_wind_waves_uses_the_total():
 
 
 def test_live_european_waves_count_without_swell_fields():
-    f = Forecast(load_raw("tests/fixtures/live-2026-12-28.json.gz"))
+    f = Forecast(load_raw(LIVE))
     assert len(f.wave) == 4 and len(f.wind) == 3 and f.problems == []
     assert "ecmwf_wam" in f.day("wave", "Fairhaven", dt.date(2027, 1, 10))
     assert f.tides("Fairhaven", dt.date(2026, 12, 30))
@@ -252,7 +252,7 @@ def test_gentler_beach_named_when_big():
 
 
 def test_run_from_saved_live_forecast(tmp_path):
-    a = ["run", "--fixtures", "tests/fixtures/live-2026-12-28.json.gz", "--now", "2026-12-28T19:00", "--state", str(tmp_path / "s"), "--out", str(tmp_path / "o")]
+    a = ["run", "--fixtures", LIVE, "--now", "2026-12-28T19:00", "--state", str(tmp_path / "s"), "--out", str(tmp_path / "o")]
     assert main(a) == 0
     msg = json.loads((tmp_path / "o/message.json").read_text())
     assert msg["notify"] and len(msg["text"]) <= 140 and msg["sample"]

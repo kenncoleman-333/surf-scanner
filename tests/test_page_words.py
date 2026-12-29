@@ -1,10 +1,11 @@
 """The page must read plainly: no surf jargon on screen, big enough text, big enough buttons."""
 import pytest
 
-from surf.config import ROOT, now_local
+from surf.config import NAMES, now_local
 from surf.fetch import Forecast, load_raw
 from surf.output import page
 from surf.score import score_all
+from synth import LIVE
 
 pw = pytest.importorskip("playwright.sync_api")
 # Offshore, onshore and cross are wanted on the page, so they are not listed
@@ -14,7 +15,7 @@ JARGON = ["glassy", "on the face", "re-score", "likelihood", "likely", "window",
 @pytest.fixture(scope="module")
 def tab(tmp_path_factory):
     now = now_local("2026-12-28T19:00")
-    f = Forecast(load_raw(ROOT / "tests/fixtures/live-2026-12-28.json.gz"))
+    f = Forecast(load_raw(LIVE))
     path = tmp_path_factory.mktemp("page") / "index.html"
     path.write_text(page(f, now, "Latest alert: none.", score_all(f, now, range(1, 15), "home")))
     with pw.sync_playwright() as p:
@@ -35,7 +36,7 @@ def test_no_jargon_on_screen(tab):
     for d in tab.query_selector_all("details"):
         d.evaluate("e => e.open = true")
     for day in range(14):
-        for beach in range(6):
+        for beach in range(len(NAMES)):
             tab.click(f'.ridge [data-g="{day},{beach}"]')
             text = tab.inner_text("body").lower()
             assert [w for w in JARGON if w in text] == []
@@ -52,7 +53,7 @@ def test_text_and_buttons_are_big_enough(tab):
 
 
 def test_height_changes_the_words_not_the_score(tab):
-    tab.click('.ridge [data-g="5,3"]')
+    tab.click('.ridge [aria-label^="Fairhaven, Sunday 3 January"]')
 
     def tall(cm):
         tab.eval_on_selector("#r-tall", "(e, v) => { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }", cm)
@@ -65,12 +66,38 @@ def test_height_changes_the_words_not_the_score(tab):
 def test_everything_shows_without_a_tap(tab):
     tab.reload()
     tab.wait_for_timeout(300)
-    assert len(tab.query_selector_all(".ridge button")) == 84 and len(tab.query_selector_all(".ridge svg")) == 6
-    assert tab.inner_text("#view thead").count("°") == 14 and len(tab.query_selector_all("#view thead svg")) == 14
+    assert len(tab.query_selector_all(".ridge button")) == 14 * len(NAMES) and len(tab.query_selector_all(".ridge svg")) == len(NAMES)
+    assert tab.inner_text("#dates thead").count("°") == 14 and len(tab.query_selector_all("#dates thead svg")) == 14
+    assert tab.query_selector(".strip") is None
+    tab.click('.ridge [aria-label^="Fairhaven, Sunday 3 January"]')
     assert len(tab.query_selector_all(".strip .hb")) == 15
     tip = tab.inner_text(".strip .tip")
     assert "Alarm" in tip and "leave by" in tip and "°" in tip
     assert len(tab.query_selector_all("#bets button")) == 2
+
+
+def test_same_day_again_puts_the_day_away(tab):
+    tab.reload()
+    square = '.ridge [aria-label^="Wye River, Saturday 2 January"]'
+    tab.click(square)
+    tab.wait_for_timeout(900)
+    box = tab.locator(".strip h2").bounding_box()
+    assert tab.inner_text(".strip h2") == "Wye River, Sat 2 Jan" and 0 <= box["x"] < 100 and 0 <= box["y"] < 300
+    tab.click(square)
+    tab.wait_for_timeout(900)
+    assert tab.query_selector(".strip") is None and tab.query_selector(".ridge [aria-pressed=true]") is None
+    assert tab.locator("#bets button").first.bounding_box()["x"] < 100
+
+
+def test_summary_and_dates_stay_while_beaches_scroll(tab):
+    tab.reload()
+    tab.evaluate("scrollTo(0, 420)")
+    tab.eval_on_selector("#sc", "e => { e.scrollLeft = 300 }")
+    tab.wait_for_timeout(200)
+    assert tab.locator("#top").bounding_box()["y"] == 0
+    assert tab.evaluate("document.getElementById('dates').scrollLeft") == 300
+    assert tab.evaluate("""[...document.querySelectorAll('#dates th')].slice(1).every((h, i) => Math.abs(h.getBoundingClientRect().left
+      - document.querySelectorAll('.ridge')[0].querySelectorAll('button')[i].getBoundingClientRect().left) < 3)""")
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
