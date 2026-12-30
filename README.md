@@ -37,6 +37,7 @@ python -m pytest -q
 
 - `config/settings.json`: every threshold, with a note on where it came from
 - `config/beaches.json`: how each beach faces and how sheltered it is
+- `docs/index.html`: the page as GitHub Pages serves it, copied from `out/index.html` after each evening check
 - `config/places.json`: drive times behind the page's "Leaving from" list. The alerts don't use it
 - `config/calendar.json`: Victorian public holidays and school terms
 - `surf/score.py`: the surf rules. `surf/web/score.js` is the same rules for the page, and a test fails if they differ
