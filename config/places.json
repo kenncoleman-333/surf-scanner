@@ -1,0 +1,43 @@
+{
+  "note": "Drive times in minutes, for the page's 'Leaving from' list. Town-to-town legs follow published visitor times where there are any and are estimates elsewhere. The last few minutes to each beach are estimates. No traffic. Not used by the alerts, which leave from home or Fairhaven.",
+  "places": [
+    {"name": "Melbourne", "lat": -37.814, "lon": 144.963},
+    {"name": "Werribee", "lat": -37.900, "lon": 144.659},
+    {"name": "Ballarat", "lat": -37.562, "lon": 143.850},
+    {"name": "Geelong", "lat": -38.149, "lon": 144.361},
+    {"name": "Colac", "lat": -38.340, "lon": 143.585},
+    {"name": "Queenscliff", "lat": -38.267, "lon": 144.661},
+    {"name": "Ocean Grove", "lat": -38.264, "lon": 144.522},
+    {"name": "Barwon Heads", "lat": -38.281, "lon": 144.491},
+    {"name": "Torquay", "lat": -38.331, "lon": 144.326},
+    {"name": "Anglesea", "lat": -38.407, "lon": 144.186},
+    {"name": "Aireys Inlet", "lat": -38.460, "lon": 144.106},
+    {"name": "Lorne", "lat": -38.541, "lon": 143.975},
+    {"name": "Wye River", "lat": -38.635, "lon": 143.891},
+    {"name": "Apollo Bay", "lat": -38.757, "lon": 143.669}
+  ],
+  "legs": [
+    ["Melbourne", "Geelong", 60], ["Melbourne", "Torquay", 75], ["Melbourne", "Werribee", 35], ["Melbourne", "Ballarat", 90],
+    ["Werribee", "Geelong", 35], ["Werribee", "Torquay", 50],
+    ["Ballarat", "Geelong", 65], ["Geelong", "Colac", 55], ["Geelong", "Torquay", 25], ["Geelong", "Anglesea", 35],
+    ["Geelong", "Barwon Heads", 22], ["Geelong", "Ocean Grove", 26], ["Geelong", "Queenscliff", 30],
+    ["Queenscliff", "Ocean Grove", 15], ["Ocean Grove", "Barwon Heads", 6], ["Barwon Heads", "Torquay", 22],
+    ["Torquay", "Anglesea", 18], ["Anglesea", "Aireys Inlet", 12], ["Aireys Inlet", "Lorne", 20],
+    ["Lorne", "Wye River", 20], ["Wye River", "Apollo Bay", 40], ["Colac", "Lorne", 55], ["Colac", "Apollo Bay", 70]
+  ],
+  "beaches": {
+    "Ocean Grove": {"Ocean Grove": 4},
+    "Raffs Beach": {"Ocean Grove": 5, "Barwon Heads": 5},
+    "13th Beach": {"Barwon Heads": 6, "Torquay": 20},
+    "Point Impossible": {"Torquay": 10},
+    "Torquay Surf Beach": {"Torquay": 4},
+    "Fishos": {"Torquay": 4},
+    "Anglesea Main": {"Anglesea": 3},
+    "Point Roadknight": {"Anglesea": 5},
+    "Urquhart Bluff": {"Anglesea": 7, "Aireys Inlet": 6},
+    "Fairhaven": {"Aireys Inlet": 4},
+    "Spout Creek": {"Aireys Inlet": 8, "Lorne": 13},
+    "Lorne Main": {"Lorne": 3},
+    "Wye River": {"Wye River": 2}
+  }
+}

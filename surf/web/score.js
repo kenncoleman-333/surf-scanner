@@ -15,7 +15,7 @@ function rules(C,beaches,opt){
   const w=lerp(s,W.stars[c])/5,t=ev**E.power;
   if(f<Z.sweet_low)return clean(c,s)?[Math.min(lerp(f,Z.small_stars)/5,w*t),'']:[0,'small and not clean'];
   return[lerp(f,top)/5*w*t,'']};
- const lead=b=>(C.travel.get_ready_min+C.travel.suit_up_min+(opt.start=='home'?beaches[b].home:beaches[b].base))/60;
+ const lead=b=>(C.travel.get_ready_min+C.travel.suit_up_min+(opt.drive?.[b]??(opt.start=='home'?beaches[b].home:beaches[b].base)))/60;
  const floor=opt.floor??(opt.start=='home'?C.travel.floor_home:C.travel.floor_base);
  // day: {c, dawn, last}, waves: [[face mm],[even x1000]], winds: [[speed x10],[direction]]
  const score=(b,day,waves,winds)=>{const k=opt.scale??1,n=H-F+1,a=Math.ceil(Math.max(day.dawn[b],floor+lead(b))-1e-9),last=day.last[b],st=[],wins={},hs=Array.from({length:n},()=>[]),wy=hs.map(()=>[]),why=[];

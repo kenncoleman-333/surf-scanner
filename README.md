@@ -37,12 +37,14 @@ python -m pytest -q
 
 - `config/settings.json`: every threshold, with a note on where it came from
 - `config/beaches.json`: how each beach faces and how sheltered it is
+- `config/places.json`: drive times behind the page's "Leaving from" list. The alerts don't use it
 - `config/calendar.json`: Victorian public holidays and school terms
 - `surf/score.py`: the surf rules. `surf/web/score.js` is the same rules for the page, and a test fails if they differ
 
 ## What it can't do
 
 - Beach settings are first guesses until they've been compared with real readings.
+- Drive times are estimates without traffic, and the page only asks for a phone's location where the browser allows it. It doesn't inside Claude. The location is used on the phone and never saved or sent.
 - Likelihood is an estimate from how well the forecasts agree.
 - There is no heat, fire or rip warning. Look at the water before you paddle out.
 

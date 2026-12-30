@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8">
 <title>Surf Scanner</title>
-<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches over 14 days. The viewer taps days and beaches, drags sliders for wave size, biggest wave and earliest alarm, and switches forecast models on and off; stars, likelihood and alarm times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
+<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches over 14 days. The viewer taps days and beaches, picks where they are leaving from, and drags sliders for wave size, biggest wave and earliest alarm; stars, likelihood, alarm and leaving times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
@@ -58,7 +58,8 @@ header :focus-visible{outline-color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border-radius:22px;padding:8px 15px;border:1.5px solid currentColor;font-weight:600;line-height:1.2}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--sky);border-color:var(--ink)}
-.deep .chip[aria-pressed=true]{background:var(--yel);color:#052d37;border-color:var(--yel)}
+select.chip{appearance:none;font:inherit;font-weight:600;color:inherit;padding-right:36px;background:linear-gradient(45deg,#0000 50%,currentColor 50%) right 19px center/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 50%) right 13px center/7px 7px no-repeat;min-height:44px;max-width:100%;cursor:pointer}select.chip option{color:#052d37;background:#fff}#way{color:var(--mist);margin-top:10px}#way:empty{display:none}
+.deep .chip.on,.deep .chip[aria-pressed=true]{background-color:var(--yel);color:#052d37;border-color:var(--yel)}
 section{padding-block:clamp(28px,4.5vw,56px)}
 section.fold{padding-block:6px}
 summary{font-size:clamp(20px,2.6vw,24px);font-weight:750;padding:14px 0}
@@ -93,7 +94,8 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 <label class="s" for="r-max"><span>Biggest wave we'd surf<output id="o-max"></output></span><input type="range" id="r-max" min="1.4" max="2.6" step="0.1"></label>
 <label class="s" for="r-floor"><span>Earliest alarm we'd set<output id="o-floor"></output></span><input type="range" id="r-floor" min="3.5" max="9" step="0.25"></label>
 </form>
-<div class="row opt" role="group" aria-label="Leaving from"><span>Leaving from</span><button class="chip" data-start="home">Home</button><button class="chip" data-start="fairhaven">Fairhaven</button></div>
+<div class="row opt" role="group" aria-label="Leaving from"><span>Leaving from</span><button class="chip" data-start="home">Home</button><button class="chip" data-start="fairhaven">Fairhaven</button><select class="chip" id="place" aria-label="Leaving from somewhere else"><option value="">Somewhere else</option></select></div>
+<p id="way" aria-live="polite"></p>
 <button class="chip" id="reset">Put it all back</button>
 </details>
 </div></section>
@@ -106,10 +108,20 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 /*SCORE*/
 const D=/*DATA*/;
 const $=i=>document.getElementById(i);
-const DEF={start:'home',scale:0,max:2,floor:6,beach:D.open.beach,day:D.open.day,off:1,tall:180,open:0};
+const DEF={start:'home',scale:0,max:2,floor:6,beach:D.open.beach,day:D.open.day,off:1,tall:180,open:0,place:''};
 let S=structuredClone(DEF),R=[],B0=null;
 let U=null;
-try{const t=+localStorage.getItem('surf-tall');if(t>=110&&t<=200)S.tall=t}catch(e){}
+try{const t=+localStorage.getItem('surf-tall');if(t>=110&&t<=200)S.tall=t;const p=localStorage.getItem('surf-from');if(D.places.some(x=>x.n==p)){S.start='here';S.place=p}}catch(e){}
+// Where you are leaving from, when it isn't home or Fairhaven: a town from the list, or the phone's own location.
+// The location is used here and then forgotten. It is never saved or sent
+let ME=null;
+const here=()=>S.start!='here'?null:S.place=='gps'?ME:D.places.find(p=>p.n==S.place)||null;
+const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b.y-a.y)*r/2)**2+Math.cos(a.y*r)*Math.cos(b.y*r)*Math.sin((b.x-a.x)*r/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+// Drive times from any point: to a town nearby, then along the known roads. Close beaches are reached directly.
+// From the Mornington Peninsula the way round is through Melbourne, not straight across the bay
+function around(me){const bay=(me.x>144.7&&me.y<-38.3)||(me.x>144.9&&me.y<-38),near=bay?[D.places[0]]:D.places,min=Math.min(...near.map(p=>km(me,p)));
+ return{n:'here',t:D.beaches.map(b=>{const k=km(me,b),w=near.filter(p=>km(me,p)<=min+15).map(p=>km(me,p)*1.4+p.t[D.beaches.indexOf(b)]);if(!bay&&k<=10)w.push(k*1.6+3);return 5*Math.ceil(Math.min(...w)/5)})}}
+const mins=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 // Wave size in words, measured against the reader's own height
 const sizeWord=m=>{const q=m/(S.tall/100);return(q<.16?'ankle high':q<.34?'knee high':q<.49?'thigh high':q<.65?'waist high':q<.77?'chest high':q<.91?'shoulder high':q<=1.05?'head high':'over your head')};
 const onYou=m=>sizeWord(m)=='over your head'?'over your head':sizeWord(m)+' on you';
@@ -130,11 +142,14 @@ const sizeAt=(d,b,w)=>{const k=1+S.scale/100,a=[];for(let h=w[0];h<=w[1];h++)a.p
 // Today by Melbourne's clock. Today's scores only count surf you could still get to if you started getting ready now
 let UT=null,TD=-1,NOW=null;
 const clock=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,h:+p.hour+p.minute/60}};
-const use=()=>{const o={start:S.start,scale:1+S.scale/100,max:S.max,floor:S.floor??undefined};U=rules(D.cfg,D.beaches,o);NOW=clock();TD=D.days.findIndex(x=>x.d==NOW.d);UT=rules(D.cfg,D.beaches,{...o,floor:Math.max(U.floor,NOW.h)})};
+const use=()=>{if(S.start=='here'&&!here())S.start='home';const o={start:S.start,drive:here()?.t,scale:1+S.scale/100,max:S.max,floor:S.floor??undefined};U=rules(D.cfg,D.beaches,o);NOW=clock();TD=D.days.findIndex(x=>x.d==NOW.d);UT=rules(D.cfg,D.beaches,{...o,floor:Math.max(U.floor,NOW.h)})};
 const lead=b=>U.lead(b),floor=()=>U.floor;
+const drive=b=>here()?here().t[b]:D.beaches[b][S.start=='home'?'home':'base'];
+// 'leave by 7 am', or 'leave Torquay by 7 am, 22 min drive' when a place was picked
+const leave=(b,t)=>{const p=here();return`leave ${p&&p.n!='here'?p.n+' ':''}by ${clk(t)}${p?`, ${mins(p.t[b])} drive`:''}`};
 const wv=(d,b)=>D.w[d][b].filter(Boolean),vd=(d,b)=>D.v[d][b].filter(Boolean);
 const score=(d,b)=>{const f=u=>u.score(b,D.days[d],wv(d,b),vd(d,b)),x=f(d==TD?UT:U);if(d==TD&&!x.win&&f(U).win)x.why='too late';return{d,...x}};
-const rank=(x,y)=>y.raw*y.p-x.raw*x.p||y.s-x.s||(S.start=='home'?0:D.beaches[x.b].base-D.beaches[y.b].base)||x.b-y.b;
+const rank=(x,y)=>y.raw*y.p-x.raw*x.p||y.s-x.s||(S.start=='home'?0:drive(x.b)-drive(y.b))||x.b-y.b;
 const clk=x=>{x=Math.round(x*60)/60;let h=Math.floor(x+1e-9),m=Math.round((x-h)*60);const ap=h<12?'am':'pm';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap};
 const span=w=>{const a=clk(w[0]),b=clk(w[1]);return a.slice(-2)==b.slice(-2)?a.slice(0,-3)+' to '+b:a+' to '+b};
 const dt=i=>{const[y,m,d]=D.days[i].d.split('-').map(Number);return new Date(y,m-1,d)};
@@ -158,7 +173,7 @@ const TOP=2.2;
 const tight=q=>span(q).replace(' to ','–').replace(/ (am|pm)/g,'$1');
 // What the day asks of you: how good, the weather, size on your body, when to get up
 const tip=r=>{if(!r.win)return`<p class="tip"><span>No go, ${WHY[r.why]||r.why}.</span></p>`;const w=hourWx(r.d,r.b,r.win[0]),z=onYou(sizeAt(r.d,r.b,r.win)),a=r.win[0]-lead(r.b),g=wins(r);
- return`<p class="tip"><span>${r.s}★ ${r.p}%, ${(g.length?g:[r.win]).map(tight).join(', ')}.${w?` ${w.t}°, ${w.k}.`:''}</span><span>${z[0].toUpperCase()+z.slice(1)}. Alarm ${clk(a)}, leave by ${clk(a+1)}.</span></p>`};
+ return`<p class="tip"><span>${r.s}★ ${r.p}%, ${(g.length?g:[r.win]).map(tight).join(', ')}.${w?` ${w.t}°, ${w.k}.`:''}</span><span>${z[0].toUpperCase()+z.slice(1)}. Alarm ${clk(a)}, ${leave(r.b,a+1)}.</span></p>`};
 function strip(d,b){const H=hours(d,b),run=[];for(const x of H){const l=run[run.length-1];l&&l.sd==x.sd?l.n++:run.push({sd:x.sd,n:1})}
  const big=run.reduce((a,q)=>q.n>a.n?q:a);
  return`<div class="strip"><div><h2>${D.beaches[b].n}, ${short(d)}</h2>${tip(R[d][b])}</div><div><div class="h">${H.map(x=>`<div class="hb ${x.win?'win':x.no?'no':''}"><b>${x.m.toFixed(1)}</b><i style="--m:${Math.min(1,x.m/TOP)}"></i></div>`).join('')}${[6,9,12,15,18].map(h=>`<span class="t">${clk(h)}</span>`).join('')}</div>
@@ -184,8 +199,8 @@ function render(){use();
  const cond=r=>{const w=windAt(r.d,r.b,r.win[0]);return`${m1(sizeAt(r.d,r.b,r.win))} waves${w?`, ${shore(r.b,w.dir)} wind ${Math.round(w.sp)} km/h`:''}`};
  const bet=(k,r,h,l)=>`<button data-g="${r.d},${r.b}"><span class="k">${k}</span><b>${h}</b>${l.map(x=>`<span>${x}</span>`).join('')}</button>`;
  const nk=past>13?'Last day of an old forecast':t0==TD?'Best bet today':TD<0&&t0==0?'Next up':'',nv=verdict(near);
- $('bets').innerHTML=bet(`${nk}, ${long(near.d)}`,near,near.win?`${D.beaches[near.b].n}, ${span(near.win)}`:near.why=='too late'?'Too late to get there':'No good surf',near.win?[`${near.s}★, ${near.p}% chance. ${nv[0].toUpperCase()+nv.slice(1)}.`,cond(near),`Leave by ${clk(near.win[0]-lead(near.b)+1)}`]:[near.why=='too late'?'The best of it has been and gone.':'No beach works.'])
- +(B0?bet('Best in the weeks ahead',B0,B0.win?`${D.beaches[B0.b].n}, ${short(B0.d)}`:'No good surf yet',B0.win?[`${B0.s}★, ${B0.p}% chance. ${span(B0.win)}.`,cond(B0),`Alarm ${clk(B0.win[0]-lead(B0.b))}, leave by ${clk(B0.win[0]-lead(B0.b)+1)}`]:['Try a bigger wave limit or an earlier alarm.']):'');
+ $('bets').innerHTML=bet(`${nk}, ${long(near.d)}`,near,near.win?`${D.beaches[near.b].n}, ${span(near.win)}`:near.why=='too late'?'Too late to get there':'No good surf',near.win?[`${near.s}★, ${near.p}% chance. ${nv[0].toUpperCase()+nv.slice(1)}.`,cond(near),leave(near.b,near.win[0]-lead(near.b)+1).replace('l','L')]:[near.why=='too late'?'The best of it has been and gone.':'No beach works.'])
+ +(B0?bet('Best in the weeks ahead',B0,B0.win?`${D.beaches[B0.b].n}, ${short(B0.d)}`:'No good surf yet',B0.win?[`${B0.s}★, ${B0.p}% chance. ${span(B0.win)}.`,cond(B0),`Alarm ${clk(B0.win[0]-lead(B0.b))}, ${leave(B0.b,B0.win[0]-lead(B0.b)+1)}`]:['Try a bigger wave limit or an earlier alarm.']):'');
  const x0=$('sc')?.scrollLeft||0;$('dates').innerHTML=dates();$('view').innerHTML=view();
  // The dates sit in the frozen section, so the two sideways scrolls are kept together
  const pair=[$('sc'),$('dates')];$('sc').scrollLeft=$('dates').scrollLeft=x0;
@@ -193,6 +208,8 @@ function render(){use();
  if(S.open)$('card').innerHTML=strip(S.day,S.beach);
  $('o-scale').textContent=S.scale?(S.scale>0?S.scale+'% bigger':-S.scale+'% smaller'):'As forecast';$('o-max').textContent=m1(S.max);$('o-tall').textContent=S.tall+' cm';$('r-tall').value=S.tall;$('o-floor').textContent=clk(floor());
  $('r-scale').value=S.scale;$('r-max').value=S.max;$('r-floor').value=floor();
+ const p=here();$('place').value=p?S.place:'';$('place').classList.toggle('on',!!p);
+ if(p){const o=[...p.t.keys()].sort((x,y)=>p.t[x]-p.t[y]),a=o[0],z=o[o.length-1];$('way').textContent=`${D.beaches[a].n} is closest, about ${mins(p.t[a])}. ${D.beaches[z].n} is furthest, about ${mins(p.t[z])}. These are estimates without traffic.${S.place=='gps'?' Your location stays on this device.':''}`}else $('way').textContent='';
  document.querySelectorAll('[data-start]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.start==S.start));document.querySelectorAll('[data-off]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.off==S.off));
 }
 const set=o=>{const f=document.activeElement,key=f&&Object.entries(f.dataset||{})[0],box=f?.closest?.('[id]')?.id;Object.assign(S,o);render();if(key&&!document.contains(f)&&box)$(box)?.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({preventScroll:true});window.claude?.hot?.snapshot?.(()=>S)};
@@ -200,8 +217,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(q.g){const[d,b]=q.g.split(',').map(Number);const same=S.open&&d==S.day&&b==S.beach,row=t.closest('.ridge');if(same&&!row)return slide(1);
   const y=t.getBoundingClientRect().top;$('card').style.setProperty('--from',S.open&&d<S.day?-1:1);set({day:d,beach:b,open:same?0:1});slide(S.open);
   // Keep the tapped square under the finger if the top section changed height
-  const n=row&&document.querySelector(`.ridge [data-g="${q.g}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}else if(q.start)set({start:q.start});else if(q.off!=null)set({off:+q.off});
- else if(t.id=='reset')set({...structuredClone(DEF),day:S.day,beach:S.beach,tall:S.tall,open:S.open})});
+  const n=row&&document.querySelector(`.ridge [data-g="${q.g}"]`);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}else if(q.start)from(q.start);else if(q.off!=null)set({off:+q.off});
+ else if(t.id=='reset'){from('home');set({...structuredClone(DEF),day:S.day,beach:S.beach,tall:S.tall,open:S.open})}});
+// Remembers a town for next time, never a location
+const from=v=>{const town=D.places.some(p=>p.n==v);try{town?localStorage.setItem('surf-from',v):localStorage.removeItem('surf-from')}catch(e){}set(town||v=='gps'?{start:'here',place:v}:{start:v,place:''})};
+$('place').append(...D.places.map(p=>new Option(p.n,p.n)));
+// Pages shown inside Claude can't ask for a location, so the choice only appears where it can work
+if(navigator.geolocation&&!window.claude)$('place').options[0].after(new Option('Where I am now','gps'));
+$('place').addEventListener('change',e=>{const v=e.target.value;if(!v)return render();if(v!='gps')return from(v);$('way').textContent='Finding you…';
+ navigator.geolocation.getCurrentPosition(g=>{ME=around({y:g.coords.latitude,x:g.coords.longitude});from('gps')},()=>{render();$('way').textContent='Your location is not available. Pick the nearest town instead.'},{timeout:15000,maximumAge:300000})});
 document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
 $('r-scale').addEventListener('input',e=>set({scale:+e.target.value}));$('r-max').addEventListener('input',e=>set({max:+e.target.value}));$('r-floor').addEventListener('input',e=>set({floor:+e.target.value}));
 $('r-tall').addEventListener('input',e=>{set({tall:+e.target.value});try{localStorage.setItem('surf-tall',S.tall)}catch(x){}});

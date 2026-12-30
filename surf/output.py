@@ -4,6 +4,7 @@ import json
 
 from .config import BEACHES, HOURS, NAMES, ROOT, SET, TZ, is_day_off
 from .fetch import WAVE_MODELS, WIND_MODELS
+from .places import drives
 from .score import evenness, face, gentler, hour_score, is_clean, sun, weight, wind_class
 from .words import clock, day, span, stars
 
@@ -12,7 +13,8 @@ BASE = SET["travel"]["base_name"]
 
 def page_data(fc, now, call):
     d = {"cfg": {k: SET[k] for k in ("size", "wind", "evenness", "window", "travel", "likelihood", "alerts")},
-         "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"], "x": b["lon"]} for b in BEACHES],
+         "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"], "x": b["lon"], "y": b["lat"]} for b in BEACHES],
+         "places": [{"n": p["name"], "y": p["lat"], "x": p["lon"], "t": p["minutes"]} for p in drives()],
          "days": [], "w": [], "v": [], "sea": [], "wx": [], "call": call or "", "problems": fc.problems, "open": {"day": 0, "beach": NAMES.index(BASE)}}
     for k in range(1, 15):
         date = now.date() + dt.timedelta(days=k)

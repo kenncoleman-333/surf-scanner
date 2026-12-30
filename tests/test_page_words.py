@@ -47,9 +47,83 @@ def test_text_and_buttons_are_big_enough(tab):
     audit = tab.evaluate("""() => { const o = {small: [], tiny: []};
       for (const e of document.querySelectorAll('body *')) { if (!e.offsetParent) continue;
         if ([...e.childNodes].some(n => n.nodeType == 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13) o.small.push(e.textContent.slice(0, 30));
-        if (e.matches('button, input, summary')) { const r = e.getBoundingClientRect(); const min = e.closest('.ridge') ? 28 : 44; if (r.height < min || r.width < 44) o.tiny.push(e.textContent.slice(0, 30) || e.id) } }
+        if (e.matches('button, input, select, summary')) { const r = e.getBoundingClientRect(); const min = e.closest('.ridge') ? 28 : 44; if (r.height < min || r.width < 44) o.tiny.push(e.textContent.slice(0, 30) || e.id) } }
       o.wide = document.documentElement.scrollWidth - innerWidth; return o }""")
     assert audit == {"small": [], "tiny": [], "wide": 0}
+
+
+def test_leaving_from_a_town_recalculates_and_is_remembered(tab):
+    tab.reload()
+    tab.eval_on_selector("#what", "e => { e.open = true }")
+    square = '.ridge [aria-label^="Fairhaven, Sunday 3 January"]'
+    tab.click(square)
+    before = tab.inner_text(".strip .tip")
+    tab.select_option("#place", "Apollo Bay")
+    after = tab.inner_text(".strip .tip")
+    assert "leave by" in before and "leave Apollo Bay by" in after and "1 h 25 min drive" in after and before != after
+    assert "Wye River is closest, about 45 min" in tab.inner_text("#way") and "estimates" in tab.inner_text("#way")
+    assert "Apollo Bay" in tab.inner_text("#bets") and tab.query_selector("[data-start][aria-pressed=true]") is None
+    audit = tab.evaluate("document.documentElement.scrollWidth - innerWidth")
+    assert audit == 0
+    tab.reload()
+    assert tab.eval_on_selector("#place", "e => e.value") == "Apollo Bay" and "Apollo Bay" in tab.inner_text("#bets")
+    tab.eval_on_selector("#what", "e => { e.open = true }")
+    tab.click("[data-start=home]")
+    assert "Apollo Bay" not in tab.inner_text("#bets") and tab.inner_text("#way") == ""
+    tab.reload()
+    assert tab.eval_on_selector("#place", "e => e.value") == ""
+    assert tab.errors == []
+
+
+def test_further_away_means_a_later_start_never_an_earlier_one(tab):
+    tab.reload()
+    tab.eval_on_selector("#what", "e => { e.open = true }")
+    seen = {}
+    for town in ("Aireys Inlet", "Melbourne"):
+        tab.select_option("#place", town)
+        seen[town] = tab.evaluate("[...document.querySelectorAll('.ridge [data-g$=\",2\"] b')].map(e => parseFloat(e.textContent) || 0)")
+    assert all(near >= far for near, far in zip(seen["Aireys Inlet"], seen["Melbourne"])) and seen["Aireys Inlet"] != seen["Melbourne"]
+    tab.click("#reset")
+
+
+def phone(tab, spot=None, inside_claude=False):
+    """The same page on another phone: one that shares its location, one that refuses, or one inside Claude."""
+    ctx = tab.context.browser.new_context(viewport={"width": 390, "height": 844}, geolocation=spot, permissions=["geolocation"] if spot else [])
+    if inside_claude:
+        ctx.add_init_script("window.claude = {}")
+    t = ctx.new_page()
+    t.goto(tab.url)
+    t.eval_on_selector("#what", "e => { e.open = true }")
+    return t
+
+
+@pytest.mark.parametrize("spot, says", [
+    ((-38.330, 144.310), "is closest, about"),                         # near Torquay
+    ((-38.341, 144.741), "is closest, about 2 h"),                     # Sorrento: round the bay, not across it
+])
+def test_where_i_am_now_uses_the_phone_and_keeps_nothing(tab, spot, says):
+    t = phone(tab, {"latitude": spot[0], "longitude": spot[1]})
+    t.select_option("#place", "gps")
+    t.wait_for_function("document.getElementById('way').textContent.includes('closest')")
+    way = t.inner_text("#way")
+    assert says in way and "stays on this device" in way and "min drive" in t.inner_text("#bets")
+    assert t.evaluate("JSON.stringify(localStorage)").find(str(spot[0])[:6]) < 0 and "surf-from" not in t.evaluate("JSON.stringify(localStorage)")
+    t.context.close()
+
+
+def test_a_phone_that_will_not_share_gets_the_list(tab):
+    t = phone(tab)
+    t.select_option("#place", "gps")
+    t.wait_for_function("document.getElementById('way').textContent.includes('Pick the nearest town')", timeout=20000)
+    assert t.eval_on_selector("#place", "e => e.value") == "" and t.get_attribute("[data-start=home]", "aria-pressed") == "true"
+    t.context.close()
+
+
+def test_location_is_not_offered_where_it_cannot_work(tab):
+    t = phone(tab, inside_claude=True)
+    options = t.eval_on_selector_all("#place option", "o => o.map(e => e.textContent)")
+    assert "Where I am now" not in options and "Torquay" in options
+    t.context.close()
 
 
 def test_height_changes_the_words_not_the_score(tab):

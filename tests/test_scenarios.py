@@ -370,3 +370,11 @@ def test_look_back_uses_the_alert_rules(tmp_path, capsys):
     assert main(["backtest", "--start", "2027-02-01", "--end", "2027-02-14", "--cache", str(tmp_path)]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["weekends"] == 2 and out["booked"] == ["2027-02-06"] and out["go_days"] == 2
+
+
+def test_drive_times_cover_every_beach_and_match_published_ones():
+    from surf.places import drives
+    by = {p["name"]: dict(zip(NAMES, p["minutes"])) for p in drives()}
+    assert all(0 < m < 180 for p in by.values() for m in p.values())
+    # published: Melbourne to Aireys Inlet 1 h 45, Torquay to Lorne 50 min, Geelong to Lorne about an hour
+    assert abs(by["Melbourne"]["Fairhaven"] - 105) <= 10 and abs(by["Torquay"]["Lorne Main"] - 50) <= 10 and abs(by["Geelong"]["Lorne Main"] - 60) <= 15
