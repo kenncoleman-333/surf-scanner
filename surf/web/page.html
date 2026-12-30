@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8">
 <title>Surf Scanner</title>
-<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches over 14 days. The viewer taps days and beaches, picks where they are leaving from, and drags sliders for wave size, biggest wave and earliest alarm; stars, likelihood, alarm and leaving times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
+<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches for today and the next 14 days. The viewer taps days and beaches, picks where they are leaving from, and drags sliders for wave size, biggest wave and earliest alarm; stars, likelihood, alarm and leaving times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
@@ -18,7 +18,7 @@ header{background:var(--sky);color:var(--ink);padding-top:clamp(8px,2vw,24px)}
 .scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 #dates{padding:5px 0 1px}
 #view{color:var(--ink);margin-top:6px;padding-bottom:16px}
-:is(#view,#dates) table{border-collapse:separate;border-spacing:3px;table-layout:fixed;width:calc(100% - var(--g) + 3px);min-width:900px}
+:is(#view,#dates) table{border-collapse:separate;border-spacing:3px;table-layout:fixed;width:calc(100% - var(--g) + 3px);min-width:calc(108px + var(--n,15)*56.5px)}
 :is(#view,#dates) th,#view td{padding:0;font-weight:400;text-align:center}
 :is(#view,#dates) thead th{font-size:14px;line-height:1.2;padding:5px 0 3px;border-radius:8px}
 :is(#view,#dates) thead svg{width:17px;height:17px;vertical-align:-4px;margin-right:2px}
@@ -34,7 +34,7 @@ header{background:var(--sky);color:var(--ink);padding-top:clamp(8px,2vw,24px)}
 .strip .win i{background:var(--yel);box-shadow:inset 0 0 0 1.5px var(--ink)}.strip .no{opacity:.65}
 .h .t{white-space:nowrap;text-align:left;grid-column:span 3;color:var(--soft)}
 .h .sd{border-radius:5px;background:var(--col);white-space:nowrap;overflow:hidden;font-weight:600}
-.ridge{position:relative}.ridge svg{position:absolute;left:0;bottom:0;width:100%;height:var(--c);display:block}.ridge div{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr))}
+.ridge{position:relative}.ridge svg{position:absolute;left:0;bottom:0;width:100%;height:var(--c);display:block}.ridge div{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n,15),minmax(0,1fr))}
 .ridge button{min-height:0;padding:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1px;line-height:1.05}
 .ridge button b{font-size:15px}.ridge button span{font-size:13px}.ridge .lo b{font-weight:500}
 .ridge [aria-pressed=true]{outline:3px solid var(--red);outline-offset:-2px}
@@ -142,7 +142,9 @@ const sizeAt=(d,b,w)=>{const k=1+S.scale/100,a=[];for(let h=w[0];h<=w[1];h++)a.p
 // Today by Melbourne's clock. Today's scores only count surf you could still get to if you started getting ready now
 let UT=null,TD=-1,NOW=null;
 const clock=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,h:+p.hour+p.minute/60}};
-const use=()=>{if(S.start=='here'&&!here())S.start='home';const o={start:S.start,drive:here()?.t,scale:1+S.scale/100,max:S.max,floor:S.floor??undefined};U=rules(D.cfg,D.beaches,o);NOW=clock();TD=D.days.findIndex(x=>x.d==NOW.d);UT=rules(D.cfg,D.beaches,{...o,floor:Math.max(U.floor,NOW.h)})};
+// Today always comes first. The forecast holds the day it was fetched and the 14 after it, so days that have passed are dropped here
+const trim=()=>{NOW=clock();const n=Math.min(D.days.filter(x=>x.d<NOW.d).length,D.days.length-1);if(n){for(const k of['days','w','v','sea','wx'])D[k].splice(0,n);if(S.day<n)S.open=0;S.day=Math.max(0,S.day-n);DEF.day=Math.max(0,DEF.day-n)}document.documentElement.style.setProperty('--n',D.days.length)};
+const use=()=>{trim();if(S.start=='here'&&!here())S.start='home';const o={start:S.start,drive:here()?.t,scale:1+S.scale/100,max:S.max,floor:S.floor??undefined};U=rules(D.cfg,D.beaches,o);TD=D.days.findIndex(x=>x.d==NOW.d);UT=rules(D.cfg,D.beaches,{...o,floor:Math.max(U.floor,NOW.h)})};
 const lead=b=>U.lead(b),floor=()=>U.floor;
 const drive=b=>here()?here().t[b]:D.beaches[b][S.start=='home'?'home':'base'];
 // 'leave by 7 am', or 'leave Torquay by 7 am, 22 min drive' when a place was picked
@@ -180,25 +182,25 @@ function strip(d,b){const H=hours(d,b),run=[];for(const x of H){const l=run[run.
  <div class="h">${H.map(x=>`<span>${x.sp??'–'}</span>`).join('')}${run.map(q=>`<span class="sd" style="grid-column:span ${q.n}" title="${FULL[q.sd]||''}">${q==big&&q.n>=6?FULL[q.sd]+', km/h':q.n>=5?FULL[q.sd]:q.n>2?q.sd=='offshore'?'off':q.sd=='onshore'?'on':q.sd:q.n>1||SD[q.sd]?.length<4?SD[q.sd]:'·'}</span>`).join('')}</div></div></div>`}
 const ridgeMax=b=>Math.max(...D.sea.flatMap(d=>[...Array(8).keys()].map(j=>med(d[b].map(m=>m[j]/100).filter(Boolean))*size())));
 // Fortnight curve for one beach, one unit wide per day
-function curve(b,o={}){const pt=[];for(let d=0;d<14;d++)for(let j=0;j<8;j++){const a=D.sea[d][b].map(m=>m[j]/100*size()).filter(Boolean);if(a.length)pt.push([d+j/8,med(a)])}
- const mx=o.fit?ridgeMax(b):2.4,Y=m=>100-Math.min(m,mx)/mx*(o.fit?97:88),p=pt.map(q=>q[0]+' '+Y(q[1]).toFixed(1)).join('L'),e=`L14 ${Y(pt[pt.length-1][1])}`,area=`M${p}${e}V100H0Z`,id='k'+b;
- return`<svg viewBox="0 0 14 100" preserveAspectRatio="none" aria-hidden="true"><clipPath id="${id}"><path d="${area}"/></clipPath><rect width="14" y="${Y(U.high)}" height="${Y(U.low)-Y(U.high)}" fill="var(--col)"/>${o.sel!=null?`<rect x="${o.sel}" width="1" height="100" fill="var(--pick)"/>`:''}<path d="${area}" fill="var(--wave)" opacity="${o.op||1}"/>${o.win?`<g clip-path="url(#${id})">${R.map((r,d)=>wins(r[b]).map(w=>`<rect x="${d+w[0]/24}" width="${(w[1]-w[0])/24}" height="100" fill="var(--yel)"/>`).join('')).join('')}</g>`:''}<path d="M${p}${e}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+function curve(b,o={}){const pt=[],N=D.days.length;for(let d=0;d<N;d++)for(let j=0;j<8;j++){const a=D.sea[d][b].map(m=>m[j]/100*size()).filter(Boolean);if(a.length)pt.push([d+j/8,med(a)])}
+ const mx=o.fit?ridgeMax(b):2.4,Y=m=>100-Math.min(m,mx)/mx*(o.fit?97:88),p=pt.map(q=>q[0]+' '+Y(q[1]).toFixed(1)).join('L'),e=`L${N} ${Y(pt[pt.length-1][1])}`,area=`M${p}${e}V100H0Z`,id='k'+b;
+ return`<svg viewBox="0 0 ${N} 100" preserveAspectRatio="none" aria-hidden="true"><clipPath id="${id}"><path d="${area}"/></clipPath><rect width="${N}" y="${Y(U.high)}" height="${Y(U.low)-Y(U.high)}" fill="var(--col)"/>${o.sel!=null?`<rect x="${o.sel}" width="1" height="100" fill="var(--pick)"/>`:''}<path d="${area}" fill="var(--wave)" opacity="${o.op||1}"/>${o.win?`<g clip-path="url(#${id})">${R.map((r,d)=>wins(r[b]).map(w=>`<rect x="${d+w[0]/24}" width="${(w[1]-w[0])/24}" height="100" fill="var(--yel)"/>`).join('')).join('')}</g>`:''}<path d="M${p}${e}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
 // Rows run down the coast from Ocean Grove. The order in config/beaches.json only settles ties
 const COAST=D.beaches.map((x,b)=>[x,b]).sort((p,q)=>(q[0].x||0)-(p[0].x||0));
-const dates=()=>`<table><thead><tr><th class="nm"></th>${D.days.map((q,d)=>{const w=dayWx(d,S.beach);return`<th class="${q.off?'off':''}${S.open&&d==S.day?' sel':''}">${fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'short'})}${w?`<span class="wx">${icon(w.k)}${w.t}°</span>`:''}</th>`}).join('')}</tr></thead></table>`;
-const view=()=>`<div class="scroll" id="sc"><table aria-label="Every beach, next 14 days"><tbody>${COAST.map(([x,b])=>`<tr><th class="nm">${x.n}</th><td colspan="14"><div class="ridge" style="--c:${Math.round(20*ridgeMax(b))}px;height:${Math.max(28,Math.round(20*ridgeMax(b))+(R.some(q=>q[b].s>=3)?31:R.some(q=>q[b].s)?17:0))}px">${curve(b,{win:1,op:.55,fit:1})}<div>${R.map((_,d)=>{const y=R[d][b];return`<button data-g="${d},${b}" class="${y.s<3?'lo':''}" aria-pressed="${!!S.open&&d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':''}</b><span>${y.s>=3?y.p+'%':''}</span></button>`}).join('')}</div></div></td></tr>`).join('')}</tbody></table></div>`;
+const dates=()=>`<table><thead><tr><th class="nm"></th>${D.days.map((q,d)=>{const w=dayWx(d,S.beach);return`<th class="${q.off?'off':''}${S.open&&d==S.day?' sel':''}">${d==TD?'Today':fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'short'})}${w?`<span class="wx">${icon(w.k)}${w.t}°</span>`:''}</th>`}).join('')}</tr></thead></table>`;
+const view=()=>`<div class="scroll" id="sc"><table aria-label="Every beach, today and the days ahead"><tbody>${COAST.map(([x,b])=>`<tr><th class="nm">${x.n}</th><td colspan="${D.days.length}"><div class="ridge" style="--c:${Math.round(20*ridgeMax(b))}px;height:${Math.max(28,Math.round(20*ridgeMax(b))+(R.some(q=>q[b].s>=3)?31:R.some(q=>q[b].s)?17:0))}px">${curve(b,{win:1,op:.55,fit:1})}<div>${R.map((_,d)=>{const y=R[d][b];return`<button data-g="${d},${b}" class="${y.s<3?'lo':''}" aria-pressed="${!!S.open&&d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':''}</b><span>${y.s>=3?y.p+'%':''}</span></button>`}).join('')}</div></div></td></tr>`).join('')}</tbody></table></div>`;
 // Slides the chosen day in beside the summary, and away again
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let shut=0;
 const slide=to=>{const t=$('track');clearTimeout(shut);if(to)$('top').classList.add('open');else shut=setTimeout(()=>{$('card').innerHTML='';$('top').classList.remove('open')},calm.matches?0:320);
  t.scrollTo({left:to?t.clientWidth:0,behavior:calm.matches?'auto':'smooth'})};
 function render(){use();
  R=D.days.map((_,d)=>D.beaches.map((_,b)=>score(d,b)));
- // First day on offer: today, or tomorrow once the evening check has moved the forecast on
- const past=D.days.filter(x=>x.d<NOW.d).length,t0=Math.min(past,13),near=[...R[t0]].sort(rank)[0];
- const pool=R.flatMap((x,d)=>d>t0&&(!S.off||D.days[d].off)?x:[]).sort(rank);B0=pool[0];
+ // The first bet is today's. Once nothing is left that you could reach today, it moves on to tomorrow and says so
+ const old=D.days[0].d<NOW.d,done=TD==0&&R.length>1&&R[0].every(r=>!r.win)&&(R[0].some(r=>r.why=='too late')||R[0].every(r=>r.a>r.last-2)),near=[...R[+done]].sort(rank)[0];
+ const pool=R.flatMap((x,d)=>d>near.d&&(!S.off||D.days[d].off)?x:[]).sort(rank);B0=pool[0];
  const cond=r=>{const w=windAt(r.d,r.b,r.win[0]);return`${m1(sizeAt(r.d,r.b,r.win))} waves${w?`, ${shore(r.b,w.dir)} wind ${Math.round(w.sp)} km/h`:''}`};
  const bet=(k,r,h,l)=>`<button data-g="${r.d},${r.b}"><span class="k">${k}</span><b>${h}</b>${l.map(x=>`<span>${x}</span>`).join('')}</button>`;
- const nk=past>13?'Last day of an old forecast':t0==TD?'Best bet today':TD<0&&t0==0?'Next up':'',nv=verdict(near);
+ const nk=old?'Last day of an old forecast':done?'Too late today. Next up':TD==0?'Best bet today':'Next up',nv=verdict(near);
  $('bets').innerHTML=bet(`${nk}, ${long(near.d)}`,near,near.win?`${D.beaches[near.b].n}, ${span(near.win)}`:near.why=='too late'?'Too late to get there':'No good surf',near.win?[`${near.s}★, ${near.p}% chance. ${nv[0].toUpperCase()+nv.slice(1)}.`,cond(near),leave(near.b,near.win[0]-lead(near.b)+1).replace('l','L')]:[near.why=='too late'?'The best of it has been and gone.':'No beach works.'])
  +(B0?bet('Best in the weeks ahead',B0,B0.win?`${D.beaches[B0.b].n}, ${short(B0.d)}`:'No good surf yet',B0.win?[`${B0.s}★, ${B0.p}% chance. ${span(B0.win)}.`,cond(B0),`Alarm ${clk(B0.win[0]-lead(B0.b))}, ${leave(B0.b,B0.win[0]-lead(B0.b)+1)}`]:['Try a bigger wave limit or an earlier alarm.']):'');
  const x0=$('sc')?.scrollLeft||0;$('dates').innerHTML=dates();$('view').innerHTML=view();
@@ -212,7 +214,7 @@ function render(){use();
  if(p){const o=[...p.t.keys()].sort((x,y)=>p.t[x]-p.t[y]),a=o[0],z=o[o.length-1];$('way').textContent=`${D.beaches[a].n} is closest, about ${mins(p.t[a])}. ${D.beaches[z].n} is furthest, about ${mins(p.t[z])}. These are estimates without traffic.${S.place=='gps'?' Your location stays on this device.':''}`}else $('way').textContent='';
  document.querySelectorAll('[data-start]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.start==S.start));document.querySelectorAll('[data-off]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.off==S.off));
 }
-const set=o=>{const f=document.activeElement,key=f&&Object.entries(f.dataset||{})[0],box=f?.closest?.('[id]')?.id;Object.assign(S,o);render();if(key&&!document.contains(f)&&box)$(box)?.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({preventScroll:true});window.claude?.hot?.snapshot?.(()=>S)};
+const set=o=>{const f=document.activeElement,key=f&&Object.entries(f.dataset||{})[0],box=f?.closest?.('[id]')?.id;Object.assign(S,o);render();if(key&&!document.contains(f)&&box)$(box)?.querySelector(`[data-${key[0]}="${key[1]}"]`)?.focus({preventScroll:true});window.claude?.hot?.snapshot?.(()=>({...S,date:D.days[S.day].d}))};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const q=t.dataset;
  if(q.g){const[d,b]=q.g.split(',').map(Number);const same=S.open&&d==S.day&&b==S.beach,row=t.closest('.ridge');if(same&&!row)return slide(1);
   const y=t.getBoundingClientRect().top;$('card').style.setProperty('--from',S.open&&d<S.day?-1:1);set({day:d,beach:b,open:same?0:1});slide(S.open);
@@ -230,9 +232,13 @@ document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
 $('r-scale').addEventListener('input',e=>set({scale:+e.target.value}));$('r-max').addEventListener('input',e=>set({max:+e.target.value}));$('r-floor').addEventListener('input',e=>set({floor:+e.target.value}));
 $('r-tall').addEventListener('input',e=>{set({tall:+e.target.value});try{localStorage.setItem('surf-tall',S.tall)}catch(x){}});
 $('stamp').textContent=D.stamp;$('miss').textContent=D.problems.length?'Missing today: '+D.problems.join('; ')+'.':'';
-const boot=s=>{if(s&&s.tall)S={...S,...s};render();if(S.open)slide(1);const c=$('sc'),n=c.querySelector('.nm').offsetWidth,t=$('dates').querySelectorAll('th')[S.day+1];c.scrollLeft=t.offsetLeft+t.offsetWidth/2-n-(c.clientWidth-n)/2};
+// Opens on today. Only a day that was already open is scrolled to
+const boot=s=>{if(s&&s.tall){const i=D.days.findIndex(x=>x.d==s.date);S={...S,...s,...(i<0?{day:DEF.day,open:0}:{day:i})}}render();if(!S.open)return;slide(1);const c=$('sc'),n=c.querySelector('.nm').offsetWidth,t=$('dates').querySelectorAll('th')[S.day+1];c.scrollLeft=t.offsetLeft+t.offsetWidth/2-n-(c.clientWidth-n)/2};
 $('track').addEventListener('scroll',e=>$('dots').classList.toggle('b',e.target.scrollLeft>e.target.clientWidth/2),{passive:true});
 new ResizeObserver(()=>{const t=$('track');if(S.open&&$('dots').classList.contains('b'))t.scrollLeft=t.clientWidth}).observe($('track'));
+// Coming back to a page left open: move on to the new day, and to what can still be reached
+const fresh=()=>{const o=S.open;render();if(o&&!S.open)slide(0)};
+document.addEventListener('visibilitychange',()=>document.hidden||fresh());setInterval(()=>NOW.d!=clock().d&&fresh(),6e4);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script></body></html>

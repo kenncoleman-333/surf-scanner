@@ -16,7 +16,7 @@ def page_data(fc, now, call):
          "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"], "x": b["lon"], "y": b["lat"]} for b in BEACHES],
          "places": [{"n": p["name"], "y": p["lat"], "x": p["lon"], "t": p["minutes"]} for p in drives()],
          "days": [], "w": [], "v": [], "sea": [], "wx": [], "call": call or "", "problems": fc.problems, "open": {"day": 0, "beach": NAMES.index(BASE)}}
-    for k in range(1, 15):
+    for k in range(0, 15):  # today and the 14 days after it, so the page never starts at tomorrow
         date = now.date() + dt.timedelta(days=k)
         s = [sun(date, n) for n in NAMES]
         d["days"].append({"d": date.isoformat(), "k": k, "c": round(weight(k), 4), "dawn": [round(x[0], 4) for x in s],
@@ -46,9 +46,9 @@ def page_data(fc, now, call):
 
 def page(fc, now, call, table):
     d = page_data(fc, now, call)
-    best = sorted((r for k, rows in table.items() if k >= 1 for r in rows[:1] if d["days"][k - 1]["off"] and r["window"]), key=lambda r: -r["raw"] * r["likely"])
+    best = sorted((r for k, rows in table.items() if k >= 1 for r in rows[:1] if d["days"][k]["off"] and r["window"]), key=lambda r: -r["raw"] * r["likely"])
     if best:
-        d["open"] = {"day": best[0]["lead"] - 1, "beach": NAMES.index(best[0]["beach"])}
+        d["open"] = {"day": best[0]["lead"], "beach": NAMES.index(best[0]["beach"])}
     web = ROOT / "surf" / "web"
     js = (web / "score.js").read_text().split("if(typeof module")[0]
     return (web / "page.html").read_text().replace("/*SCORE*/", js).replace("/*DATA*/", json.dumps(d, separators=(",", ":")).replace("</", "<\\/"))

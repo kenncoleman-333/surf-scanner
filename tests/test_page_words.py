@@ -25,6 +25,7 @@ def tab(tmp_path_factory):
             pytest.skip(str(err))
         t = browser.new_page(viewport={"width": 390, "height": 844})
         t.errors = []
+        t.clock.set_fixed_time("2026-12-28T19:00:00+11:00")
         t.on("pageerror", lambda e: t.errors.append(str(e)))
         t.goto(f"file://{path}")
         t.wait_for_timeout(400)
@@ -35,7 +36,7 @@ def tab(tmp_path_factory):
 def test_no_jargon_on_screen(tab):
     for d in tab.query_selector_all("details"):
         d.evaluate("e => e.open = true")
-    for day in range(14):
+    for day in range(15):
         for beach in range(len(NAMES)):
             tab.click(f'.ridge [data-g="{day},{beach}"]')
             text = tab.inner_text("body").lower()
@@ -92,6 +93,7 @@ def phone(tab, spot=None, inside_claude=False):
     if inside_claude:
         ctx.add_init_script("window.claude = {}")
     t = ctx.new_page()
+    t.clock.set_fixed_time("2026-12-28T19:00:00+11:00")
     t.goto(tab.url)
     t.eval_on_selector("#what", "e => { e.open = true }")
     return t
@@ -140,8 +142,8 @@ def test_height_changes_the_words_not_the_score(tab):
 def test_everything_shows_without_a_tap(tab):
     tab.reload()
     tab.wait_for_timeout(300)
-    assert len(tab.query_selector_all(".ridge button")) == 14 * len(NAMES) and len(tab.query_selector_all(".ridge svg")) == len(NAMES)
-    assert tab.inner_text("#dates thead").count("°") == 14 and len(tab.query_selector_all("#dates thead svg")) == 14
+    assert len(tab.query_selector_all(".ridge button")) == 15 * len(NAMES) and len(tab.query_selector_all(".ridge svg")) == len(NAMES)
+    assert tab.inner_text("#dates thead").count("°") == 15 and len(tab.query_selector_all("#dates thead svg")) == 15
     assert tab.query_selector(".strip") is None
     tab.click('.ridge [aria-label^="Fairhaven, Sunday 3 January"]')
     assert len(tab.query_selector_all(".strip .hb")) == 15
@@ -186,3 +188,63 @@ def test_wave_chart_stands_out_from_its_background(tab, scheme):
     assert ratio[0] >= 4.5 and ratio[2] >= 12     # the crest line is always clear against the sky
     assert scheme == "light" or ratio[1] >= 2.5   # and in the dark the wave itself is lighter than the sky
     tab.emulate_media(color_scheme="light")
+
+
+def at(tab, when):
+    """The same page opened at another time, Melbourne."""
+    ctx = tab.context.browser.new_context(viewport={"width": 390, "height": 844})
+    t = ctx.new_page()
+    t.errors = []
+    t.on("pageerror", lambda e: t.errors.append(str(e)))
+    t.clock.set_fixed_time(f"{when}:00+11:00")
+    t.goto(tab.url)
+    t.wait_for_timeout(300)
+    return t
+
+
+# The forecast was fetched on Monday 28 December at 7 pm
+@pytest.mark.parametrize("when, date, days", [
+    ("2026-12-28T05:00", "28 Dec", 15),   # the day it was fetched
+    ("2026-12-28T23:59", "28 Dec", 15),   # that night
+    ("2026-12-29T00:01", "29 Dec", 14),   # the next day, before the next evening check
+    ("2026-12-31T12:00", "31 Dec", 12),   # evening checks missed
+    ("2027-01-11T12:00", "11 Jan", 1),    # its last day
+])
+def test_today_is_always_the_first_day_and_on_screen(tab, when, date, days):
+    t = at(tab, when)
+    heads = t.query_selector_all("#dates th")[1:]
+    assert len(heads) == days and heads[0].inner_text().split("\n")[:2] == ["Today", date]
+    assert t.locator("#dates").inner_text().count("Today") == 1 and "°" in heads[0].inner_text()
+    assert len(t.query_selector_all(".ridge button")) == days * len(NAMES)
+    box, name = heads[0].bounding_box(), t.query_selector("#dates .nm").bounding_box()
+    assert box["x"] >= name["x"] + name["width"] - 1 and box["x"] + box["width"] <= 390
+    t.click('.ridge [data-g="0,2"]')
+    assert date in t.inner_text(".strip h2") and len(t.query_selector_all(".strip .hb")) == 15
+    assert t.errors == []
+    t.context.close()
+
+
+def test_the_first_bet_is_today_until_it_is_too_late(tab):
+    for when, says in (("2026-12-29T05:00", "Best bet today, Tuesday 29 December"), ("2026-12-29T19:30", "Too late today. Next up, Wednesday 30 December")):
+        t = at(tab, when)
+        bets = [b.inner_text() for b in t.query_selector_all("#bets button")]
+        assert bets[0].startswith(says) and len(bets) == 2
+        t.context.close()
+
+
+def test_a_page_left_open_overnight_moves_to_the_new_day(tab):
+    t = at(tab, "2026-12-28T21:00")
+    t.click('.ridge [aria-label^="Fairhaven, Sunday 3 January"]')
+    t.clock.set_fixed_time("2026-12-29T06:00:00+11:00")
+    t.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    assert t.inner_text("#dates th:nth-child(2)").split("\n")[:2] == ["Today", "29 Dec"]
+    assert t.inner_text(".strip h2") == "Fairhaven, Sun 3 Jan" and t.get_attribute(".ridge [aria-pressed=true]", "aria-label").startswith("Fairhaven, Sunday 3 January")
+    assert t.errors == []
+    t.context.close()
+
+
+def test_an_old_forecast_says_so(tab):
+    t = at(tab, "2027-01-20T12:00")
+    assert "Last day of an old forecast, Monday 11 January" in t.inner_text("#bets") and "Today" not in t.inner_text("#dates")
+    assert t.errors == []
+    t.context.close()

@@ -25,10 +25,10 @@ def test_page_and_python_agree(tmp_path):
     import datetime as dt
     checked = 0
     for start in ("home", "base"):
-        for k in range(1, 15):
+        for k in range(0, 15):
             for b, n in enumerate(NAMES):
                 r = score_day(f, n, now.date() + dt.timedelta(days=k), k, start)
-                s, p, win = out[start][k - 1][b]
+                s, p, win = out[start][k][b]
                 assert (s, p, tuple(win) if win else None) == (r["stars"], r["likely"], r["window"]), (start, k, n)
                 checked += 1
-    assert checked == 28 * len(NAMES)
+    assert checked == 30 * len(NAMES)
