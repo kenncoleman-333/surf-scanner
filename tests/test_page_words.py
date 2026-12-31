@@ -157,6 +157,29 @@ def test_smallest_wave_slider_starts_at_the_alert_limit_and_rescores(tab):
     assert tab.errors == []
 
 
+def test_every_graph_fills_in_the_sizes_on_the_sliders(tab):
+    tab.reload()
+    tab.eval_on_selector("#what", "e => { e.open = true }")
+    tab.click('.ridge [aria-label^="Fairhaven, Sunday 3 January"]')
+
+    def look(**sliders):
+        tab.click("#reset")
+        for name, v in sliders.items():
+            tab.eval_on_selector(f"#r-{name}", "(e, v) => { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }", v)
+        rows = tab.evaluate("[...document.querySelectorAll('.ridge svg')].map(s => [...s.querySelectorAll('.fit rect')].reduce((a, r) => a + r.width.baseVal.value, 0))")
+        bars = tab.evaluate("[...document.querySelectorAll('.strip .hb')].map(e => [parseFloat(e.textContent), e.classList.contains('fit')])")
+        return rows, bars, tab.inner_text("#key")
+    usual, small, big, low, shrunk = look(), look(min=1), look(min=3), look(max=1.4), look(scale=-40)
+    assert len(usual[0]) == len(NAMES) and all(0 <= w <= 15.001 for w in usual[0])
+    assert all(a >= b - 1e-6 >= c - 2e-6 for a, b, c in zip(small[0], usual[0], big[0])) and sum(small[0]) > sum(usual[0]) > sum(big[0])
+    assert sum(low[0]) < sum(usual[0]) and sum(shrunk[0]) != sum(usual[0])
+    for (_, bars, _), lo, hi in ((usual, 0.4572, 2), (big, 0.9144, 2), (low, 0.4572, 1.4)):
+        assert len(bars) == 15 and all(fit == (lo <= m <= hi) for m, fit in bars if min(abs(m - lo), abs(m - hi)) > 0.051)
+    assert "0.5 to 2.0 m" in usual[2] and "0.9 to 2.0 m" in big[2] and "0.5 to 1.4 m" in low[2] and "3 stars" in usual[2]
+    tab.click("#reset")
+    assert tab.errors == []
+
+
 def test_everything_shows_without_a_tap(tab):
     tab.reload()
     tab.wait_for_timeout(300)

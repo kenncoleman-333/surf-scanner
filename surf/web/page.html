@@ -30,7 +30,7 @@ header{background:var(--sky);color:var(--ink);padding-top:clamp(8px,2vw,24px)}
 .tip{font-size:14px;line-height:1.35;margin:1px 0 0}.tip span{display:block}
 .h{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;font-size:clamp(13px,3.1cqw,14px);line-height:1.3;text-align:center}
 .hb{height:60px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:1.5px solid var(--ink)}
-.hb b{font-weight:700}.hb i{display:block;border-radius:4px 4px 0 0;background:var(--wave);height:calc(var(--m)*41px)}
+.hb b{font-weight:700}.hb i{display:block;border-radius:4px 4px 0 0;box-shadow:inset 0 0 0 1.5px var(--wave);height:calc(var(--m)*41px)}.hb.fit i{background:var(--wave)}
 .strip .win i{background:var(--yel);box-shadow:inset 0 0 0 1.5px var(--ink)}.strip .no{opacity:.65}
 .h .t{white-space:nowrap;text-align:left;grid-column:span 3;color:var(--soft)}
 .h .sd{border-radius:5px;background:var(--col);white-space:nowrap;overflow:hidden;font-weight:600}
@@ -75,6 +75,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--yel);backgr
 #bets button span{display:block}
 #bets button .k{font-weight:700;color:var(--soft)}
 #bets button b{display:block;font-size:clamp(20px,2.2vw,26px);line-height:1.15;font-weight:800;font-stretch:108%;letter-spacing:-.015em;text-wrap:balance;margin:1px 0 2px}
+#key{color:var(--ink);font-size:14px;line-height:1.35;padding:0 var(--g) 18px}#key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--wave)}#key span+span i{background:var(--yel);box-shadow:inset 0 0 0 1px var(--ink)}#key span{display:inline-block;margin-right:16px}
 details summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
 footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--mist)}footer a{color:#fff}
 @media(max-width:760px){#bets{grid-template-columns:minmax(0,1fr)}
@@ -84,6 +85,7 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 <h1 class="sr">Surf scanner</h1>
 <div id="top"><div id="track"><div class="slide"><div id="bets"></div></div><div class="slide" id="card" aria-live="polite"></div></div><div id="dots" aria-hidden="true"><i></i><i></i></div><div class="scroll" id="dates" aria-hidden="true"></div></div>
 <div id="view"></div>
+<p id="key"></p>
 </header>
 <main class="deep">
 <section class="fold"><div class="in">
@@ -139,7 +141,7 @@ const windAt=(d,b,h)=>{const v=vd(d,b);if(!v.length)return null;const i=h-U.F,sp
 const SHORE={offshore:'offshore','cross-off':'cross-offshore',cross:'cross-shore','cross-on':'cross-onshore',onshore:'onshore'};
 // Wind against the way the beach faces. The 99 skips the light-wind 'glassy' label, so a light wind still gets its direction
 const side=(b,d)=>U.cls(b,99,d),shore=(b,d)=>SHORE[side(b,d)];
-const WHY={'too late':'too late to get there today','too small':'waves too small','too big':'waves too big','too windy':'too windy','small and not clean':'small and bumpy','no window long enough':'not good for long enough'};
+const WHY={'too late':'too late to get there today','too small':'waves too small','too big':'waves too big','too windy':'too windy','small and not clean':'too bumpy for waves this small','no window long enough':'not good for long enough'};
 const sizeAt=(d,b,w)=>{const k=1+S.scale/100,a=[];for(let h=w[0];h<=w[1];h++)a.push(med(wv(d,b).map(x=>x[0][h-U.F]/1000*k)));return med(a)};
 // Today by Melbourne's clock. Today's scores only count surf you could still get to if you started getting ready now
 let UT=null,TD=-1,NOW=null;
@@ -166,6 +168,8 @@ function verdict(r){const k=D.days[r.d].k,A=D.cfg.alerts;if(k<8&&(r.n[0]<A.min_m
 const m1=x=>x.toFixed(1)+' m';
 // Waves bigger or smaller than forecast, from the slider
 const size=()=>1+S.scale/100;
+// A size we'd surf: between the smallest and biggest wave on the sliders. Every graph fills these in, whatever the wind
+const fits=m=>m>=S.min&&m<=S.max;
 // Every stretch of two hours or more that averages good_stars, within reach and before dark. Same limits as rules()
 const good=D.cfg.likelihood.good_stars;
 const wins=r=>{if(r.s<good)return[];const on=new Set();for(let h=r.win[0];h<r.win[1];h++)on.add(h);
@@ -180,17 +184,20 @@ const tip=r=>{if(!r.win)return`<p class="tip"><span>No go, ${WHY[r.why]||r.why}.
  return`<p class="tip"><span>${r.s}★ ${r.p}%, ${(g.length?g:[r.win]).map(tight).join(', ')}.${w?` ${w.t}°, ${w.k}.`:''}</span><span>${z[0].toUpperCase()+z.slice(1)}. Alarm ${clk(a)}, ${leave(r.b,a+1)}.</span></p>`};
 function strip(d,b){const H=hours(d,b),run=[];for(const x of H){const l=run[run.length-1];l&&l.sd==x.sd?l.n++:run.push({sd:x.sd,n:1})}
  const big=run.reduce((a,q)=>q.n>a.n?q:a);
- return`<div class="strip"><div><h2>${D.beaches[b].n}, ${short(d)}</h2>${tip(R[d][b])}</div><div><div class="h">${H.map(x=>`<div class="hb ${x.win?'win':x.no?'no':''}"><b>${x.m.toFixed(1)}</b><i style="--m:${Math.min(1,x.m/TOP)}"></i></div>`).join('')}${[6,9,12,15,18].map(h=>`<span class="t">${clk(h)}</span>`).join('')}</div>
+ return`<div class="strip"><div><h2>${D.beaches[b].n}, ${short(d)}</h2>${tip(R[d][b])}</div><div><div class="h">${H.map(x=>`<div class="hb${fits(x.m)?' fit':''}${x.win?' win':x.no?' no':''}"><b>${x.m.toFixed(1)}</b><i style="--m:${Math.min(1,x.m/TOP)}"></i></div>`).join('')}${[6,9,12,15,18].map(h=>`<span class="t">${clk(h)}</span>`).join('')}</div>
  <div class="h">${H.map(x=>`<span>${x.sp??'–'}</span>`).join('')}${run.map(q=>`<span class="sd" style="grid-column:span ${q.n}" title="${FULL[q.sd]||''}">${q==big&&q.n>=6?FULL[q.sd]+', km/h':q.n>=5?FULL[q.sd]:q.n>2?q.sd=='offshore'?'off':q.sd=='onshore'?'on':q.sd:q.n>1||SD[q.sd]?.length<4?SD[q.sd]:'·'}</span>`).join('')}</div></div></div>`}
 const ridgeMax=b=>Math.max(...D.sea.flatMap(d=>[...Array(8).keys()].map(j=>med(d[b].map(m=>m[j]/100).filter(Boolean))*size())));
-// Fortnight curve for one beach, one unit wide per day
+// The parts of a curve where the wave is a size we'd surf, as [from, to] in days
+const fitting=pt=>{const o=[];for(let i=1;i<pt.length;i++){const[x,a]=pt[i-1],[z,b]=pt[i];let s=0,e=1;if(a==b){if(!fits(a))continue}else{const p=(S.min-a)/(b-a),q=(S.max-a)/(b-a);s=Math.max(0,Math.min(p,q));e=Math.min(1,Math.max(p,q));if(e<=s)continue}
+ const f=x+(z-x)*s,t=x+(z-x)*e,l=o[o.length-1];if(l&&f-l[1]<1e-6)l[1]=t;else o.push([f,t])}return o};
+// Fortnight curve for one beach, one unit wide per day. The band behind it runs from the smallest to the biggest wave
 function curve(b,o={}){const pt=[],N=D.days.length;for(let d=0;d<N;d++)for(let j=0;j<8;j++){const a=D.sea[d][b].map(m=>m[j]/100*size()).filter(Boolean);if(a.length)pt.push([d+j/8,med(a)])}
  const mx=o.fit?ridgeMax(b):2.4,Y=m=>100-Math.min(m,mx)/mx*(o.fit?97:88),p=pt.map(q=>q[0]+' '+Y(q[1]).toFixed(1)).join('L'),e=`L${N} ${Y(pt[pt.length-1][1])}`,area=`M${p}${e}V100H0Z`,id='k'+b;
- return`<svg viewBox="0 0 ${N} 100" preserveAspectRatio="none" aria-hidden="true"><clipPath id="${id}"><path d="${area}"/></clipPath><rect width="${N}" y="${Y(U.high)}" height="${Y(U.low)-Y(U.high)}" fill="var(--col)"/>${o.sel!=null?`<rect x="${o.sel}" width="1" height="100" fill="var(--pick)"/>`:''}<path d="${area}" fill="var(--wave)" opacity="${o.op||1}"/>${o.win?`<g clip-path="url(#${id})">${R.map((r,d)=>wins(r[b]).map(w=>`<rect x="${d+w[0]/24}" width="${(w[1]-w[0])/24}" height="100" fill="var(--yel)"/>`).join('')).join('')}</g>`:''}<path d="M${p}${e}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
+ return`<svg viewBox="0 0 ${N} 100" preserveAspectRatio="none" aria-hidden="true"><clipPath id="${id}"><path d="${area}"/></clipPath><rect width="${N}" y="${Y(S.max)}" height="${Y(S.min)-Y(S.max)}" fill="var(--col)"/>${o.sel!=null?`<rect x="${o.sel}" width="1" height="100" fill="var(--pick)"/>`:''}<path d="${area}" fill="var(--wave)" opacity=".16"/><g class="fit" clip-path="url(#${id})">${fitting([...pt,[N,pt[pt.length-1][1]]]).map(w=>`<rect x="${w[0]}" width="${w[1]-w[0]}" height="100" fill="var(--wave)" opacity=".75"/>`).join('')}</g>${o.win?`<g clip-path="url(#${id})">${R.map((r,d)=>wins(r[b]).map(w=>`<rect x="${d+w[0]/24}" width="${(w[1]-w[0])/24}" height="100" fill="var(--yel)"/>`).join('')).join('')}</g>`:''}<path d="M${p}${e}" fill="none" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
 // Rows run down the coast from Ocean Grove. The order in config/beaches.json only settles ties
 const COAST=D.beaches.map((x,b)=>[x,b]).sort((p,q)=>(q[0].x||0)-(p[0].x||0));
 const dates=()=>`<table><thead><tr><th class="nm"></th>${D.days.map((q,d)=>{const w=dayWx(d,S.beach);return`<th class="${q.off?'off':''}${S.open&&d==S.day?' sel':''}">${d==TD?'Today':fmt(d,{weekday:'short'})}<br>${fmt(d,{day:'numeric',month:'short'})}${w?`<span class="wx">${icon(w.k)}${w.t}°</span>`:''}</th>`}).join('')}</tr></thead></table>`;
-const view=()=>`<div class="scroll" id="sc"><table aria-label="Every beach, today and the days ahead"><tbody>${COAST.map(([x,b])=>`<tr><th class="nm">${x.n}</th><td colspan="${D.days.length}"><div class="ridge" style="--c:${Math.round(20*ridgeMax(b))}px;height:${Math.max(28,Math.round(20*ridgeMax(b))+(R.some(q=>q[b].s>=3)?31:R.some(q=>q[b].s)?17:0))}px">${curve(b,{win:1,op:.55,fit:1})}<div>${R.map((_,d)=>{const y=R[d][b];return`<button data-g="${d},${b}" class="${y.s<3?'lo':''}" aria-pressed="${!!S.open&&d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':''}</b><span>${y.s>=3?y.p+'%':''}</span></button>`}).join('')}</div></div></td></tr>`).join('')}</tbody></table></div>`;
+const view=()=>`<div class="scroll" id="sc"><table aria-label="Every beach, today and the days ahead"><tbody>${COAST.map(([x,b])=>`<tr><th class="nm">${x.n}</th><td colspan="${D.days.length}"><div class="ridge" style="--c:${Math.round(20*ridgeMax(b))}px;height:${Math.max(28,Math.round(20*ridgeMax(b))+(R.some(q=>q[b].s>=3)?31:R.some(q=>q[b].s)?17:0))}px">${curve(b,{win:1,fit:1})}<div>${R.map((_,d)=>{const y=R[d][b];return`<button data-g="${d},${b}" class="${y.s<3?'lo':''}" aria-pressed="${!!S.open&&d==S.day&&b==S.beach}" aria-label="${x.n}, ${long(d)}: ${star(y.s)}, ${y.p}% chance"><b>${y.s?y.s+'★':''}</b><span>${y.s>=3?y.p+'%':''}</span></button>`}).join('')}</div></div></td></tr>`).join('')}</tbody></table></div>`;
 // Slides the chosen day in beside the summary, and away again
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let shut=0;
 const slide=to=>{const t=$('track');clearTimeout(shut);if(to)$('top').classList.add('open');else shut=setTimeout(()=>{$('card').innerHTML='';$('top').classList.remove('open')},calm.matches?0:320);
@@ -210,6 +217,7 @@ function render(){use();
  const pair=[$('sc'),$('dates')];$('sc').scrollLeft=$('dates').scrollLeft=x0;
  $('sc').onscroll=$('dates').onscroll=e=>{const o=pair[+(e.target==pair[0])];if(Math.abs(o.scrollLeft-e.target.scrollLeft)>.5)o.scrollLeft=e.target.scrollLeft};
  if(S.open)$('card').innerHTML=strip(S.day,S.beach);
+ $('key').innerHTML=`<span><i></i>A size we'd surf, ${S.min.toFixed(1)} to ${m1(S.max)}</span><span><i></i>Good surf, ${good} stars or more</span>`;
  $('o-scale').textContent=S.scale?(S.scale>0?S.scale+'% bigger':-S.scale+'% smaller'):'As forecast';$('o-min').textContent=`${m1(S.min)} (${+(S.min/FT).toFixed(1)} ft)`;$('o-max').textContent=m1(S.max);$('o-tall').textContent=S.tall+' cm';$('r-tall').value=S.tall;$('o-floor').textContent=clk(floor());
  $('r-scale').value=S.scale;$('r-min').value=S.min/FT;$('r-max').value=S.max;$('r-floor').value=floor();
  const p=here();$('place').value=p?S.place:'';$('place').classList.toggle('on',!!p);

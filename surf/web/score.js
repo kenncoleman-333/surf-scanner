@@ -26,5 +26,5 @@ function rules(C,beaches,opt){
   const share=st.length?st.filter(x=>x>=L.good_stars).length/st.length:0,p=Math.min(L.cap,day.c*share+(1-day.c)*L.base),raw=med(st),s=half(raw),sum=x=>wins[x].reduce((m,q)=>m+q,0);
   const ks=Object.keys(wins).sort((x,y)=>sum(y)-sum(x)||parseInt(x)-parseInt(y));
   return{b,s,raw,p:Math.floor(p*20+.5)*5,share,win:s&&ks[0]?ks[0].split('-').map(Number):null,why:mode(why),hs:hs.map(med),wy:wy.map(mode),a,last,n:[waves.length,winds.length]}};
- return{cls,clean,hour,lead,floor,score,min,max,low:Z.sweet_low,high:max-(Z.max-Z.sweet_high),F,H}}
+ return{cls,clean,hour,lead,floor,score,min,max,F,H}}
 if(typeof module!='undefined')module.exports={rules};
