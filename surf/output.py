@@ -13,15 +13,15 @@ BASE = SET["travel"]["base_name"]
 
 def page_data(fc, now, call):
     d = {"cfg": {k: SET[k] for k in ("size", "wind", "evenness", "window", "travel", "likelihood", "alerts")},
-         "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"], "x": b["lon"], "y": b["lat"]} for b in BEACHES],
+         "beaches": [{"n": b["name"], "f": b["faces"], "home": b["drive_home"], "base": b["drive_base"], "x": b["lon"], "y": b["lat"], "tide": b.get("tide")} for b in BEACHES],
          "places": [{"n": p["name"], "y": p["lat"], "x": p["lon"], "t": p["minutes"]} for p in drives()],
-         "days": [], "w": [], "v": [], "sea": [], "wx": [], "call": call or "", "problems": fc.problems, "open": {"day": 0, "beach": NAMES.index(BASE)}}
+         "days": [], "w": [], "v": [], "sea": [], "wx": [], "tide": [], "call": call or "", "problems": fc.problems, "open": {"day": 0, "beach": NAMES.index(BASE)}}
     for k in range(0, 15):  # today and the 14 days after it, so the page never starts at tomorrow
         date = now.date() + dt.timedelta(days=k)
         s = [sun(date, n) for n in NAMES]
         d["days"].append({"d": date.isoformat(), "k": k, "c": round(weight(k), 4), "dawn": [round(x[0], 4) for x in s],
                           "last": [int(x[1] - SET["window"]["sunset_margin_h"]) for x in s], "off": int(is_day_off(date))})
-        w, v, sea, wx = [], [], [], []
+        w, v, sea, wx, tide = [], [], [], [], []
         for n in NAMES:
             waves, winds = fc.day("wave", n, date), fc.day("wind", n, date)
             w.append([[[round(face(n, *p[:3]) * 1000) for p in waves[m]], [round(evenness(p[0], p[1], p[3], p[4]) * 1000) for p in waves[m]]] if m in waves else 0 for m in WAVE_MODELS])
@@ -35,10 +35,13 @@ def page_data(fc, now, call):
                 pts = [series.get(f"{date}T{h:02d}") for h in range(0, 24, 3)]
                 row.append([round(face(n, *p[:3]) * 100) if p else 0 for p in pts])
             sea.append(row)
+            level = [fc.tide.get(n, {}).get(f"{date}T{h:02d}") for h in range(24)]
+            tide.append(0 if None in level else [round(x * 100) for x in (min(level), max(level), *level[HOURS[0]:HOURS[-1] + 2])])
         d["w"].append(w)
         d["v"].append(v)
         d["sea"].append(sea)
         d["wx"].append(wx)
+        d["tide"].append(tide)
     at = fc.fetched_at.astimezone(TZ)
     d["stamp"] = f"Forecast fetched {at:%A} {at.day} {at:%B %Y} at {clock(at.hour + at.minute / 60)}. This page is refreshed by the evening check."
     return d

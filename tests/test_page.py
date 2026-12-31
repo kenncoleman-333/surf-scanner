@@ -32,3 +32,18 @@ def test_page_and_python_agree(tmp_path):
                 assert (s, p, tuple(win) if win else None) == (r["stars"], r["likely"], r["window"]), (start, k, n)
                 checked += 1
     assert checked == 30 * len(NAMES)
+
+
+def test_page_carries_the_tide_and_never_scores_it():
+    now = now_local("2026-12-28T19:00")
+    f = Forecast(load_raw(LIVE))
+    d = page_data(f, now, "")
+    assert len(d["tide"]) == len(d["days"]) and all(len(day) == len(NAMES) for day in d["tide"])
+    rows = [t for day in d["tide"] for t in day if t]
+    assert rows and all(len(t) == 18 and t[0] <= min(t[2:]) and max(t[2:]) <= t[1] for t in rows)
+    assert d["tide"][-1] == [0] * len(NAMES)  # tides only reach about ten days
+    assert all(b["tide"] is None or set(b["tide"]) <= {"low", "mid", "high"} for b in d["beaches"])
+    before = score_day(f, NAMES[0], now.date(), 0, "home")
+    f.tide = {}
+    assert score_day(f, NAMES[0], now.date(), 0, "home") == before
+    assert all(t == 0 for day in page_data(f, now, "")["tide"] for t in day)

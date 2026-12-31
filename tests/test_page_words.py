@@ -1,7 +1,7 @@
 """The page must read plainly: no surf jargon on screen, big enough text, big enough buttons."""
 import pytest
 
-from surf.config import NAMES, now_local
+from surf.config import BEACHES, NAMES, now_local
 from surf.fetch import Forecast, load_raw
 from surf.output import page
 from surf.score import score_all
@@ -9,6 +9,7 @@ from synth import LIVE
 
 pw = pytest.importorskip("playwright.sync_api")
 # Offshore, onshore and cross are wanted on the page, so they are not listed
+BEST_TIDE = {b["name"]: b.get("tide") for b in BEACHES}
 JARGON = ["glassy", "on the face", "re-score", "likelihood", "likely", "window", "nowcast", "model"]
 
 
@@ -177,6 +178,24 @@ def test_every_graph_fills_in_the_sizes_on_the_sliders(tab):
         assert len(bars) == 15 and all(fit == (lo <= m <= hi) for m, fit in bars if min(abs(m - lo), abs(m - hi)) > 0.051)
     assert "0.5 to 2.0 m" in usual[2] and "0.9 to 2.0 m" in big[2] and "0.5 to 1.4 m" in low[2] and "3 stars" in usual[2]
     tab.click("#reset")
+    assert tab.errors == []
+
+
+def test_tide_sits_under_the_hours_and_marks_the_good_ones(tab):
+    tab.reload()
+    for i in range(0, len(NAMES)):
+        for d in (5, 14):
+            tab.evaluate("([d, b]) => document.querySelectorAll('.ridge')[b].querySelectorAll('button')[d].click()", [d, i])
+            words, tide, thick, off, win = tab.evaluate("[document.querySelector('.tip').innerText, document.querySelector('.tide')?.innerText, document.querySelectorAll('.tide .suits').length, document.querySelectorAll('.hb.win.off').length, document.querySelectorAll('.hb.win').length]")
+            likes = BEST_TIDE[tab.evaluate("document.querySelector('.strip h2').innerText.split(',')[0]")]
+            if d == 14:
+                assert tide is None and off == 0 and "No tide times this far ahead yet." in words
+            else:
+                assert ("High" in tide or "Low" in tide) and bool(thick) == bool(likes)
+                assert ("No clear best tide" in words) == (not likes) and ("Good on any tide" in words) == (likes == ["low", "mid", "high"])
+                assert ("misses the good hours" in words) == (win > 0 and off == win)
+    assert tab.evaluate("document.documentElement.scrollWidth") <= 390
+    tab.evaluate("document.querySelector('.ridge button').click()")
     assert tab.errors == []
 
 
