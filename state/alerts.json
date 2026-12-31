@@ -1,5 +1,10 @@
 {
- "days": {},
+ "days": {
+  "2027-01-01": {
+   "stage": "go",
+   "start": "base"
+  }
+ },
  "failed": false,
  "groups": {
   "2027-01-01": {
