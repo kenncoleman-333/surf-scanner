@@ -14,7 +14,7 @@ It reads open forecasts from [Open-Meteo](https://open-meteo.com/), scores each 
 | Change, Called off | Any time after | Once, when a day drops below 2.5 stars or 45%, with at least two wave and two wind forecasts in |
 | Weekly check | Thursday evening | Always, good or bad. Says so when there are too few forecasts to judge |
 
-Good means clean, even waves of 0.4 to 1.8 m on the face, best from 0.9 to 1.4 m. Small days only count when they are glassy or have a light offshore. Over 1.8 m is always a no.
+Good means clean, even waves of 0.46 to 1.8 m (1.5 to 6 ft) on the face, best from 0.9 to 1.4 m. Small days only count when they are glassy or have a light offshore. Over 1.8 m is always a no.
 
 ## Commands
 

@@ -139,6 +139,24 @@ def test_height_changes_the_words_not_the_score(tab):
     assert short[1] != big[1] and "on you" in big[1]
 
 
+def test_smallest_wave_slider_starts_at_the_alert_limit_and_rescores(tab):
+    tab.reload()
+    tab.eval_on_selector("#what", "e => { e.open = true }")
+    stars = lambda: tab.evaluate("[...document.querySelectorAll('.ridge button b')].map(e => parseFloat(e.textContent) || 0)")
+
+    def smallest(feet):
+        tab.eval_on_selector("#r-min", "(e, v) => { e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})) }", feet)
+        return tab.inner_text("#o-min"), stars()
+    start = stars()
+    assert tab.inner_text("#o-min") == "0.5 m (1.5 ft)" and tab.eval_on_selector("#r-min", "e => e.value") == "1.5"
+    one, three = smallest(1), smallest(3)
+    assert one[0] == "0.3 m (1 ft)" and three[0] == "0.9 m (3 ft)"
+    assert all(a >= b >= c for a, b, c in zip(one[1], start, three[1])) and sum(one[1]) > sum(start) > sum(three[1])
+    tab.click("#reset")
+    assert tab.inner_text("#o-min") == "0.5 m (1.5 ft)" and stars() == start
+    assert tab.errors == []
+
+
 def test_everything_shows_without_a_tap(tab):
     tab.reload()
     tab.wait_for_timeout(300)

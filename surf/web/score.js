@@ -5,12 +5,12 @@ const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(s[(n-1)>>1]+s
 const mode=a=>{const c={};for(const x of a)c[x]=(c[x]||0)+1;let b='',m=0;for(const k of Object.keys(c).sort())if(c[k]>m){b=k;m=c[k]}return b};
 const half=x=>Math.floor(x*2+.5)/2;
 function rules(C,beaches,opt){
- const W=C.wind,Z=C.size,E=C.evenness,L=C.likelihood,N=C.window,F=N.first_hour,H=N.last_hour,max=opt.max??Z.max;
+ const W=C.wind,Z=C.size,E=C.evenness,L=C.likelihood,N=C.window,F=N.first_hour,H=N.last_hour,max=opt.max??Z.max,min=opt.min??Z.flat;
  const top=[Z.stars[0],Z.stars[1],[max-(Z.max-Z.sweet_high),5],[max,Z.stars[3][1]]];
  const cls=(b,s,d)=>{if(s<W.glassy_below)return'glassy';const a=Math.abs(((d-beaches[b].f)%360+360)%360-180);const off=a;for(const k in W.angles)if(off<=W.angles[k])return k;return'onshore'};
  const clean=(c,s)=>c=='glassy'||((c=='offshore'||c=='cross-off')&&s<=W.clean_max);
  const hour=(f,c,s,ev)=>{
-  if(f<Z.flat)return[0,'too small'];if(f>max)return[0,'too big'];
+  if(f<min)return[0,'too small'];if(f>max)return[0,'too big'];
   if(s>W.any_nogo||(c=='onshore'&&s>W.onshore_nogo))return[0,'too windy'];
   const w=lerp(s,W.stars[c])/5,t=ev**E.power;
   if(f<Z.sweet_low)return clean(c,s)?[Math.min(lerp(f,Z.small_stars)/5,w*t),'']:[0,'small and not clean'];
@@ -26,5 +26,5 @@ function rules(C,beaches,opt){
   const share=st.length?st.filter(x=>x>=L.good_stars).length/st.length:0,p=Math.min(L.cap,day.c*share+(1-day.c)*L.base),raw=med(st),s=half(raw),sum=x=>wins[x].reduce((m,q)=>m+q,0);
   const ks=Object.keys(wins).sort((x,y)=>sum(y)-sum(x)||parseInt(x)-parseInt(y));
   return{b,s,raw,p:Math.floor(p*20+.5)*5,share,win:s&&ks[0]?ks[0].split('-').map(Number):null,why:mode(why),hs:hs.map(med),wy:wy.map(mode),a,last,n:[waves.length,winds.length]}};
- return{cls,clean,hour,lead,floor,score,max,low:Z.sweet_low,high:max-(Z.max-Z.sweet_high),F,H}}
+ return{cls,clean,hour,lead,floor,score,min,max,low:Z.sweet_low,high:max-(Z.max-Z.sweet_high),F,H}}
 if(typeof module!='undefined')module.exports={rules};

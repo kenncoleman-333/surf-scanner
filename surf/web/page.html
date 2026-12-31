@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-AU"><head><meta charset="utf-8">
 <title>Surf Scanner</title>
-<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches for today and the next 14 days. The viewer taps days and beaches, picks where they are leaving from, and drags sliders for wave size, biggest wave and earliest alarm; stars, likelihood, alarm and leaving times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
+<meta name="claude:search" content="An explorable surf forecast chart for thirteen Surf Coast and Bellarine beaches for today and the next 14 days. The viewer taps days and beaches, picks where they are leaving from, and drags sliders for wave size, smallest and biggest wave and earliest alarm; stars, likelihood, alarm and leaving times re-score at once. The fortnight is drawn as a sea surface against an aqua sky, with everything below it underwater. Also: surf forecast, swell chart, wave calendar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
@@ -91,6 +91,7 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 <form>
 <label class="s" for="r-tall"><span>How tall are you?<output id="o-tall"></output></span><input type="range" id="r-tall" min="110" max="200" step="5"></label>
 <label class="s" for="r-scale"><span>Waves bigger or smaller than forecast<output id="o-scale"></output></span><input type="range" id="r-scale" min="-40" max="40" step="5"></label>
+<label class="s" for="r-min"><span>Smallest wave we'd surf<output id="o-min"></output></span><input type="range" id="r-min" min="1" max="3" step="0.5"></label>
 <label class="s" for="r-max"><span>Biggest wave we'd surf<output id="o-max"></output></span><input type="range" id="r-max" min="1.4" max="2.6" step="0.1"></label>
 <label class="s" for="r-floor"><span>Earliest alarm we'd set<output id="o-floor"></output></span><input type="range" id="r-floor" min="3.5" max="9" step="0.25"></label>
 </form>
@@ -108,7 +109,8 @@ footer{padding-bottom:56px}footer p{max-width:74ch;margin-top:10px;color:var(--m
 /*SCORE*/
 const D=/*DATA*/;
 const $=i=>document.getElementById(i);
-const DEF={start:'home',scale:0,max:2,floor:6,beach:D.open.beach,day:D.open.day,off:1,tall:180,open:0,place:''};
+// The smallest wave starts at the alerts' own limit. Its slider moves in half feet; sizes are kept in metres
+const FT=.3048,DEF={start:'home',scale:0,min:D.cfg.size.flat,max:2,floor:6,beach:D.open.beach,day:D.open.day,off:1,tall:180,open:0,place:''};
 let S=structuredClone(DEF),R=[],B0=null;
 let U=null;
 try{const t=+localStorage.getItem('surf-tall');if(t>=110&&t<=200)S.tall=t;const p=localStorage.getItem('surf-from');if(D.places.some(x=>x.n==p)){S.start='here';S.place=p}}catch(e){}
@@ -144,7 +146,7 @@ let UT=null,TD=-1,NOW=null;
 const clock=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,h:+p.hour+p.minute/60}};
 // Today always comes first. The forecast holds the day it was fetched and the 14 after it, so days that have passed are dropped here
 const trim=()=>{NOW=clock();const n=Math.min(D.days.filter(x=>x.d<NOW.d).length,D.days.length-1);if(n){for(const k of['days','w','v','sea','wx'])D[k].splice(0,n);if(S.day<n)S.open=0;S.day=Math.max(0,S.day-n);DEF.day=Math.max(0,DEF.day-n)}document.documentElement.style.setProperty('--n',D.days.length)};
-const use=()=>{trim();if(S.start=='here'&&!here())S.start='home';const o={start:S.start,drive:here()?.t,scale:1+S.scale/100,max:S.max,floor:S.floor??undefined};U=rules(D.cfg,D.beaches,o);TD=D.days.findIndex(x=>x.d==NOW.d);UT=rules(D.cfg,D.beaches,{...o,floor:Math.max(U.floor,NOW.h)})};
+const use=()=>{trim();if(S.start=='here'&&!here())S.start='home';const o={start:S.start,drive:here()?.t,scale:1+S.scale/100,min:S.min,max:S.max,floor:S.floor??undefined};U=rules(D.cfg,D.beaches,o);TD=D.days.findIndex(x=>x.d==NOW.d);UT=rules(D.cfg,D.beaches,{...o,floor:Math.max(U.floor,NOW.h)})};
 const lead=b=>U.lead(b),floor=()=>U.floor;
 const drive=b=>here()?here().t[b]:D.beaches[b][S.start=='home'?'home':'base'];
 // 'leave by 7 am', or 'leave Torquay by 7 am, 22 min drive' when a place was picked
@@ -202,14 +204,14 @@ function render(){use();
  const bet=(k,r,h,l)=>`<button data-g="${r.d},${r.b}"><span class="k">${k}</span><b>${h}</b>${l.map(x=>`<span>${x}</span>`).join('')}</button>`;
  const nk=old?'Last day of an old forecast':done?'Too late today. Next up':TD==0?'Best bet today':'Next up',nv=verdict(near);
  $('bets').innerHTML=bet(`${nk}, ${long(near.d)}`,near,near.win?`${D.beaches[near.b].n}, ${span(near.win)}`:near.why=='too late'?'Too late to get there':'No good surf',near.win?[`${near.s}★, ${near.p}% chance. ${nv[0].toUpperCase()+nv.slice(1)}.`,cond(near),leave(near.b,near.win[0]-lead(near.b)+1).replace('l','L')]:[near.why=='too late'?'The best of it has been and gone.':'No beach works.'])
- +(B0?bet('Best in the weeks ahead',B0,B0.win?`${D.beaches[B0.b].n}, ${short(B0.d)}`:'No good surf yet',B0.win?[`${B0.s}★, ${B0.p}% chance. ${span(B0.win)}.`,cond(B0),`Alarm ${clk(B0.win[0]-lead(B0.b))}, ${leave(B0.b,B0.win[0]-lead(B0.b)+1)}`]:['Try a bigger wave limit or an earlier alarm.']):'');
+ +(B0?bet('Best in the weeks ahead',B0,B0.win?`${D.beaches[B0.b].n}, ${short(B0.d)}`:'No good surf yet',B0.win?[`${B0.s}★, ${B0.p}% chance. ${span(B0.win)}.`,cond(B0),`Alarm ${clk(B0.win[0]-lead(B0.b))}, ${leave(B0.b,B0.win[0]-lead(B0.b)+1)}`]:['Try a smaller or bigger wave limit, or an earlier alarm.']):'');
  const x0=$('sc')?.scrollLeft||0;$('dates').innerHTML=dates();$('view').innerHTML=view();
  // The dates sit in the frozen section, so the two sideways scrolls are kept together
  const pair=[$('sc'),$('dates')];$('sc').scrollLeft=$('dates').scrollLeft=x0;
  $('sc').onscroll=$('dates').onscroll=e=>{const o=pair[+(e.target==pair[0])];if(Math.abs(o.scrollLeft-e.target.scrollLeft)>.5)o.scrollLeft=e.target.scrollLeft};
  if(S.open)$('card').innerHTML=strip(S.day,S.beach);
- $('o-scale').textContent=S.scale?(S.scale>0?S.scale+'% bigger':-S.scale+'% smaller'):'As forecast';$('o-max').textContent=m1(S.max);$('o-tall').textContent=S.tall+' cm';$('r-tall').value=S.tall;$('o-floor').textContent=clk(floor());
- $('r-scale').value=S.scale;$('r-max').value=S.max;$('r-floor').value=floor();
+ $('o-scale').textContent=S.scale?(S.scale>0?S.scale+'% bigger':-S.scale+'% smaller'):'As forecast';$('o-min').textContent=`${m1(S.min)} (${+(S.min/FT).toFixed(1)} ft)`;$('o-max').textContent=m1(S.max);$('o-tall').textContent=S.tall+' cm';$('r-tall').value=S.tall;$('o-floor').textContent=clk(floor());
+ $('r-scale').value=S.scale;$('r-min').value=S.min/FT;$('r-max').value=S.max;$('r-floor').value=floor();
  const p=here();$('place').value=p?S.place:'';$('place').classList.toggle('on',!!p);
  if(p){const o=[...p.t.keys()].sort((x,y)=>p.t[x]-p.t[y]),a=o[0],z=o[o.length-1];$('way').textContent=`${D.beaches[a].n} is closest, about ${mins(p.t[a])}. ${D.beaches[z].n} is furthest, about ${mins(p.t[z])}. These are estimates without traffic.${S.place=='gps'?' Your location stays on this device.':''}`}else $('way').textContent='';
  document.querySelectorAll('[data-start]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.start==S.start));document.querySelectorAll('[data-off]').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.off==S.off));
@@ -229,7 +231,7 @@ if(navigator.geolocation&&!window.claude)$('place').options[0].after(new Option(
 $('place').addEventListener('change',e=>{const v=e.target.value;if(!v)return render();if(v!='gps')return from(v);$('way').textContent='Finding you…';
  navigator.geolocation.getCurrentPosition(g=>{ME=around({y:g.coords.latitude,x:g.coords.longitude});from('gps')},()=>{render();$('way').textContent='Your location is not available. Pick the nearest town instead.'},{timeout:15000,maximumAge:300000})});
 document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
-$('r-scale').addEventListener('input',e=>set({scale:+e.target.value}));$('r-max').addEventListener('input',e=>set({max:+e.target.value}));$('r-floor').addEventListener('input',e=>set({floor:+e.target.value}));
+$('r-scale').addEventListener('input',e=>set({scale:+e.target.value}));$('r-min').addEventListener('input',e=>set({min:e.target.value*FT}));$('r-max').addEventListener('input',e=>set({max:+e.target.value}));$('r-floor').addEventListener('input',e=>set({floor:+e.target.value}));
 $('r-tall').addEventListener('input',e=>{set({tall:+e.target.value});try{localStorage.setItem('surf-tall',S.tall)}catch(x){}});
 $('stamp').textContent=D.stamp;$('miss').textContent=D.problems.length?'Missing today: '+D.problems.join('; ')+'.':'';
 // Opens on today. Only a day that was already open is scrolled to

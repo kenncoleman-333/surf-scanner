@@ -1,8 +1,8 @@
 {
   "timezone": "Australia/Melbourne",
   "size": {
-    "note": "Wave face height in metres. Set with the family, 28 Dec 2026. Head height on a 6-foot adult is the hard top. stars is the most a day of that size can earn. small_stars applies below sweet_low and only when clean. Tightened after the six-month look-back.",
-    "flat": 0.4, "sweet_low": 0.9, "sweet_high": 1.4, "max": 1.8,
+    "note": "Wave face height in metres. Set with the family, 28 Dec 2026. Head height on a 6-foot adult is the hard top. flat is the smallest wave worth surfing: 1.5 ft on the face, set 31 Dec 2026 (was 0.4 m). The page has a slider for it that starts here. stars is the most a day of that size can earn. small_stars applies below sweet_low and only when clean. Tightened after the six-month look-back.",
+    "flat": 0.4572, "sweet_low": 0.9, "sweet_high": 1.4, "max": 1.8,
     "stars": [[0.9, 4.0], [1.05, 5.0], [1.4, 5.0], [1.8, 2.5]],
     "small_stars": [[0.4, 2.0], [0.6, 3.0], [0.8, 3.5]]
   },

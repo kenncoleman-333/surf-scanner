@@ -102,6 +102,9 @@ def test_10_same_input_twice_is_silent():
 
 
 def test_11_size_gate_is_exact():
+    assert SET["size"]["flat"] == pytest.approx(1.5 * 0.3048)      # one and a half feet on the face
+    assert hour_score(0.457, "glassy", 5) == (0.0, "too small")
+    assert hour_score(0.458, "glassy", 5)[0] > 0
     assert hour_score(1.79, "glassy", 5)[0] > 0
     assert hour_score(1.81, "glassy", 5) == (0.0, "too big")
 
