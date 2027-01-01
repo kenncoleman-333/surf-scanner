@@ -3,6 +3,10 @@
   "2027-01-01": {
    "stage": "go",
    "start": "base"
+  },
+  "2027-01-02": {
+   "stage": "go",
+   "start": "base"
   }
  },
  "failed": false,
