@@ -1,1474 +1,4 @@
 {
- "2026-12-30T06|13th Beach": {
-  "clean": false,
-  "face_m": 1.99,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T06|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.28,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross"
- },
- "2026-12-30T06|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.48,
-  "go": false,
-  "kmh": 18,
-  "wind": "offshore"
- },
- "2026-12-30T06|Fairhaven": {
-  "clean": false,
-  "face_m": 1.58,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross"
- },
- "2026-12-30T06|Fishos": {
-  "clean": false,
-  "face_m": 0.51,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross-off"
- },
- "2026-12-30T06|Lorne Main": {
-  "clean": false,
-  "face_m": 0.64,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T06|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.26,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T06|Point Impossible": {
-  "clean": false,
-  "face_m": 0.88,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross-off"
- },
- "2026-12-30T06|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.62,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross-off"
- },
- "2026-12-30T06|Raffs Beach": {
-  "clean": false,
-  "face_m": 0.91,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T06|Spout Creek": {
-  "clean": false,
-  "face_m": 0.6,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross-off"
- },
- "2026-12-30T06|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.69,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross-off"
- },
- "2026-12-30T06|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.06,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross"
- },
- "2026-12-30T06|Wye River": {
-  "clean": false,
-  "face_m": 1.07,
-  "go": true,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T07|13th Beach": {
-  "clean": false,
-  "face_m": 2.11,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T07|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.4,
-  "go": false,
-  "kmh": 14,
-  "wind": "cross"
- },
- "2026-12-30T07|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.51,
-  "go": false,
-  "kmh": 17,
-  "wind": "offshore"
- },
- "2026-12-30T07|Fairhaven": {
-  "clean": false,
-  "face_m": 1.73,
-  "go": false,
-  "kmh": 14,
-  "wind": "cross"
- },
- "2026-12-30T07|Fishos": {
-  "clean": false,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-off"
- },
- "2026-12-30T07|Lorne Main": {
-  "clean": false,
-  "face_m": 0.67,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-off"
- },
- "2026-12-30T07|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.4,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T07|Point Impossible": {
-  "clean": false,
-  "face_m": 0.92,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross-off"
- },
- "2026-12-30T07|Point Roadknight": {
-  "clean": true,
-  "face_m": 0.63,
-  "go": true,
-  "kmh": 14,
-  "wind": "cross-off"
- },
- "2026-12-30T07|Raffs Beach": {
-  "clean": false,
-  "face_m": 0.97,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T07|Spout Creek": {
-  "clean": true,
-  "face_m": 0.65,
-  "go": true,
-  "kmh": 14,
-  "wind": "cross-off"
- },
- "2026-12-30T07|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.76,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-off"
- },
- "2026-12-30T07|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.16,
-  "go": false,
-  "kmh": 14,
-  "wind": "cross"
- },
- "2026-12-30T07|Wye River": {
-  "clean": false,
-  "face_m": 1.11,
-  "go": true,
-  "kmh": 19,
-  "wind": "cross-off"
- },
- "2026-12-30T08|13th Beach": {
-  "clean": false,
-  "face_m": 2.3,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T08|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.47,
-  "go": false,
-  "kmh": 17,
-  "wind": "cross"
- },
- "2026-12-30T08|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 16,
-  "wind": "offshore"
- },
- "2026-12-30T08|Fairhaven": {
-  "clean": false,
-  "face_m": 1.88,
-  "go": false,
-  "kmh": 17,
-  "wind": "cross"
- },
- "2026-12-30T08|Fishos": {
-  "clean": false,
-  "face_m": 0.56,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-off"
- },
- "2026-12-30T08|Lorne Main": {
-  "clean": false,
-  "face_m": 0.69,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T08|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.65,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T08|Point Impossible": {
-  "clean": false,
-  "face_m": 0.95,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-off"
- },
- "2026-12-30T08|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.64,
-  "go": false,
-  "kmh": 17,
-  "wind": "cross-off"
- },
- "2026-12-30T08|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.05,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T08|Spout Creek": {
-  "clean": false,
-  "face_m": 0.69,
-  "go": false,
-  "kmh": 17,
-  "wind": "cross-off"
- },
- "2026-12-30T08|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.81,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-off"
- },
- "2026-12-30T08|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.25,
-  "go": false,
-  "kmh": 17,
-  "wind": "cross"
- },
- "2026-12-30T08|Wye River": {
-  "clean": false,
-  "face_m": 1.13,
-  "go": true,
-  "kmh": 19,
-  "wind": "cross-off"
- },
- "2026-12-30T09|13th Beach": {
-  "clean": false,
-  "face_m": 2.39,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross-on"
- },
- "2026-12-30T09|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.47,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T09|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.59,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross-off"
- },
- "2026-12-30T09|Fairhaven": {
-  "clean": false,
-  "face_m": 1.91,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T09|Fishos": {
-  "clean": false,
-  "face_m": 0.57,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T09|Lorne Main": {
-  "clean": false,
-  "face_m": 0.71,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-off"
- },
- "2026-12-30T09|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.68,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T09|Point Impossible": {
-  "clean": false,
-  "face_m": 0.96,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T09|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.64,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T09|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.07,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T09|Spout Creek": {
-  "clean": false,
-  "face_m": 0.71,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T09|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.81,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T09|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.25,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T09|Wye River": {
-  "clean": false,
-  "face_m": 1.12,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T10|13th Beach": {
-  "clean": false,
-  "face_m": 2.4,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross-on"
- },
- "2026-12-30T10|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.46,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T10|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.58,
-  "go": false,
-  "kmh": 17,
-  "wind": "cross-off"
- },
- "2026-12-30T10|Fairhaven": {
-  "clean": false,
-  "face_m": 1.89,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T10|Fishos": {
-  "clean": false,
-  "face_m": 0.6,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T10|Lorne Main": {
-  "clean": false,
-  "face_m": 0.7,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-off"
- },
- "2026-12-30T10|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.69,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross-on"
- },
- "2026-12-30T10|Point Impossible": {
-  "clean": false,
-  "face_m": 0.95,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T10|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.69,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T10|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.08,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross"
- },
- "2026-12-30T10|Spout Creek": {
-  "clean": false,
-  "face_m": 0.71,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T10|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.74,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T10|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.18,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T10|Wye River": {
-  "clean": false,
-  "face_m": 1.09,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T11|13th Beach": {
-  "clean": false,
-  "face_m": 2.39,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross-on"
- },
- "2026-12-30T11|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.44,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-on"
- },
- "2026-12-30T11|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.57,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T11|Fairhaven": {
-  "clean": false,
-  "face_m": 1.85,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T11|Fishos": {
-  "clean": false,
-  "face_m": 0.59,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-off"
- },
- "2026-12-30T11|Lorne Main": {
-  "clean": false,
-  "face_m": 0.7,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T11|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.7,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross-on"
- },
- "2026-12-30T11|Point Impossible": {
-  "clean": false,
-  "face_m": 0.94,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross"
- },
- "2026-12-30T11|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.69,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T11|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.1,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross-on"
- },
- "2026-12-30T11|Spout Creek": {
-  "clean": false,
-  "face_m": 0.73,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T11|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.74,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T11|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.17,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T11|Wye River": {
-  "clean": false,
-  "face_m": 1.05,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T12|13th Beach": {
-  "clean": false,
-  "face_m": 2.37,
-  "go": false,
-  "kmh": 26,
-  "wind": "onshore"
- },
- "2026-12-30T12|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.45,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T12|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.57,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-off"
- },
- "2026-12-30T12|Fairhaven": {
-  "clean": false,
-  "face_m": 1.84,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T12|Fishos": {
-  "clean": false,
-  "face_m": 0.59,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T12|Lorne Main": {
-  "clean": false,
-  "face_m": 0.7,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T12|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.67,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-on"
- },
- "2026-12-30T12|Point Impossible": {
-  "clean": false,
-  "face_m": 0.93,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross"
- },
- "2026-12-30T12|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.68,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T12|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.11,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-on"
- },
- "2026-12-30T12|Spout Creek": {
-  "clean": false,
-  "face_m": 0.74,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T12|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.73,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T12|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.18,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T12|Wye River": {
-  "clean": false,
-  "face_m": 1.04,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T13|13th Beach": {
-  "clean": false,
-  "face_m": 2.34,
-  "go": false,
-  "kmh": 28,
-  "wind": "onshore"
- },
- "2026-12-30T13|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.43,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T13|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.57,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross-off"
- },
- "2026-12-30T13|Fairhaven": {
-  "clean": false,
-  "face_m": 1.78,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T13|Fishos": {
-  "clean": false,
-  "face_m": 0.58,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T13|Lorne Main": {
-  "clean": false,
-  "face_m": 0.68,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T13|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.61,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T13|Point Impossible": {
-  "clean": false,
-  "face_m": 0.91,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross"
- },
- "2026-12-30T13|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.67,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T13|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.13,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T13|Spout Creek": {
-  "clean": false,
-  "face_m": 0.71,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T13|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.76,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T13|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.17,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T13|Wye River": {
-  "clean": false,
-  "face_m": 1.02,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T14|13th Beach": {
-  "clean": false,
-  "face_m": 2.28,
-  "go": false,
-  "kmh": 28,
-  "wind": "onshore"
- },
- "2026-12-30T14|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.41,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T14|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.56,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross-off"
- },
- "2026-12-30T14|Fairhaven": {
-  "clean": false,
-  "face_m": 1.73,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T14|Fishos": {
-  "clean": false,
-  "face_m": 0.57,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T14|Lorne Main": {
-  "clean": false,
-  "face_m": 0.67,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T14|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.56,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T14|Point Impossible": {
-  "clean": false,
-  "face_m": 0.9,
-  "go": false,
-  "kmh": 27,
-  "wind": "cross"
- },
- "2026-12-30T14|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.66,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T14|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.13,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T14|Spout Creek": {
-  "clean": false,
-  "face_m": 0.7,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T14|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.79,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T14|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.15,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T14|Wye River": {
-  "clean": false,
-  "face_m": 1.0,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T15|13th Beach": {
-  "clean": false,
-  "face_m": 2.26,
-  "go": false,
-  "kmh": 29,
-  "wind": "onshore"
- },
- "2026-12-30T15|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.41,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T15|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.55,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-off"
- },
- "2026-12-30T15|Fairhaven": {
-  "clean": false,
-  "face_m": 1.71,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T15|Fishos": {
-  "clean": false,
-  "face_m": 0.56,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross"
- },
- "2026-12-30T15|Lorne Main": {
-  "clean": false,
-  "face_m": 0.66,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T15|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.53,
-  "go": false,
-  "kmh": 29,
-  "wind": "cross-on"
- },
- "2026-12-30T15|Point Impossible": {
-  "clean": false,
-  "face_m": 0.89,
-  "go": false,
-  "kmh": 27,
-  "wind": "cross-on"
- },
- "2026-12-30T15|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.66,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T15|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.13,
-  "go": false,
-  "kmh": 29,
-  "wind": "cross-on"
- },
- "2026-12-30T15|Spout Creek": {
-  "clean": false,
-  "face_m": 0.69,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T15|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.81,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross"
- },
- "2026-12-30T15|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.16,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross-on"
- },
- "2026-12-30T15|Wye River": {
-  "clean": false,
-  "face_m": 0.99,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T16|13th Beach": {
-  "clean": false,
-  "face_m": 2.26,
-  "go": false,
-  "kmh": 29,
-  "wind": "onshore"
- },
- "2026-12-30T16|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.4,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T16|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.55,
-  "go": false,
-  "kmh": 27,
-  "wind": "cross-off"
- },
- "2026-12-30T16|Fairhaven": {
-  "clean": false,
-  "face_m": 1.69,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T16|Fishos": {
-  "clean": false,
-  "face_m": 0.56,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross"
- },
- "2026-12-30T16|Lorne Main": {
-  "clean": false,
-  "face_m": 0.65,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T16|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.5,
-  "go": false,
-  "kmh": 29,
-  "wind": "cross-on"
- },
- "2026-12-30T16|Point Impossible": {
-  "clean": false,
-  "face_m": 0.9,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-on"
- },
- "2026-12-30T16|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.65,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T16|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.15,
-  "go": false,
-  "kmh": 29,
-  "wind": "cross-on"
- },
- "2026-12-30T16|Spout Creek": {
-  "clean": false,
-  "face_m": 0.7,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T16|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.83,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross"
- },
- "2026-12-30T16|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.15,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T16|Wye River": {
-  "clean": false,
-  "face_m": 0.99,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T17|13th Beach": {
-  "clean": false,
-  "face_m": 2.24,
-  "go": false,
-  "kmh": 28,
-  "wind": "onshore"
- },
- "2026-12-30T17|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.41,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross"
- },
- "2026-12-30T17|Fairhaven": {
-  "clean": false,
-  "face_m": 1.67,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Fishos": {
-  "clean": false,
-  "face_m": 0.56,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross"
- },
- "2026-12-30T17|Lorne Main": {
-  "clean": false,
-  "face_m": 0.65,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T17|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.47,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Point Impossible": {
-  "clean": false,
-  "face_m": 0.92,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.65,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T17|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.15,
-  "go": false,
-  "kmh": 28,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Spout Creek": {
-  "clean": false,
-  "face_m": 0.71,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.85,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.16,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T17|Wye River": {
-  "clean": false,
-  "face_m": 0.98,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T18|13th Beach": {
-  "clean": false,
-  "face_m": 2.2,
-  "go": false,
-  "kmh": 27,
-  "wind": "onshore"
- },
- "2026-12-30T18|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.38,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross"
- },
- "2026-12-30T18|Fairhaven": {
-  "clean": false,
-  "face_m": 1.69,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Fishos": {
-  "clean": false,
-  "face_m": 0.55,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross"
- },
- "2026-12-30T18|Lorne Main": {
-  "clean": false,
-  "face_m": 0.65,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T18|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.47,
-  "go": false,
-  "kmh": 27,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Point Impossible": {
-  "clean": false,
-  "face_m": 0.92,
-  "go": false,
-  "kmh": 27,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.64,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T18|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.14,
-  "go": false,
-  "kmh": 27,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Spout Creek": {
-  "clean": false,
-  "face_m": 0.74,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross"
- },
- "2026-12-30T18|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.85,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.14,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-on"
- },
- "2026-12-30T18|Wye River": {
-  "clean": false,
-  "face_m": 0.98,
-  "go": false,
-  "kmh": 19,
-  "wind": "cross"
- },
- "2026-12-30T19|13th Beach": {
-  "clean": false,
-  "face_m": 2.14,
-  "go": false,
-  "kmh": 26,
-  "wind": "onshore"
- },
- "2026-12-30T19|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.36,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.53,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T19|Fairhaven": {
-  "clean": false,
-  "face_m": 1.68,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Fishos": {
-  "clean": false,
-  "face_m": 0.53,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross"
- },
- "2026-12-30T19|Lorne Main": {
-  "clean": false,
-  "face_m": 0.64,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T19|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.46,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Point Impossible": {
-  "clean": false,
-  "face_m": 0.92,
-  "go": false,
-  "kmh": 25,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.62,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T19|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.12,
-  "go": false,
-  "kmh": 26,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Spout Creek": {
-  "clean": false,
-  "face_m": 0.76,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T19|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.85,
-  "go": false,
-  "kmh": 23,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.13,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross-on"
- },
- "2026-12-30T19|Wye River": {
-  "clean": false,
-  "face_m": 0.98,
-  "go": false,
-  "kmh": 18,
-  "wind": "cross"
- },
- "2026-12-30T20|13th Beach": {
-  "clean": false,
-  "face_m": 2.09,
-  "go": false,
-  "kmh": 24,
-  "wind": "onshore"
- },
- "2026-12-30T20|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.18,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross-on"
- },
- "2026-12-30T20|Cosy Corner": {
-  "clean": false,
-  "face_m": 0.52,
-  "go": false,
-  "kmh": 20,
-  "wind": "cross-off"
- },
- "2026-12-30T20|Fairhaven": {
-  "clean": false,
-  "face_m": 1.55,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross-on"
- },
- "2026-12-30T20|Fishos": {
-  "clean": false,
-  "face_m": 0.44,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T20|Lorne Main": {
-  "clean": false,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 15,
-  "wind": "cross"
- },
- "2026-12-30T20|Ocean Grove": {
-  "clean": false,
-  "face_m": 1.44,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross-on"
- },
- "2026-12-30T20|Point Impossible": {
-  "clean": false,
-  "face_m": 0.79,
-  "go": false,
-  "kmh": 22,
-  "wind": "cross"
- },
- "2026-12-30T20|Point Roadknight": {
-  "clean": false,
-  "face_m": 0.51,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross"
- },
- "2026-12-30T20|Raffs Beach": {
-  "clean": false,
-  "face_m": 1.11,
-  "go": false,
-  "kmh": 24,
-  "wind": "cross-on"
- },
- "2026-12-30T20|Spout Creek": {
-  "clean": false,
-  "face_m": 0.75,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross"
- },
- "2026-12-30T20|Torquay Surf Beach": {
-  "clean": false,
-  "face_m": 0.8,
-  "go": false,
-  "kmh": 21,
-  "wind": "cross"
- },
- "2026-12-30T20|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 1.04,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross-on"
- },
- "2026-12-30T20|Wye River": {
-  "clean": false,
-  "face_m": 1.0,
-  "go": false,
-  "kmh": 16,
-  "wind": "cross"
- },
  "2026-12-31T06|13th Beach": {
   "clean": false,
   "face_m": 1.64,
@@ -4201,23 +2731,23 @@
  },
  "2027-01-02T06|13th Beach": {
   "clean": true,
-  "face_m": 1.17,
+  "face_m": 1.19,
   "go": true,
   "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T06|Anglesea Main": {
   "clean": true,
-  "face_m": 0.81,
+  "face_m": 0.82,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T06|Fairhaven": {
   "clean": true,
-  "face_m": 0.98,
+  "face_m": 0.99,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T06|Fishos": {
@@ -4231,33 +2761,33 @@
   "clean": true,
   "face_m": 0.34,
   "go": false,
-  "kmh": 6,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T06|Ocean Grove": {
   "clean": true,
-  "face_m": 0.87,
+  "face_m": 0.88,
   "go": true,
   "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T06|Point Impossible": {
   "clean": true,
-  "face_m": 0.54,
+  "face_m": 0.57,
   "go": false,
   "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T06|Point Roadknight": {
   "clean": true,
-  "face_m": 0.32,
+  "face_m": 0.33,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T06|Raffs Beach": {
   "clean": true,
-  "face_m": 0.7,
+  "face_m": 0.72,
   "go": true,
   "kmh": 6,
   "wind": "glassy"
@@ -4266,49 +2796,49 @@
   "clean": true,
   "face_m": 0.48,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T06|Torquay Surf Beach": {
   "clean": true,
   "face_m": 0.54,
   "go": false,
-  "kmh": 6,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T06|Urquhart Bluff": {
   "clean": true,
-  "face_m": 0.72,
+  "face_m": 0.73,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T06|Wye River": {
   "clean": true,
-  "face_m": 0.52,
+  "face_m": 0.54,
   "go": false,
-  "kmh": 6,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T07|13th Beach": {
   "clean": true,
-  "face_m": 1.16,
+  "face_m": 1.17,
   "go": true,
-  "kmh": 6,
+  "kmh": 7,
   "wind": "glassy"
  },
  "2027-01-02T07|Anglesea Main": {
   "clean": true,
-  "face_m": 0.8,
+  "face_m": 0.83,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T07|Fairhaven": {
   "clean": true,
-  "face_m": 0.99,
+  "face_m": 1.0,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T07|Fishos": {
@@ -4322,7 +2852,7 @@
   "clean": true,
   "face_m": 0.34,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T07|Ocean Grove": {
@@ -4334,72 +2864,72 @@
  },
  "2027-01-02T07|Point Impossible": {
   "clean": true,
-  "face_m": 0.55,
+  "face_m": 0.57,
   "go": false,
   "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T07|Point Roadknight": {
   "clean": true,
-  "face_m": 0.32,
+  "face_m": 0.33,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T07|Raffs Beach": {
   "clean": true,
-  "face_m": 0.69,
+  "face_m": 0.71,
   "go": true,
   "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T07|Spout Creek": {
   "clean": true,
-  "face_m": 0.48,
+  "face_m": 0.49,
   "go": false,
-  "kmh": 5,
+  "kmh": 3,
   "wind": "glassy"
  },
  "2027-01-02T07|Torquay Surf Beach": {
   "clean": true,
-  "face_m": 0.53,
+  "face_m": 0.56,
   "go": false,
-  "kmh": 6,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T07|Urquhart Bluff": {
   "clean": true,
-  "face_m": 0.72,
+  "face_m": 0.74,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T07|Wye River": {
   "clean": true,
-  "face_m": 0.51,
+  "face_m": 0.56,
   "go": false,
   "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T08|13th Beach": {
   "clean": true,
-  "face_m": 1.15,
+  "face_m": 1.2,
   "go": true,
   "kmh": 7,
   "wind": "glassy"
  },
  "2027-01-02T08|Anglesea Main": {
   "clean": true,
-  "face_m": 0.8,
+  "face_m": 0.78,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T08|Fairhaven": {
   "clean": true,
-  "face_m": 1.0,
+  "face_m": 0.97,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T08|Fishos": {
@@ -4411,749 +2941,749 @@
  },
  "2027-01-02T08|Lorne Main": {
   "clean": true,
-  "face_m": 0.34,
+  "face_m": 0.33,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T08|Ocean Grove": {
   "clean": true,
-  "face_m": 0.88,
+  "face_m": 0.9,
   "go": true,
-  "kmh": 7,
+  "kmh": 8,
   "wind": "glassy"
  },
  "2027-01-02T08|Point Impossible": {
   "clean": true,
-  "face_m": 0.54,
+  "face_m": 0.56,
   "go": false,
   "kmh": 7,
   "wind": "glassy"
  },
  "2027-01-02T08|Point Roadknight": {
   "clean": true,
-  "face_m": 0.32,
+  "face_m": 0.31,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T08|Raffs Beach": {
   "clean": true,
-  "face_m": 0.69,
+  "face_m": 0.73,
   "go": true,
-  "kmh": 7,
+  "kmh": 8,
   "wind": "glassy"
  },
  "2027-01-02T08|Spout Creek": {
   "clean": true,
-  "face_m": 0.47,
+  "face_m": 0.49,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T08|Torquay Surf Beach": {
   "clean": true,
-  "face_m": 0.53,
+  "face_m": 0.55,
   "go": false,
-  "kmh": 7,
+  "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T08|Urquhart Bluff": {
   "clean": true,
-  "face_m": 0.71,
+  "face_m": 0.69,
   "go": true,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T08|Wye River": {
   "clean": true,
-  "face_m": 0.53,
+  "face_m": 0.56,
   "go": false,
-  "kmh": 5,
+  "kmh": 4,
   "wind": "glassy"
  },
  "2027-01-02T09|13th Beach": {
   "clean": true,
-  "face_m": 1.17,
+  "face_m": 1.19,
   "go": true,
-  "kmh": 8,
-  "wind": "glassy"
+  "kmh": 7,
+  "wind": "cross-off"
  },
  "2027-01-02T09|Anglesea Main": {
   "clean": true,
-  "face_m": 0.8,
+  "face_m": 0.82,
   "go": true,
-  "kmh": 7,
+  "kmh": 6,
   "wind": "glassy"
  },
  "2027-01-02T09|Fairhaven": {
-  "clean": true,
-  "face_m": 1.01,
-  "go": true,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T09|Fishos": {
-  "clean": true,
-  "face_m": 0.27,
-  "go": false,
-  "kmh": 9,
-  "wind": "offshore"
- },
- "2027-01-02T09|Lorne Main": {
-  "clean": true,
-  "face_m": 0.34,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T09|Ocean Grove": {
-  "clean": true,
-  "face_m": 0.89,
-  "go": true,
-  "kmh": 8,
-  "wind": "glassy"
- },
- "2027-01-02T09|Point Impossible": {
-  "clean": true,
-  "face_m": 0.55,
-  "go": false,
-  "kmh": 8,
-  "wind": "glassy"
- },
- "2027-01-02T09|Point Roadknight": {
-  "clean": true,
-  "face_m": 0.32,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T09|Raffs Beach": {
-  "clean": true,
-  "face_m": 0.71,
-  "go": true,
-  "kmh": 8,
-  "wind": "glassy"
- },
- "2027-01-02T09|Spout Creek": {
-  "clean": true,
-  "face_m": 0.48,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T09|Torquay Surf Beach": {
-  "clean": true,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 9,
-  "wind": "cross-off"
- },
- "2027-01-02T09|Urquhart Bluff": {
-  "clean": true,
-  "face_m": 0.72,
-  "go": true,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T09|Wye River": {
-  "clean": true,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T10|13th Beach": {
-  "clean": false,
-  "face_m": 1.14,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross"
- },
- "2027-01-02T10|Anglesea Main": {
-  "clean": true,
-  "face_m": 0.76,
-  "go": true,
-  "kmh": 9,
-  "wind": "glassy"
- },
- "2027-01-02T10|Fairhaven": {
-  "clean": true,
-  "face_m": 0.98,
-  "go": true,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T10|Fishos": {
-  "clean": true,
-  "face_m": 0.26,
-  "go": false,
-  "kmh": 10,
-  "wind": "offshore"
- },
- "2027-01-02T10|Lorne Main": {
-  "clean": true,
-  "face_m": 0.33,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T10|Ocean Grove": {
-  "clean": true,
-  "face_m": 0.9,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross-off"
- },
- "2027-01-02T10|Point Impossible": {
-  "clean": true,
-  "face_m": 0.53,
-  "go": false,
-  "kmh": 10,
-  "wind": "cross-off"
- },
- "2027-01-02T10|Point Roadknight": {
-  "clean": true,
-  "face_m": 0.3,
-  "go": false,
-  "kmh": 9,
-  "wind": "glassy"
- },
- "2027-01-02T10|Raffs Beach": {
-  "clean": true,
-  "face_m": 0.7,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross-off"
- },
- "2027-01-02T10|Spout Creek": {
-  "clean": true,
-  "face_m": 0.47,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T10|Torquay Surf Beach": {
-  "clean": true,
-  "face_m": 0.53,
-  "go": false,
-  "kmh": 10,
-  "wind": "offshore"
- },
- "2027-01-02T10|Urquhart Bluff": {
-  "clean": true,
-  "face_m": 0.67,
-  "go": true,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T10|Wye River": {
-  "clean": true,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T11|13th Beach": {
-  "clean": false,
-  "face_m": 1.15,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross"
- },
- "2027-01-02T11|Anglesea Main": {
-  "clean": true,
-  "face_m": 0.79,
-  "go": true,
-  "kmh": 9,
-  "wind": "cross-off"
- },
- "2027-01-02T11|Fairhaven": {
   "clean": true,
   "face_m": 1.02,
   "go": true,
   "kmh": 6,
   "wind": "glassy"
  },
- "2027-01-02T11|Fishos": {
-  "clean": true,
-  "face_m": 0.27,
-  "go": false,
-  "kmh": 10,
-  "wind": "offshore"
- },
- "2027-01-02T11|Lorne Main": {
-  "clean": true,
-  "face_m": 0.34,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T11|Ocean Grove": {
-  "clean": false,
-  "face_m": 0.9,
-  "go": false,
-  "kmh": 10,
-  "wind": "cross"
- },
- "2027-01-02T11|Point Impossible": {
-  "clean": true,
-  "face_m": 0.55,
-  "go": false,
-  "kmh": 10,
-  "wind": "cross-off"
- },
- "2027-01-02T11|Point Roadknight": {
-  "clean": true,
-  "face_m": 0.31,
-  "go": false,
-  "kmh": 9,
-  "wind": "offshore"
- },
- "2027-01-02T11|Raffs Beach": {
-  "clean": true,
-  "face_m": 0.7,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross-off"
- },
- "2027-01-02T11|Spout Creek": {
-  "clean": true,
-  "face_m": 0.48,
-  "go": false,
-  "kmh": 6,
-  "wind": "glassy"
- },
- "2027-01-02T11|Torquay Surf Beach": {
-  "clean": true,
-  "face_m": 0.54,
-  "go": false,
-  "kmh": 10,
-  "wind": "cross-off"
- },
- "2027-01-02T11|Urquhart Bluff": {
-  "clean": true,
-  "face_m": 0.71,
-  "go": true,
-  "kmh": 6,
-  "wind": "glassy"
- },
- "2027-01-02T11|Wye River": {
-  "clean": true,
-  "face_m": 0.55,
-  "go": false,
-  "kmh": 7,
-  "wind": "glassy"
- },
- "2027-01-02T12|13th Beach": {
-  "clean": false,
-  "face_m": 1.12,
-  "go": true,
-  "kmh": 11,
-  "wind": "cross"
- },
- "2027-01-02T12|Anglesea Main": {
-  "clean": true,
-  "face_m": 0.8,
-  "go": true,
-  "kmh": 12,
-  "wind": "cross-off"
- },
- "2027-01-02T12|Fairhaven": {
-  "clean": true,
-  "face_m": 1.04,
-  "go": true,
-  "kmh": 4,
-  "wind": "glassy"
- },
- "2027-01-02T12|Fishos": {
+ "2027-01-02T09|Fishos": {
   "clean": true,
   "face_m": 0.28,
   "go": false,
-  "kmh": 11,
-  "wind": "offshore"
+  "kmh": 7,
+  "wind": "glassy"
  },
- "2027-01-02T12|Lorne Main": {
-  "clean": false,
-  "face_m": 0.35,
-  "go": false,
-  "kmh": 12,
-  "wind": "cross-on"
- },
- "2027-01-02T12|Ocean Grove": {
-  "clean": false,
-  "face_m": 0.88,
-  "go": false,
-  "kmh": 9,
-  "wind": "cross"
- },
- "2027-01-02T12|Point Impossible": {
+ "2027-01-02T09|Lorne Main": {
   "clean": true,
-  "face_m": 0.56,
+  "face_m": 0.34,
   "go": false,
-  "kmh": 11,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-02T09|Ocean Grove": {
+  "clean": true,
+  "face_m": 0.91,
+  "go": true,
+  "kmh": 8,
   "wind": "cross-off"
  },
- "2027-01-02T12|Point Roadknight": {
+ "2027-01-02T09|Point Impossible": {
   "clean": true,
-  "face_m": 0.31,
+  "face_m": 0.57,
   "go": false,
-  "kmh": 12,
-  "wind": "offshore"
+  "kmh": 7,
+  "wind": "glassy"
  },
- "2027-01-02T12|Raffs Beach": {
-  "clean": false,
-  "face_m": 0.7,
+ "2027-01-02T09|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.32,
   "go": false,
-  "kmh": 9,
-  "wind": "cross"
+  "kmh": 6,
+  "wind": "glassy"
  },
- "2027-01-02T12|Spout Creek": {
+ "2027-01-02T09|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.73,
+  "go": true,
+  "kmh": 8,
+  "wind": "cross-off"
+ },
+ "2027-01-02T09|Spout Creek": {
   "clean": true,
   "face_m": 0.49,
   "go": false,
   "kmh": 5,
   "wind": "glassy"
  },
- "2027-01-02T12|Torquay Surf Beach": {
+ "2027-01-02T09|Torquay Surf Beach": {
   "clean": true,
   "face_m": 0.55,
   "go": false,
-  "kmh": 11,
-  "wind": "cross-off"
- },
- "2027-01-02T12|Urquhart Bluff": {
-  "clean": true,
-  "face_m": 0.72,
-  "go": true,
-  "kmh": 4,
+  "kmh": 6,
   "wind": "glassy"
  },
- "2027-01-02T12|Wye River": {
+ "2027-01-02T09|Urquhart Bluff": {
   "clean": true,
-  "face_m": 0.55,
+  "face_m": 0.73,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T09|Wye River": {
+  "clean": true,
+  "face_m": 0.56,
   "go": false,
-  "kmh": 11,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|13th Beach": {
+  "clean": false,
+  "face_m": 1.17,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross"
+ },
+ "2027-01-02T10|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.78,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|Fairhaven": {
+  "clean": true,
+  "face_m": 0.98,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|Fishos": {
+  "clean": true,
+  "face_m": 0.27,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|Lorne Main": {
+  "clean": true,
+  "face_m": 0.34,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|Ocean Grove": {
+  "clean": true,
+  "face_m": 0.91,
+  "go": true,
+  "kmh": 7,
   "wind": "cross-off"
  },
- "2027-01-02T13|13th Beach": {
-  "clean": false,
-  "face_m": 1.14,
-  "go": true,
-  "kmh": 11,
-  "wind": "cross"
- },
- "2027-01-02T13|Anglesea Main": {
-  "clean": false,
-  "face_m": 0.81,
-  "go": false,
-  "kmh": 13,
-  "wind": "cross"
- },
- "2027-01-02T13|Fairhaven": {
-  "clean": false,
-  "face_m": 1.05,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross"
- },
- "2027-01-02T13|Fishos": {
+ "2027-01-02T10|Point Impossible": {
   "clean": true,
-  "face_m": 0.28,
+  "face_m": 0.57,
   "go": false,
-  "kmh": 13,
-  "wind": "offshore"
+  "kmh": 8,
+  "wind": "glassy"
  },
- "2027-01-02T13|Lorne Main": {
-  "clean": false,
-  "face_m": 0.35,
-  "go": false,
-  "kmh": 13,
-  "wind": "cross-on"
- },
- "2027-01-02T13|Ocean Grove": {
-  "clean": false,
-  "face_m": 0.9,
-  "go": false,
-  "kmh": 11,
-  "wind": "cross"
- },
- "2027-01-02T13|Point Impossible": {
-  "clean": false,
-  "face_m": 0.58,
-  "go": false,
-  "kmh": 11,
-  "wind": "cross"
- },
- "2027-01-02T13|Point Roadknight": {
+ "2027-01-02T10|Point Roadknight": {
   "clean": true,
   "face_m": 0.31,
   "go": false,
-  "kmh": 13,
-  "wind": "offshore"
+  "kmh": 6,
+  "wind": "glassy"
  },
- "2027-01-02T13|Raffs Beach": {
-  "clean": false,
-  "face_m": 0.7,
-  "go": false,
-  "kmh": 11,
-  "wind": "cross"
+ "2027-01-02T10|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.72,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
  },
- "2027-01-02T13|Spout Creek": {
+ "2027-01-02T10|Spout Creek": {
   "clean": true,
   "face_m": 0.5,
   "go": false,
   "kmh": 6,
   "wind": "glassy"
  },
- "2027-01-02T13|Torquay Surf Beach": {
+ "2027-01-02T10|Torquay Surf Beach": {
   "clean": true,
   "face_m": 0.56,
   "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.7,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T10|Wye River": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|13th Beach": {
+  "clean": false,
+  "face_m": 1.17,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross"
+ },
+ "2027-01-02T11|Anglesea Main": {
+  "clean": true,
+  "face_m": 0.82,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Fairhaven": {
+  "clean": true,
+  "face_m": 1.03,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Fishos": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Lorne Main": {
+  "clean": true,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Ocean Grove": {
+  "clean": true,
+  "face_m": 0.91,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-02T11|Point Impossible": {
+  "clean": true,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 8,
+  "wind": "cross-off"
+ },
+ "2027-01-02T11|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.32,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.72,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-02T11|Spout Creek": {
+  "clean": true,
+  "face_m": 0.5,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 5,
+  "wind": "cross-off"
+ },
+ "2027-01-02T11|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.73,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-02T11|Wye River": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-02T12|13th Beach": {
+  "clean": false,
+  "face_m": 1.17,
+  "go": true,
+  "kmh": 9,
+  "wind": "cross"
+ },
+ "2027-01-02T12|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.82,
+  "go": false,
+  "kmh": 7,
+  "wind": "cross"
+ },
+ "2027-01-02T12|Fairhaven": {
+  "clean": false,
+  "face_m": 1.03,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross"
+ },
+ "2027-01-02T12|Fishos": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2027-01-02T12|Lorne Main": {
+  "clean": false,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross-on"
+ },
+ "2027-01-02T12|Ocean Grove": {
+  "clean": false,
+  "face_m": 0.91,
+  "go": false,
+  "kmh": 8,
+  "wind": "cross"
+ },
+ "2027-01-02T12|Point Impossible": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 9,
+  "wind": "cross-off"
+ },
+ "2027-01-02T12|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.32,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-02T12|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.72,
+  "go": true,
+  "kmh": 8,
+  "wind": "cross-off"
+ },
+ "2027-01-02T12|Spout Creek": {
+  "clean": true,
+  "face_m": 0.5,
+  "go": false,
+  "kmh": 8,
+  "wind": "cross-off"
+ },
+ "2027-01-02T12|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 8,
+  "wind": "cross-off"
+ },
+ "2027-01-02T12|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.74,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-02T12|Wye River": {
+  "clean": true,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-off"
+ },
+ "2027-01-02T13|13th Beach": {
+  "clean": false,
+  "face_m": 1.19,
+  "go": false,
   "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-02T13|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.82,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross"
+ },
+ "2027-01-02T13|Fairhaven": {
+  "clean": false,
+  "face_m": 1.03,
+  "go": true,
+  "kmh": 11,
+  "wind": "cross"
+ },
+ "2027-01-02T13|Fishos": {
+  "clean": true,
+  "face_m": 0.28,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross-off"
+ },
+ "2027-01-02T13|Lorne Main": {
+  "clean": false,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross-on"
+ },
+ "2027-01-02T13|Ocean Grove": {
+  "clean": false,
+  "face_m": 0.92,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-02T13|Point Impossible": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross-off"
+ },
+ "2027-01-02T13|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.32,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross"
+ },
+ "2027-01-02T13|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.73,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-02T13|Spout Creek": {
+  "clean": true,
+  "face_m": 0.49,
+  "go": false,
+  "kmh": 9,
+  "wind": "cross-off"
+ },
+ "2027-01-02T13|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 14,
   "wind": "cross-off"
  },
  "2027-01-02T13|Urquhart Bluff": {
   "clean": true,
-  "face_m": 0.73,
+  "face_m": 0.74,
   "go": true,
-  "kmh": 10,
+  "kmh": 11,
   "wind": "cross-off"
  },
  "2027-01-02T13|Wye River": {
   "clean": true,
-  "face_m": 0.56,
+  "face_m": 0.58,
   "go": false,
-  "kmh": 12,
+  "kmh": 11,
   "wind": "cross-off"
  },
  "2027-01-02T14|13th Beach": {
   "clean": false,
-  "face_m": 1.15,
+  "face_m": 1.19,
   "go": false,
-  "kmh": 14,
-  "wind": "cross"
+  "kmh": 18,
+  "wind": "cross-on"
  },
  "2027-01-02T14|Anglesea Main": {
   "clean": false,
-  "face_m": 0.81,
+  "face_m": 0.8,
   "go": false,
-  "kmh": 12,
+  "kmh": 11,
   "wind": "cross"
  },
  "2027-01-02T14|Fairhaven": {
   "clean": false,
-  "face_m": 1.07,
+  "face_m": 1.0,
   "go": false,
-  "kmh": 12,
-  "wind": "cross"
+  "kmh": 11,
+  "wind": "cross-on"
  },
  "2027-01-02T14|Fishos": {
-  "clean": true,
-  "face_m": 0.28,
+  "clean": false,
+  "face_m": 0.27,
   "go": false,
-  "kmh": 14,
+  "kmh": 15,
   "wind": "cross-off"
  },
  "2027-01-02T14|Lorne Main": {
   "clean": false,
-  "face_m": 0.36,
+  "face_m": 0.34,
   "go": false,
-  "kmh": 14,
+  "kmh": 12,
   "wind": "cross-on"
  },
  "2027-01-02T14|Ocean Grove": {
   "clean": false,
-  "face_m": 0.93,
+  "face_m": 0.92,
   "go": false,
-  "kmh": 16,
+  "kmh": 19,
   "wind": "cross"
  },
  "2027-01-02T14|Point Impossible": {
   "clean": false,
-  "face_m": 0.58,
+  "face_m": 0.59,
   "go": false,
-  "kmh": 14,
+  "kmh": 15,
   "wind": "cross"
  },
  "2027-01-02T14|Point Roadknight": {
   "clean": true,
-  "face_m": 0.32,
+  "face_m": 0.31,
   "go": false,
-  "kmh": 12,
+  "kmh": 11,
   "wind": "cross-off"
  },
  "2027-01-02T14|Raffs Beach": {
   "clean": false,
-  "face_m": 0.71,
+  "face_m": 0.74,
   "go": false,
-  "kmh": 16,
+  "kmh": 19,
   "wind": "cross"
  },
  "2027-01-02T14|Spout Creek": {
-  "clean": true,
-  "face_m": 0.5,
+  "clean": false,
+  "face_m": 0.49,
   "go": false,
   "kmh": 10,
-  "wind": "cross-off"
+  "wind": "cross"
  },
  "2027-01-02T14|Torquay Surf Beach": {
-  "clean": true,
-  "face_m": 0.56,
+  "clean": false,
+  "face_m": 0.58,
   "go": false,
-  "kmh": 14,
-  "wind": "cross-off"
+  "kmh": 13,
+  "wind": "cross"
  },
  "2027-01-02T14|Urquhart Bluff": {
   "clean": false,
-  "face_m": 0.73,
+  "face_m": 0.71,
   "go": false,
-  "kmh": 12,
+  "kmh": 11,
   "wind": "cross"
  },
  "2027-01-02T14|Wye River": {
   "clean": true,
-  "face_m": 0.57,
+  "face_m": 0.59,
   "go": false,
   "kmh": 12,
   "wind": "cross-off"
  },
  "2027-01-02T15|13th Beach": {
   "clean": false,
-  "face_m": 1.17,
+  "face_m": 1.19,
   "go": false,
-  "kmh": 14,
+  "kmh": 20,
   "wind": "onshore"
  },
  "2027-01-02T15|Anglesea Main": {
   "clean": false,
-  "face_m": 0.82,
+  "face_m": 0.84,
   "go": false,
-  "kmh": 10,
-  "wind": "cross"
+  "kmh": 11,
+  "wind": "cross-on"
  },
  "2027-01-02T15|Fairhaven": {
   "clean": false,
-  "face_m": 1.07,
+  "face_m": 1.05,
   "go": false,
-  "kmh": 10,
-  "wind": "cross-on"
+  "kmh": 11,
+  "wind": "onshore"
  },
  "2027-01-02T15|Fishos": {
   "clean": false,
   "face_m": 0.28,
   "go": false,
-  "kmh": 13,
-  "wind": "cross"
+  "kmh": 18,
+  "wind": "cross-on"
  },
  "2027-01-02T15|Lorne Main": {
   "clean": false,
-  "face_m": 0.36,
+  "face_m": 0.35,
   "go": false,
-  "kmh": 10,
+  "kmh": 11,
   "wind": "cross-on"
  },
  "2027-01-02T15|Ocean Grove": {
   "clean": false,
   "face_m": 0.93,
   "go": false,
-  "kmh": 14,
-  "wind": "cross-on"
+  "kmh": 19,
+  "wind": "onshore"
  },
  "2027-01-02T15|Point Impossible": {
   "clean": false,
-  "face_m": 0.58,
+  "face_m": 0.61,
   "go": false,
-  "kmh": 14,
+  "kmh": 18,
   "wind": "cross-on"
  },
  "2027-01-02T15|Point Roadknight": {
   "clean": false,
-  "face_m": 0.32,
+  "face_m": 0.33,
   "go": false,
-  "kmh": 10,
+  "kmh": 11,
   "wind": "cross"
  },
  "2027-01-02T15|Raffs Beach": {
   "clean": false,
-  "face_m": 0.72,
+  "face_m": 0.74,
   "go": false,
-  "kmh": 14,
+  "kmh": 19,
   "wind": "cross-on"
  },
  "2027-01-02T15|Spout Creek": {
   "clean": false,
-  "face_m": 0.5,
+  "face_m": 0.52,
   "go": false,
   "kmh": 10,
-  "wind": "cross"
+  "wind": "cross-on"
  },
  "2027-01-02T15|Torquay Surf Beach": {
   "clean": false,
-  "face_m": 0.57,
+  "face_m": 0.59,
   "go": false,
-  "kmh": 13,
+  "kmh": 14,
   "wind": "cross-on"
  },
  "2027-01-02T15|Urquhart Bluff": {
   "clean": false,
-  "face_m": 0.74,
-  "go": false,
-  "kmh": 10,
-  "wind": "cross"
- },
- "2027-01-02T15|Wye River": {
-  "clean": true,
-  "face_m": 0.56,
+  "face_m": 0.76,
   "go": false,
   "kmh": 11,
-  "wind": "cross-off"
+  "wind": "cross-on"
+ },
+ "2027-01-02T15|Wye River": {
+  "clean": false,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross-on"
  },
  "2027-01-02T16|13th Beach": {
   "clean": false,
-  "face_m": 1.17,
+  "face_m": 1.2,
   "go": false,
-  "kmh": 20,
+  "kmh": 21,
   "wind": "onshore"
  },
  "2027-01-02T16|Anglesea Main": {
   "clean": false,
-  "face_m": 0.83,
+  "face_m": 0.81,
   "go": false,
-  "kmh": 11,
+  "kmh": 13,
   "wind": "onshore"
  },
  "2027-01-02T16|Fairhaven": {
   "clean": false,
-  "face_m": 1.08,
+  "face_m": 1.01,
   "go": false,
-  "kmh": 10,
+  "kmh": 13,
   "wind": "onshore"
  },
  "2027-01-02T16|Fishos": {
   "clean": false,
-  "face_m": 0.29,
+  "face_m": 0.27,
   "go": false,
   "kmh": 20,
   "wind": "cross-on"
  },
  "2027-01-02T16|Lorne Main": {
-  "clean": true,
-  "face_m": 0.36,
+  "clean": false,
+  "face_m": 0.34,
   "go": false,
-  "kmh": 8,
-  "wind": "glassy"
+  "kmh": 9,
+  "wind": "cross-on"
  },
  "2027-01-02T16|Ocean Grove": {
   "clean": false,
-  "face_m": 0.94,
+  "face_m": 0.93,
   "go": false,
-  "kmh": 19,
+  "kmh": 21,
   "wind": "onshore"
  },
  "2027-01-02T16|Point Impossible": {
   "clean": false,
-  "face_m": 0.59,
+  "face_m": 0.57,
   "go": false,
   "kmh": 20,
   "wind": "onshore"
@@ -5162,246 +3692,246 @@
   "clean": false,
   "face_m": 0.32,
   "go": false,
-  "kmh": 11,
+  "kmh": 13,
   "wind": "cross-on"
  },
  "2027-01-02T16|Raffs Beach": {
   "clean": false,
-  "face_m": 0.72,
+  "face_m": 0.75,
   "go": false,
-  "kmh": 19,
+  "kmh": 21,
   "wind": "onshore"
  },
  "2027-01-02T16|Spout Creek": {
   "clean": false,
-  "face_m": 0.51,
+  "face_m": 0.49,
   "go": false,
-  "kmh": 10,
-  "wind": "cross-on"
+  "kmh": 13,
+  "wind": "onshore"
  },
  "2027-01-02T16|Torquay Surf Beach": {
   "clean": false,
-  "face_m": 0.58,
+  "face_m": 0.57,
   "go": false,
-  "kmh": 17,
-  "wind": "cross"
+  "kmh": 18,
+  "wind": "cross-on"
  },
  "2027-01-02T16|Urquhart Bluff": {
   "clean": false,
-  "face_m": 0.75,
+  "face_m": 0.73,
   "go": false,
-  "kmh": 10,
+  "kmh": 13,
   "wind": "onshore"
  },
  "2027-01-02T16|Wye River": {
-  "clean": true,
-  "face_m": 0.55,
+  "clean": false,
+  "face_m": 0.63,
   "go": false,
-  "kmh": 10,
-  "wind": "cross-off"
+  "kmh": 11,
+  "wind": "cross-on"
  },
  "2027-01-02T17|13th Beach": {
   "clean": false,
-  "face_m": 1.13,
+  "face_m": 1.16,
   "go": false,
-  "kmh": 21,
+  "kmh": 22,
   "wind": "onshore"
  },
  "2027-01-02T17|Anglesea Main": {
   "clean": false,
-  "face_m": 0.79,
+  "face_m": 0.81,
   "go": false,
-  "kmh": 13,
+  "kmh": 15,
   "wind": "onshore"
  },
  "2027-01-02T17|Fairhaven": {
   "clean": false,
-  "face_m": 1.02,
+  "face_m": 1.0,
   "go": false,
-  "kmh": 13,
+  "kmh": 15,
   "wind": "onshore"
  },
  "2027-01-02T17|Fishos": {
   "clean": false,
-  "face_m": 0.28,
+  "face_m": 0.27,
   "go": false,
-  "kmh": 20,
+  "kmh": 22,
   "wind": "cross-on"
  },
  "2027-01-02T17|Lorne Main": {
-  "clean": true,
-  "face_m": 0.35,
+  "clean": false,
+  "face_m": 0.34,
   "go": false,
-  "kmh": 8,
-  "wind": "glassy"
+  "kmh": 11,
+  "wind": "cross"
  },
  "2027-01-02T17|Ocean Grove": {
   "clean": false,
-  "face_m": 0.9,
+  "face_m": 0.89,
   "go": false,
-  "kmh": 21,
+  "kmh": 22,
   "wind": "onshore"
  },
  "2027-01-02T17|Point Impossible": {
   "clean": false,
-  "face_m": 0.54,
+  "face_m": 0.57,
   "go": false,
-  "kmh": 21,
-  "wind": "cross-on"
+  "kmh": 22,
+  "wind": "onshore"
  },
  "2027-01-02T17|Point Roadknight": {
   "clean": false,
-  "face_m": 0.31,
+  "face_m": 0.32,
   "go": false,
-  "kmh": 13,
+  "kmh": 15,
   "wind": "cross-on"
  },
  "2027-01-02T17|Raffs Beach": {
   "clean": false,
-  "face_m": 0.7,
+  "face_m": 0.72,
   "go": false,
-  "kmh": 21,
+  "kmh": 22,
   "wind": "onshore"
  },
  "2027-01-02T17|Spout Creek": {
   "clean": false,
-  "face_m": 0.48,
+  "face_m": 0.5,
   "go": false,
-  "kmh": 13,
+  "kmh": 14,
   "wind": "onshore"
  },
  "2027-01-02T17|Torquay Surf Beach": {
   "clean": false,
-  "face_m": 0.56,
+  "face_m": 0.57,
   "go": false,
   "kmh": 18,
   "wind": "cross-on"
  },
  "2027-01-02T17|Urquhart Bluff": {
   "clean": false,
-  "face_m": 0.7,
+  "face_m": 0.72,
   "go": false,
-  "kmh": 13,
+  "kmh": 15,
   "wind": "onshore"
  },
  "2027-01-02T17|Wye River": {
-  "clean": true,
-  "face_m": 0.63,
-  "go": true,
-  "kmh": 10,
-  "wind": "cross-off"
+  "clean": false,
+  "face_m": 0.66,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
  },
  "2027-01-02T18|13th Beach": {
   "clean": false,
-  "face_m": 1.29,
+  "face_m": 1.3,
   "go": false,
   "kmh": 23,
   "wind": "onshore"
  },
  "2027-01-02T18|Anglesea Main": {
   "clean": false,
-  "face_m": 0.92,
+  "face_m": 0.93,
   "go": false,
-  "kmh": 13,
+  "kmh": 15,
   "wind": "onshore"
  },
  "2027-01-02T18|Fairhaven": {
   "clean": false,
-  "face_m": 1.18,
+  "face_m": 1.16,
   "go": false,
-  "kmh": 12,
+  "kmh": 15,
   "wind": "onshore"
  },
  "2027-01-02T18|Fishos": {
   "clean": false,
   "face_m": 0.32,
   "go": false,
-  "kmh": 19,
+  "kmh": 21,
   "wind": "cross-on"
  },
  "2027-01-02T18|Lorne Main": {
-  "clean": true,
-  "face_m": 0.4,
+  "clean": false,
+  "face_m": 0.39,
   "go": false,
-  "kmh": 8,
-  "wind": "glassy"
+  "kmh": 13,
+  "wind": "cross"
  },
  "2027-01-02T18|Ocean Grove": {
   "clean": false,
-  "face_m": 1.03,
+  "face_m": 1.01,
   "go": false,
   "kmh": 23,
   "wind": "onshore"
  },
  "2027-01-02T18|Point Impossible": {
   "clean": false,
-  "face_m": 0.63,
+  "face_m": 0.65,
   "go": false,
-  "kmh": 23,
+  "kmh": 21,
   "wind": "cross-on"
  },
  "2027-01-02T18|Point Roadknight": {
   "clean": false,
-  "face_m": 0.36,
+  "face_m": 0.37,
   "go": false,
-  "kmh": 13,
+  "kmh": 15,
   "wind": "cross-on"
  },
  "2027-01-02T18|Raffs Beach": {
   "clean": false,
-  "face_m": 0.78,
+  "face_m": 0.79,
   "go": false,
   "kmh": 23,
-  "wind": "onshore"
+  "wind": "cross-on"
  },
  "2027-01-02T18|Spout Creek": {
   "clean": false,
-  "face_m": 0.55,
+  "face_m": 0.56,
   "go": false,
-  "kmh": 12,
+  "kmh": 13,
   "wind": "onshore"
  },
  "2027-01-02T18|Torquay Surf Beach": {
   "clean": false,
-  "face_m": 0.61,
+  "face_m": 0.63,
   "go": false,
   "kmh": 19,
   "wind": "cross-on"
  },
  "2027-01-02T18|Urquhart Bluff": {
   "clean": false,
-  "face_m": 0.82,
+  "face_m": 0.83,
   "go": false,
-  "kmh": 12,
+  "kmh": 15,
   "wind": "onshore"
  },
  "2027-01-02T18|Wye River": {
   "clean": false,
-  "face_m": 0.65,
+  "face_m": 0.67,
   "go": false,
-  "kmh": 12,
+  "kmh": 17,
   "wind": "cross"
  },
  "2027-01-02T19|13th Beach": {
   "clean": false,
-  "face_m": 1.34,
+  "face_m": 1.37,
   "go": false,
-  "kmh": 24,
+  "kmh": 22,
   "wind": "onshore"
  },
  "2027-01-02T19|Anglesea Main": {
-  "clean": false,
-  "face_m": 1.06,
-  "go": false,
-  "kmh": 12,
-  "wind": "onshore"
+  "clean": true,
+  "face_m": 1.09,
+  "go": true,
+  "kmh": 10,
+  "wind": "glassy"
  },
  "2027-01-02T19|Fairhaven": {
-  "clean": false,
-  "face_m": 1.32,
-  "go": false,
-  "kmh": 12,
-  "wind": "cross-on"
+  "clean": true,
+  "face_m": 1.3,
+  "go": true,
+  "kmh": 10,
+  "wind": "glassy"
  },
  "2027-01-02T19|Fishos": {
   "clean": false,
@@ -5412,156 +3942,1521 @@
  },
  "2027-01-02T19|Lorne Main": {
   "clean": false,
-  "face_m": 0.45,
+  "face_m": 0.44,
   "go": false,
-  "kmh": 12,
+  "kmh": 13,
   "wind": "cross"
  },
  "2027-01-02T19|Ocean Grove": {
   "clean": false,
-  "face_m": 1.07,
+  "face_m": 1.06,
   "go": false,
-  "kmh": 24,
+  "kmh": 23,
   "wind": "onshore"
  },
  "2027-01-02T19|Point Impossible": {
   "clean": false,
-  "face_m": 0.7,
+  "face_m": 0.72,
   "go": false,
-  "kmh": 22,
+  "kmh": 19,
   "wind": "cross-on"
  },
  "2027-01-02T19|Point Roadknight": {
   "clean": false,
-  "face_m": 0.43,
+  "face_m": 0.44,
   "go": false,
-  "kmh": 12,
+  "kmh": 10,
   "wind": "cross-on"
  },
  "2027-01-02T19|Raffs Beach": {
   "clean": false,
-  "face_m": 0.81,
+  "face_m": 0.83,
   "go": false,
-  "kmh": 24,
+  "kmh": 23,
   "wind": "cross-on"
  },
  "2027-01-02T19|Spout Creek": {
   "clean": true,
-  "face_m": 0.62,
+  "face_m": 0.63,
   "go": true,
-  "kmh": 8,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T19|Torquay Surf Beach": {
   "clean": false,
-  "face_m": 0.68,
+  "face_m": 0.7,
   "go": false,
   "kmh": 18,
   "wind": "cross-on"
  },
  "2027-01-02T19|Urquhart Bluff": {
-  "clean": false,
-  "face_m": 0.94,
-  "go": false,
-  "kmh": 12,
-  "wind": "cross-on"
+  "clean": true,
+  "face_m": 0.96,
+  "go": true,
+  "kmh": 10,
+  "wind": "glassy"
  },
  "2027-01-02T19|Wye River": {
   "clean": false,
-  "face_m": 0.64,
+  "face_m": 0.66,
   "go": false,
-  "kmh": 15,
+  "kmh": 16,
   "wind": "cross"
  },
  "2027-01-02T20|13th Beach": {
   "clean": false,
-  "face_m": 1.44,
+  "face_m": 1.46,
   "go": false,
-  "kmh": 22,
+  "kmh": 19,
   "wind": "onshore"
  },
  "2027-01-02T20|Anglesea Main": {
   "clean": true,
-  "face_m": 1.07,
+  "face_m": 1.08,
   "go": true,
-  "kmh": 8,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T20|Fairhaven": {
   "clean": true,
-  "face_m": 1.31,
+  "face_m": 1.27,
   "go": true,
-  "kmh": 8,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T20|Fishos": {
   "clean": false,
-  "face_m": 0.36,
+  "face_m": 0.35,
   "go": false,
   "kmh": 16,
   "wind": "cross-on"
  },
  "2027-01-02T20|Lorne Main": {
-  "clean": false,
-  "face_m": 0.44,
+  "clean": true,
+  "face_m": 0.42,
   "go": false,
-  "kmh": 15,
-  "wind": "cross"
+  "kmh": 13,
+  "wind": "cross-off"
  },
  "2027-01-02T20|Ocean Grove": {
   "clean": false,
-  "face_m": 1.2,
+  "face_m": 1.19,
   "go": false,
-  "kmh": 22,
+  "kmh": 20,
   "wind": "onshore"
  },
  "2027-01-02T20|Point Impossible": {
   "clean": false,
-  "face_m": 0.74,
+  "face_m": 0.75,
   "go": false,
-  "kmh": 17,
+  "kmh": 16,
   "wind": "cross-on"
  },
  "2027-01-02T20|Point Roadknight": {
   "clean": true,
   "face_m": 0.44,
   "go": false,
-  "kmh": 8,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T20|Raffs Beach": {
   "clean": false,
-  "face_m": 0.92,
+  "face_m": 0.94,
   "go": false,
-  "kmh": 22,
+  "kmh": 20,
   "wind": "cross-on"
  },
  "2027-01-02T20|Spout Creek": {
   "clean": true,
-  "face_m": 0.65,
+  "face_m": 0.66,
   "go": true,
-  "kmh": 6,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T20|Torquay Surf Beach": {
   "clean": false,
-  "face_m": 0.71,
+  "face_m": 0.72,
   "go": false,
-  "kmh": 16,
+  "kmh": 15,
   "wind": "cross-on"
  },
  "2027-01-02T20|Urquhart Bluff": {
   "clean": true,
   "face_m": 0.93,
   "go": true,
-  "kmh": 8,
+  "kmh": 5,
   "wind": "glassy"
  },
  "2027-01-02T20|Wye River": {
   "clean": false,
-  "face_m": 0.62,
+  "face_m": 0.66,
   "go": false,
   "kmh": 15,
+  "wind": "cross"
+ },
+ "2027-01-03T06|13th Beach": {
+  "clean": true,
+  "face_m": 1.56,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Anglesea Main": {
+  "clean": true,
+  "face_m": 1.06,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Fairhaven": {
+  "clean": true,
+  "face_m": 1.22,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Fishos": {
+  "clean": true,
+  "face_m": 0.37,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Lorne Main": {
+  "clean": true,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Ocean Grove": {
+  "clean": true,
+  "face_m": 1.05,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Point Impossible": {
+  "clean": true,
+  "face_m": 0.69,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.43,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.92,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Spout Creek": {
+  "clean": true,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.94,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T06|Wye River": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|13th Beach": {
+  "clean": true,
+  "face_m": 1.54,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Anglesea Main": {
+  "clean": true,
+  "face_m": 1.05,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Fairhaven": {
+  "clean": true,
+  "face_m": 1.22,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Fishos": {
+  "clean": true,
+  "face_m": 0.36,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Lorne Main": {
+  "clean": true,
+  "face_m": 0.4,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Ocean Grove": {
+  "clean": true,
+  "face_m": 1.05,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Point Impossible": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.91,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Spout Creek": {
+  "clean": true,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.93,
+  "go": true,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T07|Wye River": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|13th Beach": {
+  "clean": true,
+  "face_m": 1.53,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Anglesea Main": {
+  "clean": true,
+  "face_m": 1.05,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Fairhaven": {
+  "clean": true,
+  "face_m": 1.21,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Fishos": {
+  "clean": true,
+  "face_m": 0.36,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Lorne Main": {
+  "clean": true,
+  "face_m": 0.4,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Ocean Grove": {
+  "clean": true,
+  "face_m": 1.04,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Point Impossible": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.9,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Spout Creek": {
+  "clean": true,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 5,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.93,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T08|Wye River": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|13th Beach": {
+  "clean": false,
+  "face_m": 1.53,
+  "go": false,
+  "kmh": 8,
+  "wind": "cross"
+ },
+ "2027-01-03T09|Anglesea Main": {
+  "clean": true,
+  "face_m": 1.05,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Fairhaven": {
+  "clean": true,
+  "face_m": 1.21,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Fishos": {
+  "clean": true,
+  "face_m": 0.36,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Lorne Main": {
+  "clean": true,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.05,
+  "go": true,
+  "kmh": 9,
+  "wind": "cross"
+ },
+ "2027-01-03T09|Point Impossible": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.9,
+  "go": false,
+  "kmh": 9,
+  "wind": "cross"
+ },
+ "2027-01-03T09|Spout Creek": {
+  "clean": true,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.93,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T09|Wye River": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|13th Beach": {
+  "clean": true,
+  "face_m": 1.52,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Anglesea Main": {
+  "clean": true,
+  "face_m": 1.04,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Fairhaven": {
+  "clean": true,
+  "face_m": 1.22,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Fishos": {
+  "clean": true,
+  "face_m": 0.36,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Lorne Main": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 8,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Ocean Grove": {
+  "clean": true,
+  "face_m": 1.06,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Point Impossible": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.9,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Spout Creek": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.92,
+  "go": true,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T10|Wye River": {
+  "clean": true,
+  "face_m": 0.68,
+  "go": true,
+  "kmh": 8,
+  "wind": "cross-off"
+ },
+ "2027-01-03T11|13th Beach": {
+  "clean": false,
+  "face_m": 1.51,
+  "go": true,
+  "kmh": 8,
+  "wind": "cross"
+ },
+ "2027-01-03T11|Anglesea Main": {
+  "clean": true,
+  "face_m": 1.03,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-03T11|Fairhaven": {
+  "clean": false,
+  "face_m": 1.24,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross"
+ },
+ "2027-01-03T11|Fishos": {
+  "clean": true,
+  "face_m": 0.36,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T11|Lorne Main": {
+  "clean": false,
+  "face_m": 0.43,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross"
+ },
+ "2027-01-03T11|Ocean Grove": {
+  "clean": true,
+  "face_m": 1.07,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T11|Point Impossible": {
+  "clean": true,
+  "face_m": 0.67,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-03T11|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 7,
+  "wind": "glassy"
+ },
+ "2027-01-03T11|Raffs Beach": {
+  "clean": true,
+  "face_m": 0.89,
+  "go": true,
+  "kmh": 6,
+  "wind": "glassy"
+ },
+ "2027-01-03T11|Spout Creek": {
+  "clean": true,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-03T11|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.66,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-03T11|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.91,
+  "go": true,
+  "kmh": 7,
+  "wind": "cross-off"
+ },
+ "2027-01-03T11|Wye River": {
+  "clean": true,
+  "face_m": 0.69,
+  "go": true,
+  "kmh": 11,
+  "wind": "cross-off"
+ },
+ "2027-01-03T12|13th Beach": {
+  "clean": false,
+  "face_m": 1.49,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2027-01-03T12|Anglesea Main": {
+  "clean": false,
+  "face_m": 1.01,
+  "go": true,
+  "kmh": 9,
+  "wind": "cross"
+ },
+ "2027-01-03T12|Fairhaven": {
+  "clean": false,
+  "face_m": 1.23,
+  "go": true,
+  "kmh": 9,
+  "wind": "cross"
+ },
+ "2027-01-03T12|Fishos": {
+  "clean": true,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross-off"
+ },
+ "2027-01-03T12|Lorne Main": {
+  "clean": false,
+  "face_m": 0.43,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2027-01-03T12|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.08,
+  "go": true,
+  "kmh": 10,
+  "wind": "cross"
+ },
+ "2027-01-03T12|Point Impossible": {
+  "clean": true,
+  "face_m": 0.65,
+  "go": true,
+  "kmh": 10,
+  "wind": "cross-off"
+ },
+ "2027-01-03T12|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 9,
+  "wind": "glassy"
+ },
+ "2027-01-03T12|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.88,
+  "go": false,
+  "kmh": 10,
+  "wind": "cross"
+ },
+ "2027-01-03T12|Spout Creek": {
+  "clean": true,
+  "face_m": 0.56,
+  "go": false,
+  "kmh": 9,
+  "wind": "cross-off"
+ },
+ "2027-01-03T12|Torquay Surf Beach": {
+  "clean": true,
+  "face_m": 0.64,
+  "go": true,
+  "kmh": 11,
+  "wind": "cross-off"
+ },
+ "2027-01-03T12|Urquhart Bluff": {
+  "clean": true,
+  "face_m": 0.89,
+  "go": true,
+  "kmh": 9,
+  "wind": "cross-off"
+ },
+ "2027-01-03T12|Wye River": {
+  "clean": true,
+  "face_m": 0.69,
+  "go": true,
+  "kmh": 12,
+  "wind": "cross-off"
+ },
+ "2027-01-03T13|13th Beach": {
+  "clean": false,
+  "face_m": 1.47,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T13|Anglesea Main": {
+  "clean": false,
+  "face_m": 1.01,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Fairhaven": {
+  "clean": false,
+  "face_m": 1.24,
+  "go": true,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Fishos": {
+  "clean": true,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross-off"
+ },
+ "2027-01-03T13|Lorne Main": {
+  "clean": false,
+  "face_m": 0.43,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.08,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Point Impossible": {
+  "clean": false,
+  "face_m": 0.67,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Point Roadknight": {
+  "clean": true,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross-off"
+ },
+ "2027-01-03T13|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.87,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Spout Creek": {
+  "clean": true,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross-off"
+ },
+ "2027-01-03T13|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.65,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.9,
+  "go": false,
+  "kmh": 12,
+  "wind": "cross"
+ },
+ "2027-01-03T13|Wye River": {
+  "clean": false,
+  "face_m": 0.69,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T14|13th Beach": {
+  "clean": false,
+  "face_m": 1.47,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross-on"
+ },
+ "2027-01-03T14|Anglesea Main": {
+  "clean": false,
+  "face_m": 1.01,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross-on"
+ },
+ "2027-01-03T14|Fairhaven": {
+  "clean": false,
+  "face_m": 1.26,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross-on"
+ },
+ "2027-01-03T14|Fishos": {
+  "clean": false,
+  "face_m": 0.35,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Lorne Main": {
+  "clean": false,
+  "face_m": 0.43,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.1,
+  "go": false,
+  "kmh": 16,
+  "wind": "cross-on"
+ },
+ "2027-01-03T14|Point Impossible": {
+  "clean": false,
+  "face_m": 0.67,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.87,
+  "go": false,
+  "kmh": 16,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Spout Creek": {
+  "clean": false,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.65,
+  "go": false,
+  "kmh": 15,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.9,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T14|Wye River": {
+  "clean": false,
+  "face_m": 0.68,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross"
+ },
+ "2027-01-03T15|13th Beach": {
+  "clean": false,
+  "face_m": 1.48,
+  "go": false,
+  "kmh": 19,
+  "wind": "onshore"
+ },
+ "2027-01-03T15|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.97,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T15|Fairhaven": {
+  "clean": false,
+  "face_m": 1.2,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T15|Fishos": {
+  "clean": false,
+  "face_m": 0.34,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross"
+ },
+ "2027-01-03T15|Lorne Main": {
+  "clean": false,
+  "face_m": 0.42,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T15|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.12,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-on"
+ },
+ "2027-01-03T15|Point Impossible": {
+  "clean": false,
+  "face_m": 0.63,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross-on"
+ },
+ "2027-01-03T15|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.4,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross"
+ },
+ "2027-01-03T15|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.88,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-on"
+ },
+ "2027-01-03T15|Spout Creek": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T15|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.61,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross-on"
+ },
+ "2027-01-03T15|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.85,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T15|Wye River": {
+  "clean": false,
+  "face_m": 0.7,
+  "go": false,
+  "kmh": 15,
+  "wind": "cross"
+ },
+ "2027-01-03T16|13th Beach": {
+  "clean": false,
+  "face_m": 1.51,
+  "go": false,
+  "kmh": 20,
+  "wind": "onshore"
+ },
+ "2027-01-03T16|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.96,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T16|Fairhaven": {
+  "clean": false,
+  "face_m": 1.2,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T16|Fishos": {
+  "clean": false,
+  "face_m": 0.34,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross-on"
+ },
+ "2027-01-03T16|Lorne Main": {
+  "clean": false,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross"
+ },
+ "2027-01-03T16|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.13,
+  "go": false,
+  "kmh": 20,
+  "wind": "onshore"
+ },
+ "2027-01-03T16|Point Impossible": {
+  "clean": false,
+  "face_m": 0.62,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross-on"
+ },
+ "2027-01-03T16|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.39,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T16|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.89,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross-on"
+ },
+ "2027-01-03T16|Spout Creek": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T16|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.6,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross-on"
+ },
+ "2027-01-03T16|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.84,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T16|Wye River": {
+  "clean": false,
+  "face_m": 0.69,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross"
+ },
+ "2027-01-03T17|13th Beach": {
+  "clean": false,
+  "face_m": 1.52,
+  "go": false,
+  "kmh": 19,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.95,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Fairhaven": {
+  "clean": false,
+  "face_m": 1.18,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Fishos": {
+  "clean": false,
+  "face_m": 0.33,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-on"
+ },
+ "2027-01-03T17|Lorne Main": {
+  "clean": false,
+  "face_m": 0.4,
+  "go": false,
+  "kmh": 16,
+  "wind": "cross"
+ },
+ "2027-01-03T17|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.15,
+  "go": false,
+  "kmh": 18,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Point Impossible": {
+  "clean": false,
+  "face_m": 0.61,
+  "go": false,
+  "kmh": 18,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.39,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T17|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.9,
+  "go": false,
+  "kmh": 18,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Spout Creek": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.59,
+  "go": false,
+  "kmh": 16,
+  "wind": "cross-on"
+ },
+ "2027-01-03T17|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.83,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T17|Wye River": {
+  "clean": false,
+  "face_m": 0.69,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross"
+ },
+ "2027-01-03T18|13th Beach": {
+  "clean": false,
+  "face_m": 1.39,
+  "go": false,
+  "kmh": 20,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.93,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Fairhaven": {
+  "clean": false,
+  "face_m": 1.18,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Fishos": {
+  "clean": false,
+  "face_m": 0.33,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross-on"
+ },
+ "2027-01-03T18|Lorne Main": {
+  "clean": false,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 15,
+  "wind": "cross"
+ },
+ "2027-01-03T18|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.06,
+  "go": false,
+  "kmh": 19,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Point Impossible": {
+  "clean": false,
+  "face_m": 0.6,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross-on"
+ },
+ "2027-01-03T18|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.38,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T18|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.82,
+  "go": false,
+  "kmh": 19,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Spout Creek": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 13,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross-on"
+ },
+ "2027-01-03T18|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.82,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T18|Wye River": {
+  "clean": false,
+  "face_m": 0.66,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross"
+ },
+ "2027-01-03T19|13th Beach": {
+  "clean": false,
+  "face_m": 1.34,
+  "go": false,
+  "kmh": 21,
+  "wind": "onshore"
+ },
+ "2027-01-03T19|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.92,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T19|Fairhaven": {
+  "clean": false,
+  "face_m": 1.17,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T19|Fishos": {
+  "clean": false,
+  "face_m": 0.33,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross-on"
+ },
+ "2027-01-03T19|Lorne Main": {
+  "clean": false,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross"
+ },
+ "2027-01-03T19|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.04,
+  "go": false,
+  "kmh": 20,
+  "wind": "onshore"
+ },
+ "2027-01-03T19|Point Impossible": {
+  "clean": false,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 19,
+  "wind": "cross-on"
+ },
+ "2027-01-03T19|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.37,
+  "go": false,
+  "kmh": 14,
+  "wind": "cross-on"
+ },
+ "2027-01-03T19|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.79,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross-on"
+ },
+ "2027-01-03T19|Spout Creek": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross-on"
+ },
+ "2027-01-03T19|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.58,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-on"
+ },
+ "2027-01-03T19|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.81,
+  "go": false,
+  "kmh": 14,
+  "wind": "onshore"
+ },
+ "2027-01-03T19|Wye River": {
+  "clean": false,
+  "face_m": 0.66,
+  "go": false,
+  "kmh": 15,
+  "wind": "cross"
+ },
+ "2027-01-03T20|13th Beach": {
+  "clean": false,
+  "face_m": 1.3,
+  "go": false,
+  "kmh": 20,
+  "wind": "onshore"
+ },
+ "2027-01-03T20|Anglesea Main": {
+  "clean": false,
+  "face_m": 0.91,
+  "go": false,
+  "kmh": 13,
+  "wind": "onshore"
+ },
+ "2027-01-03T20|Fairhaven": {
+  "clean": false,
+  "face_m": 1.17,
+  "go": false,
+  "kmh": 13,
+  "wind": "onshore"
+ },
+ "2027-01-03T20|Fishos": {
+  "clean": false,
+  "face_m": 0.33,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-on"
+ },
+ "2027-01-03T20|Lorne Main": {
+  "clean": false,
+  "face_m": 0.41,
+  "go": false,
+  "kmh": 11,
+  "wind": "cross"
+ },
+ "2027-01-03T20|Ocean Grove": {
+  "clean": false,
+  "face_m": 1.02,
+  "go": false,
+  "kmh": 20,
+  "wind": "onshore"
+ },
+ "2027-01-03T20|Point Impossible": {
+  "clean": false,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 18,
+  "wind": "cross-on"
+ },
+ "2027-01-03T20|Point Roadknight": {
+  "clean": false,
+  "face_m": 0.37,
+  "go": false,
+  "kmh": 13,
+  "wind": "cross-on"
+ },
+ "2027-01-03T20|Raffs Beach": {
+  "clean": false,
+  "face_m": 0.76,
+  "go": false,
+  "kmh": 20,
+  "wind": "cross-on"
+ },
+ "2027-01-03T20|Spout Creek": {
+  "clean": false,
+  "face_m": 0.54,
+  "go": false,
+  "kmh": 8,
+  "wind": "cross-on"
+ },
+ "2027-01-03T20|Torquay Surf Beach": {
+  "clean": false,
+  "face_m": 0.57,
+  "go": false,
+  "kmh": 17,
+  "wind": "cross-on"
+ },
+ "2027-01-03T20|Urquhart Bluff": {
+  "clean": false,
+  "face_m": 0.8,
+  "go": false,
+  "kmh": 13,
+  "wind": "onshore"
+ },
+ "2027-01-03T20|Wye River": {
+  "clean": false,
+  "face_m": 0.66,
+  "go": false,
+  "kmh": 12,
   "wind": "cross"
  }
 }
